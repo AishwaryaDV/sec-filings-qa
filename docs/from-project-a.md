@@ -7,7 +7,8 @@ this before milestone M1 is merged.
 ## Source
 
 - Repo: [AishwaryaDV/safe-db-mcp](https://github.com/AishwaryaDV/safe-db-mcp)
-- Copied from commit **`5e01adf`** (main after PR #7, 2026-11-28).
+- Copied from commit **`adba122`** (main after PR #8, plus the `response_schema` fix below;
+  re-pinned to its merge commit once it lands on main).
 - Rule from the brief: code is **copied, not imported**. A bug fixed in copied code is fixed in B
   and reported to the owner so A can be patched too.
 
@@ -15,7 +16,7 @@ this before milestone M1 is merged.
 
 | A file | B file | What changes |
 | --- | --- | --- |
-| `src/safedb/llm_client.py` | `src/secqa/llm_client.py` | **Implement `response_schema`** (see differences below); support one `calculate` tool call; keep backends, modes, cache, budget guard, `llm_calls`, and the fixed Gemini fallback |
+| `src/safedb/llm_client.py` | `src/secqa/llm_client.py` | Support one `calculate` tool call; keep backends, modes, cache, budget guard, `llm_calls`, the fixed Gemini fallback and the `response_schema` enforcement |
 | `src/safedb/config.py` (`Settings` pattern) | `src/secqa/config.py` | New keys: `DATABASE_URL`, `SEC_USER_AGENT`, retrieval settings; keep the caps as settings |
 | `src/safedb/api.py` (helpers only) | `src/secqa/api.py` | Copy `_client_ip` / `_ip_hash` (trusted-proxy IP), the atomic `_try_record_request` cap, `_sse`, body/question size limits, CORS deny-by-default, `/api/health`. New endpoints; visitor cap 20/day; question cap 500 chars (422) |
 | `eval/run_eval.py`, `score.py`, `compare.py` (layout and CLI) | `eval/` | Same file shapes, `--mode live\|record\|replay`, `--trial`, `--write-baseline`, `--replay-run`, recorded settings per run, request-count budget check. New metrics (retrieval, citations, refusals); none of A's SQL result comparison |
@@ -30,9 +31,11 @@ Spider, `gold_audit.py`, the SQL result comparison in `score.py`.
 
 ## Where A's real code differs from what the brief assumes
 
-1. **`response_schema` is accepted but ignored.** It is part of A's cache key, but neither backend
-   sends it to the model. B's answers are validated JSON, so B must actually implement it
-   (Anthropic structured outputs; Gemini `response_schema`). Biggest change in the copied client.
+1. **`response_schema` was accepted but ignored.** It was part of A's cache key, but neither backend
+   sent it to the model. Fixed in A first (`adba122`): both backends now send it (Anthropic
+   structured outputs, Gemini JSON mode) and the client validates the final answer, raising
+   `SchemaViolation` so a caller can retry, which is what B's answer pipeline needs. Checked live
+   on Gemini, including JSON output with the `calculate` tool available.
 2. **Backends.** The brief assumes `claude_sdk` + Gemini free tier. A now has three:
    `anthropic_api` (the owner's key; the production default), `gemini` (fallback), and `claude_sdk`
    (the owner's Claude login, local testing only). B follows A: production uses the API key.

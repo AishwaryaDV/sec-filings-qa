@@ -16,13 +16,12 @@ these.
 | 2026-11-29 | Reranker | Not built unless the eval shows a ranking problem | Brief default |
 | 2026-11-29 | Company that will not parse | Swap for a same-industry company | Brief default |
 | 2026-11-29 | XBRL figures tool, MCP server | Not built until everything else is done | Brief stretch items |
+| 2026-11-29 | `SEC_USER_AGENT` | The owner's GitHub identity (name Aishwarya, her commit email), set in the local `.env` only | Owner's answer; the SEC requires a name and email on every request |
 
 ## Open questions for the owner
 
-1. **`SEC_USER_AGENT`:** the SEC requires every download to identify a person: name and email.
-   Which name and email should be sent? (Needed before M2; download refuses to run without it.)
-2. **GitHub repo:** please create `AishwaryaDV/sec-filings-qa` (public), or tell the Mayor to,
+1. **GitHub repo:** please create `AishwaryaDV/sec-filings-qa` (public), or tell the Mayor to,
    before the first push.
-3. **Companies:** confirm the 10 companies above, or name swaps (M2).
-4. **Eval questions:** the 60 questions are drafted by the agent, but only count after you check
+2. **Companies:** confirm the 10 companies above, or name swaps (M2).
+3. **Eval questions:** the 60 questions are drafted by the agent, but only count after you check
    each one against the real filing (about 4 hours, at M5).
