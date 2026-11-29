@@ -1,0 +1,33 @@
+PYTHON ?= python3
+VENV := .venv
+PY := $(VENV)/bin/python
+PIP := $(VENV)/bin/pip
+RUFF := $(VENV)/bin/ruff
+
+.PHONY: setup db-up db-down test lint run clean
+
+setup: ## Create the virtualenv and install the package
+	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else "Python 3.11+ is required; run: make setup PYTHON=python3.11")'
+	$(PYTHON) -m venv $(VENV)
+	$(PIP) install --upgrade pip
+	$(PIP) install -e ".[dev]"
+
+db-up: ## Start Postgres with pgvector in Docker and wait until it accepts connections
+	docker compose up -d --wait db
+
+db-down: ## Stop the local database (data is kept in a Docker volume)
+	docker compose down
+
+test: ## Run the test suite (everything except live_llm)
+	$(PY) -m pytest -m "not live_llm"
+
+lint: ## Ruff lint and format check
+	$(RUFF) check .
+	$(RUFF) format --check .
+
+run: ## Start the FastAPI backend on :8000
+	$(VENV)/bin/uvicorn secqa.api:app --host 0.0.0.0 --port 8000
+
+clean: ## Remove caches and build artifacts
+	rm -rf .pytest_cache .ruff_cache build dist *.egg-info src/*.egg-info
+	find . -type d -name __pycache__ -prune -exec rm -rf {} +

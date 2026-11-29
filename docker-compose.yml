@@ -1,0 +1,21 @@
+# Local Postgres with pgvector (https://github.com/pgvector/pgvector). CI uses the same image.
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg18
+    environment:
+      POSTGRES_USER: secqa
+      POSTGRES_PASSWORD: secqa
+      POSTGRES_DB: secqa
+    ports:
+      # localhost only; SECQA_DB_PORT avoids clashing with other databases on the machine
+      - "127.0.0.1:${SECQA_DB_PORT:-5440}:5432"
+    volumes:
+      - secqa-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U secqa -d secqa"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  secqa-db:
