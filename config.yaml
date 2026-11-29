@@ -1,0 +1,11 @@
+# Non-secret settings. Secrets and runtime switches live in .env (see .env.example).
+retrieval:
+  k_vector: 20
+  k_fulltext: 20
+  rrf_constant: 60
+  k_single: 6
+  k_per_company: 4
+  relax_below: 3
+  max_evidence_tokens: 3000
+  use_filters: true
+  per_company: true
