@@ -31,3 +31,45 @@ def health(database_url: str | None = None) -> dict[str, str | bool]:
         return {"ok": True, "pgvector": row[0] if row else ""}
     except psycopg.Error as exc:
         return {"ok": False, "error": type(exc).__name__}
+
+
+# --- daily request caps (copied from Project A's /api/ask limiter, now on Postgres) ---
+
+API_REQUESTS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS api_requests (
+  id BIGSERIAL PRIMARY KEY,
+  ts TIMESTAMPTZ NOT NULL DEFAULT now(),
+  ip_hash TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS api_requests_ts ON api_requests (ts);
+"""
+API_REQUESTS_RETENTION = "2 days"  # only today's rows matter; older ones are pruned
+
+
+def ensure_api_requests(conn: psycopg.Connection) -> None:
+    conn.execute(API_REQUESTS_SCHEMA)
+
+
+def try_record_request(
+    conn: psycopg.Connection, ip_hash: str, visitor_cap: int, global_cap: int
+) -> bool:
+    """Atomically check both daily caps and record one request. False means capped.
+
+    The table lock serializes concurrent requests, so two of them cannot both read "under the
+    cap" and overshoot it (Project A hardening finding H2). Days are UTC days.
+    """
+    with conn.transaction():
+        conn.execute("LOCK TABLE api_requests IN SHARE ROW EXCLUSIVE MODE")
+        today = "ts >= date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'"
+        visitor, total = conn.execute(
+            "SELECT count(*) FILTER (WHERE ip_hash = %s), count(*) "
+            f"FROM api_requests WHERE {today}",
+            (ip_hash,),
+        ).fetchone()
+        if visitor >= visitor_cap or total >= global_cap:
+            return False
+        conn.execute("INSERT INTO api_requests (ip_hash) VALUES (%s)", (ip_hash,))
+        conn.execute(
+            f"DELETE FROM api_requests WHERE ts < now() - interval '{API_REQUESTS_RETENTION}'"
+        )
+    return True
