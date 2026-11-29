@@ -5,7 +5,7 @@ these.
 
 | Date | Decision | Choice | Rationale |
 | --- | --- | --- | --- |
-| 2026-11-29 | Shared code | Copied from Project A at `5e01adf`, not imported | Brief rule 7; see `docs/from-project-a.md` |
+| 2026-11-29 | Shared code | Copied from Project A at `adba122` (A's PR #9), not imported; re-pinned to its merge commit once PR #9 is merged | Brief rule 7; see `docs/from-project-a.md` |
 | 2026-11-29 | Hosting | The owner's own server (Ubuntu + nginx + systemd), frontend and backend, like Project A | Owner self-hosts all full-stack projects; replaces the brief's Vercel + Render |
 | 2026-11-29 | Database | Postgres with pgvector, in Docker locally and on the owner's server in production | Replaces the brief's Supabase; the same image runs in CI as a service |
 | 2026-11-29 | LLM backend | `anthropic_api` with the owner's key in production, Gemini as fallback; `claude_sdk` (the owner's Claude login) only for local testing and recording | Same as Project A; a hosted product pays for calls with a key |
