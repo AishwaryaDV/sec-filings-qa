@@ -21,6 +21,7 @@ dependencies = [
     "uvicorn>=0.30",
     "psycopg[binary]>=3.2",
     "pgvector>=0.3",
+    "numpy>=1.26",
 ]
 
 [project.optional-dependencies]
