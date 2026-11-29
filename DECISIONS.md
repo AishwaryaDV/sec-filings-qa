@@ -18,6 +18,7 @@ these.
 | 2026-11-29 | XBRL figures tool, MCP server | Not built until everything else is done | Brief stretch items |
 | 2026-11-29 | `SEC_USER_AGENT` | The owner's GitHub identity (name Aishwarya, her commit email), set in the local `.env` only | Owner's answer; the SEC requires a name and email on every request |
 | 2026-11-29 | GitHub repo | `AishwaryaDV/sec-filings-qa` (public), created by the Mayor on the owner's instruction | |
+| 2026-11-29 | Frameworks (LangChain) | The product is hand-built (no LangChain, LlamaIndex or similar), as the brief requires. **One exception:** after M7, a separate LangChain version of the same Q&A is built on the same database and scored on the same 60 questions as an experiment (accuracy, citations, refusals, cost) | Owner's choice. Shows both the hand-built pipeline and the standard framework, compared with measured numbers. The LangChain version never serves users and does not touch the product's replay, citation checks or CI gate |
 
 ## Open questions for the owner
 
