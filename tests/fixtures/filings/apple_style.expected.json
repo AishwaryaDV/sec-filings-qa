@@ -1,0 +1,19 @@
+{
+ "items": {
+  "1": {
+   "words": 88,
+   "first_line": "Business paragraph 0: the company describes business in plain words for the reader.",
+   "last_line": "See Item 1A of this Form 10-K for the risks."
+  },
+  "1A": {
+   "words": 104,
+   "first_line": "Risk paragraph 0: the company describes risk in plain words for the reader.",
+   "last_line": "Risk paragraph 7: the company describes risk in plain words for the reader."
+  },
+  "7": {
+   "words": 91,
+   "first_line": "Results paragraph 0: the company describes results in plain words for the reader.",
+   "last_line": "Results paragraph 6: the company describes results in plain words for the reader."
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "items": {
+  "1": {
+   "words": 75,
+   "first_line": "Business paragraph 0: the company describes business in plain words for the reader.",
+   "last_line": "Walmart U.S. | Supercenters and discount stores"
+  },
+  "1A": {
+   "words": 120,
+   "first_line": "Risk paragraph 0: the company describes risk in plain words for the reader.",
+   "last_line": "Risk tail paragraph 1: the company describes risk tail in plain words for the reader."
+  },
+  "7": {
+   "words": 65,
+   "first_line": "Results paragraph 0: the company describes results in plain words for the reader.",
+   "last_line": "Results paragraph 4: the company describes results in plain words for the reader."
+  },
+  "7A": {
+   "words": 30,
+   "first_line": "Market risk paragraph 0: the company describes market risk in plain words for the reader.",
+   "last_line": "Market risk paragraph 1: the company describes market risk in plain words for the reader."
+  }
+ }
+}
