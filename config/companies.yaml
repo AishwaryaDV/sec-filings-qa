@@ -1,0 +1,55 @@
+# The 10 indexed companies (five comparable pairs), confirmed by the owner (DECISIONS.md).
+# CIKs were looked up in the SEC's https://www.sec.gov/files/company_tickers.json on 2026-11-30
+# and match the submissions data. Aliases are matched with word boundaries; ordinary-word
+# aliases (Apple, Target, Ford) need capitalisation or a cue word (M6).
+companies:
+  - name: Apple Inc.
+    ticker: AAPL
+    cik: "0000320193"
+    pair: tech
+    aliases: ["Apple", "Apple Inc"]
+  - name: Microsoft Corporation
+    ticker: MSFT
+    cik: "0000789019"
+    pair: tech
+    aliases: ["Microsoft", "Microsoft Corp"]
+  - name: The Coca-Cola Company
+    ticker: KO
+    cik: "0000021344"
+    pair: beverages
+    aliases: ["Coca-Cola", "Coca Cola", "Coke"]
+  - name: PepsiCo, Inc.
+    ticker: PEP
+    cik: "0000077476"
+    pair: beverages
+    aliases: ["PepsiCo", "Pepsi"]
+  - name: Walmart Inc.
+    ticker: WMT
+    cik: "0000104169"
+    pair: retail
+    aliases: ["Walmart", "Wal-Mart"]
+  - name: Target Corporation
+    ticker: TGT
+    cik: "0000027419"
+    pair: retail
+    aliases: ["Target", "Target Corp", "Target Corporation"]
+  - name: Ford Motor Company
+    ticker: F
+    cik: "0000037996"
+    pair: autos
+    aliases: ["Ford", "Ford Motor"]
+  - name: General Motors Company
+    ticker: GM
+    cik: "0001467858"
+    pair: autos
+    aliases: ["General Motors", "GM"]
+  - name: NIKE, Inc.
+    ticker: NKE
+    cik: "0000320187"
+    pair: apparel
+    aliases: ["Nike"]
+  - name: Under Armour, Inc.
+    ticker: UAA
+    cik: "0001336917"
+    pair: apparel
+    aliases: ["Under Armour"]

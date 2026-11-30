@@ -15,9 +15,33 @@ support an answer.
 ```bash
 make setup     # virtualenv + install (Python 3.11+; if python3 is older: make setup PYTHON=python3.11)
 make db-up     # Postgres with pgvector in Docker, on port 5440
+make ingest    # download the filings from the SEC (needs SEC_USER_AGENT in .env)
 make test      # test suite
 make lint      # ruff lint + format check
 ```
+
+## Data
+
+The two most recent annual reports (Form 10-K) of 10 companies, 20 filings, downloaded from the
+SEC's public EDGAR system (`data.sec.gov` submissions data and `www.sec.gov/Archives`):
+
+| Pair | Companies |
+| --- | --- |
+| Tech | Apple (AAPL), Microsoft (MSFT) |
+| Beverages | Coca-Cola (KO), PepsiCo (PEP) |
+| Retail | Walmart (WMT), Target (TGT) |
+| Autos | Ford (F), General Motors (GM) |
+| Apparel | Nike (NKE), Under Armour (UAA) |
+
+Downloads follow the SEC's [access rules](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data):
+every request names a person and email (`SEC_USER_AGENT`), requests stay at 5 per second (half
+the SEC's limit), busy responses are retried with backoff, and every file is saved under
+`data/raw/` (not committed) so a re-run makes no requests. Only plain `10-K` forms are used;
+amendments (`10-K/A`) and transition reports (`10-KT`) are skipped.
+
+**Fiscal years** are labelled by the calendar year the period ends in, so Walmart's and Target's
+years ending in late January 2026 are "FY2026". The full period-end date is always shown next to
+it.
 
 ## Licence
 

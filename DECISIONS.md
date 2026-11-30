@@ -19,6 +19,9 @@ these.
 | 2026-11-29 | `SEC_USER_AGENT` | The owner's GitHub identity (name Aishwarya, her commit email), set in the local `.env` only | Owner's answer; the SEC requires a name and email on every request |
 | 2026-11-29 | GitHub repo | `AishwaryaDV/sec-filings-qa` (public), created by the Mayor on the owner's instruction | |
 | 2026-11-29 | Frameworks (LangChain) | The product is hand-built (no LangChain, LlamaIndex or similar), as the brief requires. **One exception:** after M7, a separate LangChain version of the same Q&A is built on the same database and scored on the same 60 questions as an experiment (accuracy, citations, refusals, cost) | Owner's choice. Shows both the hand-built pipeline and the standard framework, compared with measured numbers. The LangChain version never serves users and does not touch the product's replay, citation checks or CI gate |
+| 2026-11-30 | SEC request rate | 5 requests per second, one limiter per process, at most 5 tries with backoff that honours `Retry-After` | The SEC's published maximum is 10 per second (read 2026-11-30); the brief asks to stay far under it |
+| 2026-11-30 | Under Armour | Kept: its two newest filings (years ending 2026-03-31 and 2025-03-31) are plain 10-Ks; the 2022 transition report (10-KT) is older and skipped by the form filter | Lululemon swap not needed |
+| 2026-11-30 | Local database port | 5440 on localhost (`SECQA_DB_PORT` overrides) | 5433 was already in use on the development machine |
 
 ## Open questions for the owner
 
