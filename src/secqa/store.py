@@ -73,3 +73,56 @@ def try_record_request(
             f"DELETE FROM api_requests WHERE ts < now() - interval '{API_REQUESTS_RETENTION}'"
         )
     return True
+
+
+# --- filings (brief: EDGAR download and filings table) ---
+
+FILINGS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS filings (
+  id SERIAL PRIMARY KEY,
+  company TEXT NOT NULL,
+  ticker TEXT NOT NULL,
+  cik TEXT NOT NULL,
+  form TEXT NOT NULL,
+  fiscal_year INT NOT NULL,          -- year of period_end (see filings.py)
+  period_end DATE NOT NULL,
+  filed_on DATE NOT NULL,
+  accession TEXT UNIQUE NOT NULL,
+  url TEXT NOT NULL,                 -- canonical sec.gov link to the document
+  raw_path TEXT NOT NULL,
+  sha256 TEXT NOT NULL,
+  indexed_at TIMESTAMPTZ
+);
+"""
+
+
+def ensure_filings(conn: psycopg.Connection) -> None:
+    conn.execute(FILINGS_SCHEMA)
+
+
+def upsert_filing(conn: psycopg.Connection, filing) -> int:
+    """Insert a filing row, or refresh it if the accession is already known; returns its id."""
+    row = conn.execute(
+        """
+        INSERT INTO filings (company, ticker, cik, form, fiscal_year, period_end, filed_on,
+                             accession, url, raw_path, sha256)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        ON CONFLICT (accession) DO UPDATE SET
+          url = EXCLUDED.url, raw_path = EXCLUDED.raw_path, sha256 = EXCLUDED.sha256
+        RETURNING id
+        """,
+        (
+            filing.company,
+            filing.ticker,
+            filing.cik,
+            filing.form,
+            filing.fiscal_year,
+            filing.period_end,
+            filing.filed_on,
+            filing.accession,
+            filing.url,
+            filing.raw_path,
+            filing.sha256,
+        ),
+    ).fetchone()
+    return row[0]
