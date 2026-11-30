@@ -4,7 +4,7 @@ PY := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 RUFF := $(VENV)/bin/ruff
 
-.PHONY: setup db-up db-down ingest test lint run clean
+.PHONY: setup db-up db-down ingest item-report test lint run clean
 
 setup: ## Create the virtualenv and install the package
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else "Python 3.11+ is required; run: make setup PYTHON=python3.11")'
@@ -20,6 +20,9 @@ db-down: ## Stop the local database (data is kept in a Docker volume)
 
 ingest: ## Download SEC filings into data/raw and the filings table (owner's machine only)
 	$(PY) scripts/ingest.py --step all
+
+item-report: ## Items found per filing, with word counts; saves docs/item-report.md
+	$(PY) scripts/item_report.py --write
 
 test: ## Run the test suite (everything except live_llm)
 	$(PY) -m pytest -m "not live_llm"
