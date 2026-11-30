@@ -7,8 +7,8 @@ this before milestone M1 is merged.
 ## Source
 
 - Repo: [AishwaryaDV/safe-db-mcp](https://github.com/AishwaryaDV/safe-db-mcp)
-- Copied from commit **`adba122`** (main after PR #8, plus the `response_schema` fix below;
-  re-pinned to its merge commit once it lands on main).
+- Copied from commit **`1041f52`** (main after PR #9, which added the `response_schema` fix
+  below).
 - Rule from the brief: code is **copied, not imported**. A bug fixed in copied code is fixed in B
   and reported to the owner so A can be patched too.
 
@@ -46,8 +46,9 @@ Spider, `gold_audit.py`, the SQL result comparison in `score.py`.
    B adds it.
 5. **Model ids.** A's API default is `claude-sonnet-5`; the eval ran on `claude-sonnet-5-5` through
    the Claude login. B should pick one model id and record it in every run.
-6. **`llm_calls` lives in the audit SQLite file** in A. B keeps it in Postgres next to its
-   `answers` and `feedback` tables.
+6. **`llm_calls` lives in a SQLite file** in A (the audit database). B keeps the copied client's
+   call log as-is, in its own small SQLite file (`LLM_CALLS_DB`), so the client stays a faithful
+   copy; B's own tables (filings, chunks, answers, feedback, the request caps) are in Postgres.
 
 ## Bugs and slow spots in A that B should avoid
 

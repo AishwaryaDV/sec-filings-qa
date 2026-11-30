@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Data and databases (never committed)
+data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Node / Next.js
+node_modules/
+web/.next/
+web/out/
+
+# OS
+.DS_Store
+
+# Eval run outputs (generated; committed runs are force-added)
+eval/results/
