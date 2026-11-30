@@ -1,0 +1,18 @@
+# Manual fixes where automatic item detection gives the wrong span (brief: Overrides).
+# accession -> item -> {start_regex, end_regex}. The span runs from the last line matching
+# start_regex (past the table of contents) to the next line matching end_regex. Every entry
+# says why it exists.
+
+# PepsiCo FY2024: the financial statements and notes sit inside Item 7 (its Item 8 only says
+# "See Item 15"), so the automatic span runs to Item 7A and is mostly financial notes. Item 8 is
+# not indexed in v1, so Item 7 ends where the statements begin.
+"0000077476-25-000007":
+  "7":
+    start_regex: "^Item 7\\. Management's Discussion"
+    end_regex: "^Consolidated Statement of Income$"
+
+# PepsiCo FY2025: same layout as FY2024.
+"0000077476-26-000007":
+  "7":
+    start_regex: "^Item 7\\. Management's Discussion"
+    end_regex: "^Consolidated Statement of Income$"
