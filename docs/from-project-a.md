@@ -7,8 +7,8 @@ this before milestone M1 is merged.
 ## Source
 
 - Repo: [AishwaryaDV/safe-db-mcp](https://github.com/AishwaryaDV/safe-db-mcp)
-- Copied from commit **`adba122`** (main after PR #8, plus the `response_schema` fix below;
-  re-pinned to its merge commit once it lands on main).
+- Copied from commit **`1041f52`** (main after PR #9, which added the `response_schema` fix
+  below).
 - Rule from the brief: code is **copied, not imported**. A bug fixed in copied code is fixed in B
   and reported to the owner so A can be patched too.
 
