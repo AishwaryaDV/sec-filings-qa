@@ -15,7 +15,8 @@ support an answer.
 ```bash
 make setup     # virtualenv + install (Python 3.11+; if python3 is older: make setup PYTHON=python3.11)
 make db-up     # Postgres with pgvector in Docker, on port 5440
-make ingest    # download the filings from the SEC (needs SEC_USER_AGENT in .env)
+make ingest    # download and parse the filings (needs SEC_USER_AGENT in .env)
+make item-report  # items found per filing, with word counts (docs/item-report.md)
 make test      # test suite
 make lint      # ruff lint + format check
 ```
@@ -42,6 +43,24 @@ amendments (`10-K/A`) and transition reports (`10-KT`) are skipped.
 **Fiscal years** are labelled by the calendar year the period ends in, so Walmart's and Target's
 years ending in late January 2026 are "FY2026". The full period-end date is always shown next to
 it.
+
+## Parsing
+
+Each filing's HTML becomes clean text, and six standard items are found in it: 1 Business, 1A Risk
+Factors, 1C Cybersecurity, 3 Legal Proceedings, 7 Management's Discussion and Analysis, 7A Market
+Risk. Item 8 (financial statements) is not indexed.
+
+- Hidden inline-XBRL data, scripts and styles are removed; financial tables (mostly digits) are
+  skipped and text tables kept as `cell | cell` rows; page numbers and running headers go.
+- Every short line starting "Item <n>" is a candidate heading. Each candidate's span runs to the
+  next different item, and each item takes its longest span, so table-of-contents entries and
+  cross-references lose to the real headings.
+- Business, Risk Factors and MD&A must each have at least 500 words. Spans the rule gets wrong are
+  fixed in [`config/item_overrides.yaml`](config/item_overrides.yaml), each with its reason.
+
+The result for all 20 filings is in [`docs/item-report.md`](docs/item-report.md) (`make
+item-report`). Every filing passes; one company needed an override (PepsiCo, whose financial
+statements sit inside Item 7).
 
 ## Licence
 

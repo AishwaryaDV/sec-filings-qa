@@ -22,6 +22,12 @@ these.
 | 2026-11-30 | SEC request rate | 5 requests per second, one limiter per process, at most 5 tries with backoff that honours `Retry-After` | The SEC's published maximum is 10 per second (read 2026-11-30); the brief asks to stay far under it |
 | 2026-11-30 | Under Armour | Kept: its two newest filings (years ending 2026-03-31 and 2025-03-31) are plain 10-Ks; the 2022 transition report (10-KT) is older and skipped by the form filter | Lululemon swap not needed |
 | 2026-11-30 | Local database port | 5440 on localhost (`SECQA_DB_PORT` overrides) | 5433 was already in use on the development machine |
+| 2026-11-30 | Hidden elements | Removed, as the brief says; the parser warns if a hidden element outside the inline-XBRL header holds prose | Checked on real filings: hidden content is one machine-data block plus empty layout cells |
+| 2026-11-30 | Running headers | Short lines repeated 5+ times (digits ignored) are dropped, but never a line that reads as a sentence (5+ words ending in . ! ?) | The plain rule also dropped real short sentences; found by the test excerpts |
+| 2026-11-30 | PepsiCo Item 7 | Override ends it at "Consolidated Statement of Income" | PepsiCo puts its financial statements inside Item 7; Item 8 is not indexed in v1 |
+| 2026-11-30 | Short items kept as found | Microsoft, Nike and Under Armour's Item 3 and PepsiCo's Item 7A are a few lines that refer to another section | That is how those companies file them; they are indexed as written, and only Items 1, 1A and 7 have a minimum |
+| 2026-11-30 | Microsoft page footers | Its bare "Item 1A"-style page footers stay in the text as tiny noise | Its real headings look identical, so removing them risks losing real headings; the longest-span rule already picks the right span |
+| 2026-11-30 | Test excerpts | The three fixtures copy real filings' heading markup (Apple, Walmart, Microsoft) with shortened body text | Full filings are 1.5-8 MB; the markup is what parsing depends on |
 
 ## Open questions for the owner
 
