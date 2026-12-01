@@ -1,0 +1,28 @@
+{
+  "split": "tune",
+  "searcher": "plain",
+  "embedding_model": "BAAI/bge-small-en-v1.5 via fastembed 0.9.1",
+  "git_sha": "bab1fa81813b5b246f01a38930fa51c4dca80142",
+  "source_run": "retrieval-tune-plain-20261201T194747",
+  "metrics": {
+    "questions": 34,
+    "hit5": 0.8824,
+    "mrr": 0.6329,
+    "right_filing_rate": 0.4824,
+    "comparison_balance": 0.7,
+    "by_type": {
+      "compare": {
+        "n": 10,
+        "hit5": 0.8
+      },
+      "numeric": {
+        "n": 7,
+        "hit5": 1.0
+      },
+      "single": {
+        "n": 17,
+        "hit5": 0.8824
+      }
+    }
+  }
+}

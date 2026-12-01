@@ -101,6 +101,10 @@ Retrieval is scored without a model (`make eval-retrieval`): Hit@5 (a chunk from
 company, year and section in the top 5), MRR, right-filing rate, and comparison balance (both
 companies present in a comparison's evidence).
 
+First baseline, M4 plain search on the 34 verified tune questions: Hit@5 0.88, MRR 0.63,
+right-filing rate 0.48, comparison balance 0.70 ([`eval/retrieval_baseline.json`](eval/retrieval_baseline.json)).
+The low right-filing rate is the gap M6's filters and per-company search are built to close.
+
 ## Licence
 
 MIT. See [`LICENSE`](LICENSE).
