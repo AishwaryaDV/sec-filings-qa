@@ -18,6 +18,9 @@ def connect(database_url: str | None = None) -> psycopg.Connection:
     conn = psycopg.connect(database_url or Settings().database_url, autocommit=True)
     conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
     register_vector(conn)
+    # A filtered search through the HNSW index would otherwise stop after ef_search candidates
+    # and could return fewer rows than asked for; strict_order keeps scanning, in exact order.
+    conn.execute("SET hnsw.iterative_scan = strict_order")
     return conn
 
 

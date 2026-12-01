@@ -17,3 +17,10 @@ def test_can_drop_company_names_and_deduplicates():
 
 def test_empty_when_nothing_is_left():
     assert keyword_query("What is it?") == ""
+
+
+def test_drops_multi_word_names_and_possessives():
+    q = keyword_query(
+        "How is General Motors' and Target's EV plan?", drop={"General Motors", "Target"}
+    )
+    assert q == "plan"
