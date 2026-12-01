@@ -113,3 +113,17 @@ def test_split_headings_are_joined():
 def test_short_required_items_mark_the_filing():
     parsed = parse("apple_style")  # fixture items are far below 500 words
     assert parsed.needs_attention and "Item 1: only 88 words" in parsed.warnings
+
+
+def test_repeated_page_headings_inside_an_item_are_removed():
+    from secqa.parse import _strip_repeated_heading
+
+    title = "Risk Factors"
+    assert _strip_repeated_heading("Item 1A. Risk Factors (Continued)", "1A", title) is None
+    assert _strip_repeated_heading("Item 1A", "1A", title) is None  # bare page footer
+    assert _strip_repeated_heading("ITEM 1A. RISK FACTORS", "1A", title) is None
+    # a footer joined to a real subheading keeps the subheading
+    assert _strip_repeated_heading("Item 1 LinkedIn", "1", "Business") == "LinkedIn"
+    # other items' headings and ordinary text are untouched
+    assert _strip_repeated_heading("Item 7 of this report", "1A", title) == "Item 7 of this report"
+    assert _strip_repeated_heading("Our risks include", "1A", title) == "Our risks include"

@@ -214,6 +214,21 @@ def detect_items(lines: list[str]) -> dict[str, tuple[int, int, str]]:
 # --- 3. Overrides, validation, output -----------------------------------------------------
 
 
+def _strip_repeated_heading(line: str, item: str, title: str) -> str | None:
+    """Inside an item, a line repeating that item's own heading is page furniture (Ford prints
+    "Item 1A. Risk Factors (Continued)" on every page; Microsoft's footers are a bare "Item 1A").
+    Return None to drop it, or what is left once the "Item N" prefix is removed (Microsoft's
+    footer can be joined to a real subheading: "Item 1 LinkedIn" keeps "LinkedIn")."""
+    m = _ITEM_RE.match(line)
+    if not m or m.group(1).upper() != item:
+        return line
+    rest = re.sub(r"\(continued\)", "", m.group(2), flags=re.IGNORECASE).strip(" .:-|")
+    if not rest:
+        return None
+    rest_l, title_l = rest.lower().replace("\u2019", "'"), title.lower()
+    return None if title_l.startswith(rest_l) or rest_l.startswith(title_l) else rest
+
+
 def load_overrides(path: Path = OVERRIDES_PATH) -> dict[str, dict[str, dict[str, str]]]:
     if not path.exists():
         return {}
@@ -255,7 +270,11 @@ def parse_filing(
             source = "auto"
         else:
             continue
-        body = lines[start + 1 : end]
+        body = [
+            kept
+            for line in lines[start + 1 : end]
+            if (kept := _strip_repeated_heading(line, item, title)) is not None
+        ]
         text = "\n".join(body)
         if "incorporated herein by reference" in text.lower() and _words(body) < MIN_WORDS:
             notes.append(f"Item {item}: incorporated by reference from another document")
