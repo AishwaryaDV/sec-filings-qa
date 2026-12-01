@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"summary\": \"Both companies assign day-to-day cybersecurity leadership to a dedicated security executive, with board-level oversight provided through a committee (Apple) or the full Board (Microsoft).\", \"rows\": [{\"topic\": \"Executive leader of cybersecurity\", \"cells\": {\"AAPL\": {\"text\": \"Apple's Head of Corporate Information Security has overall responsibility for identifying, assessing and managing material cybersecurity risks, leading a dedicated Information Security team; this person has over 25 years of industry experience and has led the team since 2016.\", \"evidence\": [1]}, \"MSFT\": {\"text\": \"Microsoft's Chief Information Security Officer (CISO) leads the strategy, engineering, and operations of cybersecurity across the company and reports to the EVP of Cloud + AI.\", \"evidence\": [2, 5]}}}, {\"topic\": \"Board-level oversight body\", \"cells\": {\"AAPL\": {\"text\": \"The Audit and Finance Committee (\\\"Audit Committee\\\") of Apple's Board assists the Board in overseeing and monitoring cybersecurity matters, regularly reviewing risks with management and reporting to the full Board as necessary.\", \"evidence\": [1, 3]}, \"MSFT\": {\"text\": \"Microsoft's full Board of Directors oversees cybersecurity risk directly, with scheduled reviews occurring at least quarterly, or more frequently as needed.\", \"evidence\": [2, 4]}}}, {\"topic\": \"Supporting management structure/escalation\", \"cells\": {\"AAPL\": {\"text\": \"Apple's Information Security team coordinates across the company and with a dedicated Supplier Trust team for supplier-related risks, logging and escalating incidents to senior management and the Audit Committee; the Audit Committee also consults Apple's General Counsel and Heads of Compliance and Business Conduct, Business Assurance, and Internal Audit.\", \"evidence\": [1, 3]}, \"MSFT\": {\"text\": \"Microsoft supports its CISO with a Cybersecurity Governance Council (CGC) of executive-level Deputy CISOs overseeing initiatives such as risk assessment approval and regulatory compliance, plus an escalation process to inform senior management and the Board of significant issues.\", \"evidence\": [2, 5]}}}], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6817,
+    "output_tokens": 884
+  },
+  "latency_ms": 9985,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

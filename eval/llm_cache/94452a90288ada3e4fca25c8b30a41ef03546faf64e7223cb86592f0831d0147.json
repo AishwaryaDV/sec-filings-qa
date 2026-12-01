@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"In its fiscal 2025 10-K, Apple disclosed that on March 21, 2024, the DOJ and a number of state and district attorneys general filed a civil antitrust lawsuit against the Company in the U.S. District Court for the District of New Jersey, alleging monopolization or attempted monopolization in the markets for \\\"performance smartphones\\\" and \\\"smartphones\\\" in violation of U.S. antitrust laws [1]. The DOJ is seeking equitable relief to redress the alleged anticompetitive behavior, and various related civil litigation matters have also been filed in state and federal courts alleging similar antitrust violations and seeking monetary damages and other nonmonetary relief [1]. Apple stated that it believes it has substantial defenses and intends to vigorously defend itself [1].\", \"citations\": [1], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4738,
+    "output_tokens": 389
+  },
+  "latency_ms": 6177,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": false, \"answer\": \"The provided excerpts from Target's Item 1A Risk Factors (year ending Jan 31, 2026) do not mention shoplifting, theft, or inventory shrink as a specific risk. The sections included cover product safety/sourcing, vendor and supply chain relationships, owned/exclusive brands, competitive differentiation, capital investments, and business transformation initiatives, but none address shoplifting directly.\", \"citations\": [1, 2, 3, 4, 5, 6], \"refusal_reason\": \"not_in_filings\"}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5527,
+    "output_tokens": 356
+  },
+  "latency_ms": 5984,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

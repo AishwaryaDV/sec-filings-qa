@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"NIKE Direct revenues declined 13% in fiscal 2025, falling from $21.5 billion in fiscal 2024 to $18.8 billion in fiscal 2025, representing approximately 42% of total NIKE Brand revenues for the year [1]. On a currency-neutral basis, NIKE Direct revenues decreased 12%, driven mainly by a 20% decline in NIKE Brand Digital sales (from $12.1 billion in fiscal 2024 to $9.6 billion in fiscal 2025), while NIKE store sales were flat; comparable store sales decreased 1% [2]. Management attributed the decline to a decrease in traffic across NIKE Direct and deliberate actions to reduce the supply of certain footwear products through increased markdowns, which negatively impacted both revenue and gross margin [3]. Regionally, in the Europe, Middle East & Africa segment, Sales through NIKE Direct fell from $5,045 million in fiscal 2024 to $4,235 million in fiscal 2025, a change of \\\"-16\\\" (both on a reported and currency-neutral basis, per the segment table) [5]; in Greater China, NIKE Direct revenues decreased 12% due to a 22% decline in digital sales and a 6% decline in store sales, with comparable store sales down 7% [6].\", \"citations\": [1, 2, 3, 5, 6], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6920,
+    "output_tokens": 849
+  },
+  "latency_ms": 9876,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

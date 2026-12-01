@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"summary\": \"Both retailers rely heavily on their physical store networks to fulfill online orders, offering pickup and delivery directly from stores, though they describe the scale and specific services somewhat differently.\", \"rows\": [{\"topic\": \"Role of stores in fulfilling digital orders\", \"cells\": {\"WMT\": {\"text\": \"Walmart leverages its network of stores and clubs to fulfill and deliver customer eCommerce orders, in addition to shipping from eCommerce fulfillment centers and other distribution facilities.\", \"evidence\": [1]}, \"TGT\": {\"text\": \"Target's stores fulfill the majority of digitally originated sales, with stores fulfilling more than 97 percent of total Merchandise Sales in each of the last three years.\", \"evidence\": [2, 5]}}}, {\"topic\": \"Specific in-store fulfillment options\", \"cells\": {\"WMT\": {\"text\": \"Customers can access pickup or delivery services at over 8,400 Walmart locations globally, building on the Site-to-Store service launched in 2007 that let customers buy online and pick up in stores; substantially all stores also offer same-day pickup and delivery, including in-home delivery and digital pharmacy fulfillment.\", \"evidence\": [3, 6]}, \"TGT\": {\"text\": \"Target offers same-day fulfillment options from stores such as Order Pickup, Drive Up, and Same-Day Delivery, in addition to shipping merchandise directly from stores to guests.\", \"evidence\": [2, 7]}}}, {\"topic\": \"Stated benefits of store-based fulfillment\", \"cells\": {\"WMT\": {\"text\": \"Walmart frames store-based fulfillment as part of an omnichannel strategy combining stores, eCommerce sites, mobile apps, and supply chain to serve customers, supported by about 2.1 million associates as of January 31, 2026.\", \"evidence\": [3]}, \"TGT\": {\"text\": \"Target states that using stores as fulfillment hubs 'provides convenience for our guests at a reduced fulfillment cost.'\", \"evidence\": [5]}}}], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 7016,
+    "output_tokens": 806
+  },
+  "latency_ms": 9445,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

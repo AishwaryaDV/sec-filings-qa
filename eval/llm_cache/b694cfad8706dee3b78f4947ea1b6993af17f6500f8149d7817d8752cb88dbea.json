@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Yes. PepsiCo's 10-K states it is party to litigation asserting claims for public nuisance, and deceptive acts or practices in the conduct of business among other related claims allegedly resulting in plastic pollution in certain areas [2]. The disclosed matters include a lawsuit filed on November 15, 2023 by the Attorney General of New York against PepsiCo, Inc., Frito-Lay, Inc. and Frito-Lay North America, Inc. (the NYS Matter), which the court dismissed in its entirety on November 8, 2024, though the plaintiff gave notice of appeal and filed its brief before the appellate court on January 6, 2026 [2]. A second matter is a lawsuit filed on June 20, 2024 by the Mayor and City Council of Baltimore, Maryland (the Baltimore Matter), in which the Circuit Court for Baltimore City, Maryland, on July 21, 2025, dismissed with prejudice all claims except for public nuisance and stayed the case pending decisions in unrelated cases before the Maryland Supreme Court [2]. A third matter is a lawsuit filed on October 29, 2024 by County Counsel for the County of Los Angeles against PepsiCo, Inc., Pepsi Bottling Ventures LLC, and two other unrelated parties (the Los Angeles Matter), from which Pepsi Bottling Ventures LLC was dismissed on May 21, 2025 [2]. PepsiCo's risk factors also note that packaging waste displaying its brands has in the past resulted in litigation and could continue to do so, and that failure to make progress on sustainability goals, including those concerning single-use plastics, has led to and could continue to lead to increased litigation risk [1][6].\", \"citations\": [1, 2, 6], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6625,
+    "output_tokens": 831
+  },
+  "latency_ms": 10556,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}
