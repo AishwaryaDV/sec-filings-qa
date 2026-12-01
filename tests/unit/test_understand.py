@@ -297,3 +297,9 @@ def test_filter_chips_override_the_question_and_say_so():
     assert q.companies == ["GM"] and q.targets == [("GM", 2024)]
     assert "override" in q.understanding_line()
     assert u("Apple risks", chosen_years=[2019]).refuse == "year_not_indexed"
+
+
+def test_possessive_stranger_listed_beside_an_indexed_company_is_refused():
+    assert u("Compare Apple and Tesla's AI strategy").refuse == "company_not_indexed"
+    assert u("Ford vs Toyota's recalls").refuse == "company_not_indexed"
+    assert u("What did Apple say about the Justice Department's lawsuit?").refuse is None
