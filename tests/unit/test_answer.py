@@ -125,7 +125,9 @@ def test_an_injected_unsupported_number_is_caught_and_twice_means_refusal(tmp_pa
     bad = single("Revenue grew $40 billion [1].", [1])
     result, _ = run_single(tmp_path, bad, bad)
     assert result.unsupported_number and result.kind == "refusal"
-    assert result.errors[0] == ["unsupported_number: '$40 billion' does not appear in evidence [1]"]
+    assert result.errors[0][0].startswith(
+        "unsupported_number: '$40 billion' is not in evidence [1]"
+    )
     assert result.response["message"] == answer.REFUSAL_TEXT["not_in_filings"]
     assert result.response["searched"] == [WMT_EVIDENCE[0].label]
 
@@ -310,3 +312,21 @@ def test_understanding_fallback_asks_the_model_for_companies(tmp_path):
     fallback = answer.model_fallback(client(tmp_path, backend), COMPANIES)
     assert fallback("the biggest US retailer's tariffs").companies == ["WMT"]
     assert "WMT: Walmart Inc." in backend.seen[0][0]["content"]
+
+
+def test_an_unmarked_sentence_is_checked_against_the_listed_citations(tmp_path):
+    result, _ = run_single(tmp_path, single("Revenue grew 4.7%. It was a good year [1].", [1]))
+    assert result.kind == "single" and result.errors == [[]]
+    nothing, _ = run_single(
+        tmp_path / "b", single("Revenue grew 9%.", []), single("Revenue grew 9%.", [])
+    )
+    assert any("no citation" in e for e in nothing.errors[0])
+
+
+def test_a_figure_from_a_table_in_millions_matches_its_written_form(tmp_path):
+    result, _ = run_single(tmp_path, single("Total revenues were $713,163 million [2].", [2]))
+    table = [ev(103, "WMT", "Total revenues | 713,163 | 680,985")]
+    from_table, _ = run_single(
+        tmp_path / "b", single("Total revenues were $713,163 million [1].", [1]), evidence=table
+    )
+    assert result.errors == [[]] and from_table.errors == [[]]

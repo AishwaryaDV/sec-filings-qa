@@ -34,7 +34,7 @@ from secqa.calc import CALCULATE_TOOL, CalcError, Calculation, calculate
 from secqa.companies import Company, load_companies
 from secqa.config import RetrievalConfig
 from secqa.llm_client import CacheMiss, LLMClient, QuotaExceeded, SchemaViolation
-from secqa.numbers import extract_numbers, rounds_to, same_number
+from secqa.numbers import extract_numbers, rounds_to, supported_by
 from secqa.retrieve import Evidence
 from secqa.understand import Catalog, Query, understand
 
@@ -219,35 +219,47 @@ def check_numbers(
     statements: list[tuple[str, list[int]]],
     evidence: list[Evidence],
     calculations: list[Calculation],
+    declared: list[int] | None = None,
 ) -> list[str]:
     """unsupported_number errors: a figure not in a chunk its statement cites, and not a
-    calculator result."""
+    calculator result. A statement without markers is checked against ``declared``, the
+    evidence the answer lists in its citations field."""
     errors = []
-    for text, cited in statements:
+    for text, marked in statements:
+        cited = marked or list(declared or [])
         pool = [
-            m.value
+            m
             for n in cited
             if 1 <= n <= len(evidence)
             for m in extract_numbers(evidence[n - 1].text)
         ]
         for m in extract_numbers(text):
-            if any(same_number(m.value, v) for v in pool):
+            if any(supported_by(m.value, source) for source in pool):
                 continue
             if any(rounds_to(m.value, c.result) for c in calculations):
                 continue
-            where = f"evidence {cited}" if cited else "no cited evidence"
-            errors.append(f"unsupported_number: '{m.raw}' does not appear in {where}")
+            if cited:
+                where = "evidence " + ", ".join(f"[{n}]" for n in cited)
+                errors.append(
+                    f"unsupported_number: '{m.raw}' is not in {where}, which that sentence cites; "
+                    "quote figures exactly as the evidence writes them and cite where they appear"
+                )
+            else:
+                errors.append(
+                    f"unsupported_number: '{m.raw}' is in a sentence with no citation; end each "
+                    "sentence that states a figure with the [n] of the evidence it comes from"
+                )
     return errors
 
 
 def check_calculations(calculations: list[Calculation], evidence: list[Evidence]) -> list[str]:
     """Calculator inputs must be figures from the evidence (in any unit scale)."""
-    pool = [m.value for e in evidence for m in extract_numbers(e.text)]
+    pool = [m for e in evidence for m in extract_numbers(e.text)]
     errors = []
     for c in calculations:
         for value in (c.a, c.b):
             scaled = [value * 10**k for k in (0, 3, 6, 9)]
-            if not any(same_number(s, v) for s in scaled for v in pool):
+            if not any(supported_by(s, source) for s in scaled for source in pool):
                 errors.append(f"unsupported_number: calculate input {value} is not in the evidence")
     return errors
 
@@ -266,7 +278,7 @@ def validate_single(
         return errors
     if not cited:
         errors.append("an answerable answer needs at least one citation")
-    errors += check_numbers(_statements(data["answer"]), evidence, calculations)
+    errors += check_numbers(_statements(data["answer"]), evidence, calculations, sorted(cited))
     return errors + check_calculations(calculations, evidence)
 
 

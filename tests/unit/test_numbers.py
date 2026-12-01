@@ -38,6 +38,7 @@ def test_figures_are_normalised(text, expected):
         "as cited [1] and [E2] and [1, 3]",
         "the 10-K, GLP-1 drugs, Q4 and Item 1A or Item 1B",
         "1. a list item\n2) another",
+        "as of December 31, 2025 and Sept. 26",
     ],
 )
 def test_non_figures_are_skipped(text):

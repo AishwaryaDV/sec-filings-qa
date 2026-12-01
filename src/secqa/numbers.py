@@ -39,6 +39,9 @@ NUMBER = re.compile(
     """,
     re.VERBOSE | re.IGNORECASE,
 )
+MONTH_BEFORE = re.compile(
+    r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+$", re.IGNORECASE
+)
 CITATION = re.compile(r"\[(?:E)?\d+(?:\s*,\s*(?:E)?\d+)*\]")
 LIST_NUMBER = re.compile(r"^\s*\d+[.)]\s", re.MULTILINE)
 
@@ -47,6 +50,7 @@ class Mention(BaseModel):
     raw: str
     value: Decimal
     percent: bool
+    scaled: bool  # written with a dollar sign, a scale word or a percent sign
     start: int
 
 
@@ -70,6 +74,8 @@ def extract_numbers(text: str) -> list[Mention]:
         has_unit = m.group("dollar") or m.group("pct") or m.group("scale") or m.group("abbr")
         if not has_unit and re.fullmatch(r"(19|20)\d{2}", m.group("num")):
             continue  # a year
+        if not has_unit and MONTH_BEFORE.search(clean[max(0, m.start() - 12) : m.start()]):
+            continue  # a day of the month: "December 31"
         scale = (m.group("scale") or m.group("abbr") or "").lower()
         value = num * SCALES.get(scale, Decimal(1))
         found.append(
@@ -77,6 +83,7 @@ def extract_numbers(text: str) -> list[Mention]:
                 raw=m.group(0).strip(),
                 value=value,
                 percent=bool(m.group("pct")),
+                scaled=bool(has_unit),
                 start=m.start(),
             )
         )
@@ -85,6 +92,17 @@ def extract_numbers(text: str) -> list[Mention]:
 
 def same_number(a: Decimal, b: Decimal) -> bool:
     return abs(a) == abs(b)
+
+
+TABLE_SCALES = (Decimal(1), Decimal(10) ** 3, Decimal(10) ** 6, Decimal(10) ** 9)
+
+
+def supported_by(figure: Decimal, source: Mention) -> bool:
+    """Whether a figure in an answer is the source figure. A bare source number may be from a
+    table printed "in thousands" or "in millions", so "$4,235 million" matches a bare "4,235"."""
+    if source.scaled:
+        return same_number(figure, source.value)
+    return any(same_number(figure, source.value * s) for s in TABLE_SCALES)
 
 
 def rounds_to(answer: Decimal, exact: Decimal) -> bool:
