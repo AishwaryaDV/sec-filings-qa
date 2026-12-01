@@ -22,7 +22,7 @@ questions:
     years: [2026]
     gold_items: ["1A"]
     must_contain_all: []
-    must_contain_any: ["reputational", "legal harm", "offensive", "inaccurate"]
+    must_contain_any: ["reputational", "legal harm", "inaccurate"]
     gold_numbers: []
     expected_refusal: null
     evidence:
@@ -102,7 +102,7 @@ questions:
     must_contain_all: []
     must_contain_any:
       AAPL: ["Audit Committee", "Head of Corporate Information Security"]
-      MSFT: ["Board of Directors", "CISO"]
+      MSFT: ["Board of Directors", "Board", "CISO", "Chief Information Security Officer"]
     gold_numbers: []
     expected_refusal: null
     evidence:
@@ -113,10 +113,10 @@ questions:
   - id: tech-c3
     type: compare
     verified: false
-    question: "Compare the competition Apple and Microsoft say they face in their core businesses."
+    question: "Compare the competition Apple faces in its products with the competition Microsoft's Azure cloud faces."
     companies: [AAPL, MSFT]
     years: [2026, 2026]
-    gold_items: ["1"]
+    gold_items: ["1", "1A"]
     must_contain_all: []
     must_contain_any:
       AAPL: ["aggressive price competition", "gross margins", "price sensitivity"]
@@ -125,8 +125,9 @@ questions:
     expected_refusal: null
     evidence:
       - {ticker: AAPL, fiscal_year: 2026, item: "1", quote: "The markets for the Company's products and services are highly competitive and are characterized by aggressive price competition, downward pressure on gross margins, continual improvement in product performance, and price sensitivity on the part of consumers and businesses."}
+      - {ticker: AAPL, fiscal_year: 2026, item: "1A", quote: "The Company's products and services are offered in highly competitive global markets characterized by aggressive price competition, downward pressure on gross margins, continual improvement in product performance, and price sensitivity on the part of consumers and businesses."}
       - {ticker: MSFT, fiscal_year: 2026, item: "1", quote: "Azure faces diverse competition from cloud service providers and open-source offerings. Azure's competitive advantage includes enabling a hybrid cloud, allowing deployment of existing datacenters with our public cloud into a single, cohesive infrastructure, and the ability to run at a scale that meets the needs of businesses of all sizes and complexities."}
-    notes: "Microsoft's Item 1 lists competition per business; Azure is the most relevant core-business passage."
+    notes: "Names Azure so the Microsoft side has one right answer (its Item 1 lists competition per business). Apple's sentence is in both Item 1 and Item 1A."
 
   - id: tech-n1
     type: numeric
@@ -152,7 +153,7 @@ questions:
     gold_items: ["1"]
     must_contain_all: []
     must_contain_any: ["167,000"]
-    gold_numbers: ["approximately 167,000"]
+    gold_numbers: ["167,000"]
     expected_refusal: null
     evidence:
       - {ticker: AAPL, fiscal_year: 2026, item: "1", quote: "As of September 26, 2026, the Company had approximately 167,000 full-time equivalent employees."}

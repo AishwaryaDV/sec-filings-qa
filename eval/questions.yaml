@@ -45,7 +45,6 @@ questions:
   must_contain_any:
   - reputational
   - legal harm
-  - offensive
   - inaccurate
   gold_numbers: []
   evidence:
@@ -194,7 +193,9 @@ questions:
     - Head of Corporate Information Security
     MSFT:
     - Board of Directors
+    - Board
     - CISO
+    - Chief Information Security Officer
   gold_numbers: []
   evidence:
   - ticker: AAPL
@@ -219,7 +220,8 @@ questions:
   type: compare
   split: tune
   verified: false
-  question: Compare the competition Apple and Microsoft say they face in their core businesses.
+  question: Compare the competition Apple faces in its products with the competition Microsoft's Azure
+    cloud faces.
   companies:
   - AAPL
   - MSFT
@@ -228,6 +230,7 @@ questions:
   - 2026
   gold_items:
   - '1'
+  - 1A
   must_contain_all: []
   must_contain_any:
     AAPL:
@@ -246,6 +249,12 @@ questions:
     quote: The markets for the Company's products and services are highly competitive and are characterized
       by aggressive price competition, downward pressure on gross margins, continual improvement in product
       performance, and price sensitivity on the part of consumers and businesses.
+  - ticker: AAPL
+    fiscal_year: 2026
+    item: 1A
+    quote: The Company's products and services are offered in highly competitive global markets characterized
+      by aggressive price competition, downward pressure on gross margins, continual improvement in product
+      performance, and price sensitivity on the part of consumers and businesses.
   - ticker: MSFT
     fiscal_year: 2026
     item: '1'
@@ -253,7 +262,8 @@ questions:
       competitive advantage includes enabling a hybrid cloud, allowing deployment of existing datacenters
       with our public cloud into a single, cohesive infrastructure, and the ability to run at a scale
       that meets the needs of businesses of all sizes and complexities.
-  notes: Microsoft's Item 1 lists competition per business; Azure is the most relevant core-business passage.
+  notes: Names Azure so the Microsoft side has one right answer (its Item 1 lists competition per business).
+    Apple's sentence is in both Item 1 and Item 1A.
 - id: tech-n1
   type: numeric
   split: holdout
@@ -293,7 +303,7 @@ questions:
   must_contain_any:
   - 167,000
   gold_numbers:
-  - approximately 167,000
+  - 167,000
   evidence:
   - ticker: AAPL
     fiscal_year: 2026
@@ -314,7 +324,9 @@ questions:
   must_contain_all: []
   must_contain_any:
   - public nuisance
-  - plastic pollution
+  - Baltimore
+  - Los Angeles
+  - Virgin Islands
   gold_numbers: []
   evidence:
   - ticker: PEP
@@ -323,8 +335,25 @@ questions:
     quote: We are party to the following litigation asserting claims for public nuisance, and deceptive
       acts or practices in the conduct of business among other related claims allegedly resulting in plastic
       pollution in certain areas.
-  notes: Latest-year Item 3 question with no year stated; answer should mention the plastic pollution
-    / public nuisance suits (NY, Baltimore, Los Angeles).
+  - ticker: PEP
+    fiscal_year: 2025
+    item: '3'
+    quote: On June 20, 2024, the Mayor and City Council of Baltimore, Maryland filed a lawsuit against
+      PepsiCo, Inc., Frito-Lay, Inc., Frito-Lay North America, Inc., and several other unrelated parties
+  - ticker: PEP
+    fiscal_year: 2025
+    item: '3'
+    quote: On October 29, 2024, County Counsel for the County of Los Angeles, on behalf of the people
+      of the State of California, filed a lawsuit against PepsiCo, Inc., Pepsi Bottling Ventures LLC,
+      and two other unrelated parties (the Los Angeles Matter).
+  - ticker: PEP
+    fiscal_year: 2025
+    item: '3'
+    quote: On April 11, 2025, the Commissioner of the Department of Licensing and Consumer Affairs and
+      Government of the United States Virgin Islands filed a lawsuit against PepsiCo, Inc., PepsiCo Caribbean,
+      Inc., and two other unrelated parties (the USVI Matter).
+  notes: Latest-year Item 3 question with no year stated; answer should name the public nuisance suits
+    (New York, Baltimore, Los Angeles, US Virgin Islands).
 - id: bev-s2
   type: single
   split: tune
@@ -359,10 +388,12 @@ questions:
   - 2024
   gold_items:
   - '3'
+  - '7'
   must_contain_all: []
   must_contain_any:
   - transfer pricing
   - foreign affiliates
+  - Tax Court
   gold_numbers: []
   evidence:
   - ticker: KO
@@ -370,7 +401,14 @@ questions:
     item: '3'
     quote: The Notice concerned the Company's transfer pricing between its U.S. parent company and certain
       of its foreign affiliates.
-  notes: Item 3 question with explicit fiscal year; answer should identify the transfer pricing dispute.
+  - ticker: KO
+    fiscal_year: 2024
+    item: '7'
+    quote: On November 18, 2020, the Tax Court issued the Opinion regarding the Company's 2015 litigation
+      with the IRS involving transfer pricing tax adjustments in which it predominantly sided with the
+      IRS.
+  notes: Explicit fiscal year; the dispute is in Item 3 and Item 7. Answer should identify the transfer
+    pricing dispute.
 - id: bev-s4
   type: single
   split: tune
@@ -382,6 +420,7 @@ questions:
   - 2025
   gold_items:
   - '7'
+  - 1A
   must_contain_all: []
   must_contain_any:
   - supply chain
@@ -394,7 +433,14 @@ questions:
     quote: The imposition of tariffs (including U.S. tariffs imposed or threatened to be imposed on China,
       the European Union, Canada and Mexico and other countries and any tariffs imposed by such countries)
       have impacted and could continue to impact our supply chain resulting in increased input costs
-  notes: MD&A question from the 'Risks Associated with Tariffs' subsection.
+  - ticker: PEP
+    fiscal_year: 2025
+    item: 1A
+    quote: In addition, the imposition of tariffs (including U.S. tariffs imposed or threatened to be
+      imposed on China, the European Union, Canada and Mexico and other countries and any tariffs imposed
+      by such countries) have impacted and could continue to impact our supply chain resulting in increased
+      input costs, including the cost of certain raw materials and packaging.
+  notes: The same tariff sentence is in Item 7 (Risks Associated with Tariffs) and Item 1A.
 - id: bev-s5
   type: single
   split: tune
@@ -409,6 +455,7 @@ questions:
   must_contain_all: []
   must_contain_any:
   - HFCS
+  - high fructose corn syrup
   - nutritive sweetener
   gold_numbers: []
   evidence:
@@ -418,6 +465,11 @@ questions:
     quote: In addition to water, the principal raw materials used in our business are nutritive and non-nutritive
       sweeteners. In the United States, the principal nutritive sweetener is HFCS, which is nutritionally
       equivalent to sugar.
+  - ticker: KO
+    fiscal_year: 2025
+    item: '1'
+    quote: We and our bottling partners use various ingredients in our business, such as sucrose, high
+      fructose corn syrup ("HFCS")
   notes: Item 1 raw materials question; answer is HFCS (high fructose corn syrup).
 - id: bev-c1
   type: compare
@@ -435,11 +487,12 @@ questions:
   must_contain_all: []
   must_contain_any:
     KO:
-    - weight-loss drugs
     - consumption patterns
+    - obesity
     PEP:
-    - weight-loss drugs
     - GLP-1
+    - diet
+    - eating habits
   gold_numbers: []
   evidence:
   - ticker: KO
@@ -512,27 +565,30 @@ questions:
   must_contain_all: []
   must_contain_any:
     KO:
-    - strong competitors
-    - private-label
-    - new industry entrants
+    - PepsiCo
+    - primary competitor
+    - Nestlé
+    - Keurig Dr Pepper
     PEP:
     - The Coca-Cola Company
+    - Coca-Cola
     - primary beverage competitor
   gold_numbers: []
   evidence:
   - ticker: KO
     fiscal_year: 2025
     item: '1'
-    quote: Our competitive challenges include strong competitors in all geographic regions; in many countries,
-      a concentrated retail sector with powerful buyers able to freely choose among Company products,
-      products of competitive beverage suppliers and individual retailers' own store or private-label
-      beverage brands; new industry entrants
+    quote: In many of the countries in which we do business, PepsiCo, Inc. is a primary competitor. Other
+      significant competitors include, but are not limited to, Nestlé S.A., Keurig Dr Pepper Inc., Danone
+      S.A., Suntory Beverage & Food Limited, Anheuser-Busch InBev, Kirin Holdings, Heineken N.V., Diageo
+      plc and Red Bull GmbH.
   - ticker: PEP
     fiscal_year: 2025
     item: '1'
     quote: In many countries in which our products are sold, including the United States, The Coca-Cola
       Company is our primary beverage competitor.
-  notes: 'Asymmetric: PepsiCo names Coca-Cola as primary competitor; Coca-Cola describes competitors generically.'
+  notes: Each names the other as its primary competitor; Coca-Cola also lists Nestlé, Keurig Dr Pepper
+    and others.
 - id: bev-n1
   type: numeric
   split: tune
@@ -549,7 +605,7 @@ questions:
   - 306,000
   - worldwide
   gold_numbers:
-  - approximately 306,000
+  - 306,000
   evidence:
   - ticker: PEP
     fiscal_year: 2025
@@ -568,6 +624,7 @@ questions:
   - 2025
   gold_items:
   - '1'
+  - '7'
   must_contain_all: []
   must_contain_any:
   - 33.8 billion
@@ -580,7 +637,13 @@ questions:
     item: '1'
     quote: The Coca-Cola system sold 33.8 billion and 33.7 billion unit cases of our products in 2025
       and 2024, respectively.
-  notes: Same sentence also gives the 2024 figure (33.7 billion); answer must pick 2025.
+  - ticker: KO
+    fiscal_year: 2025
+    item: '7'
+    quote: The Coca-Cola system sold 33.8 billion and 33.7 billion unit cases of our products in 2025
+      and 2024, respectively.
+  notes: The sentence is in Item 1 and Item 7; it also gives the 2024 figure (33.7 billion); answer must
+    pick 2025.
 - id: ret-s1
   type: single
   split: tune
@@ -620,7 +683,6 @@ questions:
   must_contain_all: []
   must_contain_any:
   - Driver Platform
-  - Federal Trade Commission
   gold_numbers: []
   evidence:
   - ticker: WMT
@@ -673,10 +735,10 @@ questions:
   - 2025
   gold_items:
   - '7'
-  must_contain_all: []
-  must_contain_any:
+  must_contain_all:
   - VIZIO
   - $1.9 billion
+  must_contain_any: []
   gold_numbers: []
   evidence:
   - ticker: WMT
@@ -684,7 +746,8 @@ questions:
     item: '7'
     quote: In December 2024, the Walmart U.S. segment completed the acquisition of VIZIO Holding Corp.
       for net cash consideration of $1.9 billion.
-  notes: Specific-year MD&A fact; tests retrieval from the FY2025 filing rather than the latest.
+  notes: Specific-year MD&A fact; tests retrieval from the FY2025 filing rather than the latest. Asks
+    two things, so both are required.
 - id: ret-s5
   type: single
   split: tune
@@ -726,13 +789,13 @@ questions:
   must_contain_all: []
   must_contain_any:
     WMT:
-    - tariffs
     - trade policies
     - trade barriers
+    - sanctions
     TGT:
-    - tariffs
     - trade policy
     - raising prices
+    - alternative sources
   gold_numbers: []
   evidence:
   - ticker: WMT
@@ -809,15 +872,28 @@ questions:
   must_contain_all: []
   must_contain_any:
     WMT:
+    - same-day pickup
     - picked up
-    - pickup
-    - delivery
+    - fulfill and deliver
     TGT:
     - Order Pickup
     - Drive Up
     - Same-Day Delivery
   gold_numbers: []
   evidence:
+  - ticker: WMT
+    fiscal_year: 2026
+    item: '1'
+    quote: Substantially all our stores provide same-day pickup and delivery, offering expedited delivery
+      options that enable us to reach customers faster and in the ways they prefer, including in-home
+      delivery and digital pharmacy fulfillment.
+  - ticker: WMT
+    fiscal_year: 2026
+    item: '1'
+    quote: As an omnichannel retailer, we ship merchandise purchased by customers on our eCommerce platforms
+      by a number of methods from multiple locations, including leveraging our network of stores and clubs
+      to fulfill and deliver customer orders, as well as shipping directly from eCommerce fulfillment
+      centers and other distribution facilities.
   - ticker: WMT
     fiscal_year: 2026
     item: 1A
@@ -831,7 +907,7 @@ questions:
     quote: Our stores fulfill the majority of digitally originated sales, which allows improved product
       availability, faster fulfillment times, reduced shipping costs, and allows us to offer guests a
       suite of same-day fulfillment options such as Order Pickup, Drive Up, and Same-Day Delivery.
-  notes: Different items per company (WMT 1A, TGT 1); tests cross-item retrieval.
+  notes: Both answer mainly in Item 1; Walmart also mentions store pickup in Item 1A.
 - id: ret-n1
   type: numeric
   split: tune
@@ -861,7 +937,7 @@ questions:
   type: numeric
   split: tune
   verified: false
-  question: By how much did Target's comparable sales change in fiscal 2026?
+  question: By how much did Target's comparable sales change in its fiscal year ended January 2026?
   companies:
   - TGT
   years:
@@ -880,8 +956,8 @@ questions:
     item: '7'
     quote: Comparable sales decreased 2.6 percent, driven by a 2.2 percent decrease in traffic and a 0.4
       percent decrease in average transaction amount.
-  notes: Target calls this year '2025' in its text; fiscal_year 2026 per period end -- tests year mapping.
-    Prose bullet, not the table.
+  notes: Target calls this year 'fiscal 2025' in its own text, so the question names the end date to stay
+    unambiguous; fiscal_year 2026 per period end. Prose bullet, not the table.
 - id: auto-s1
   type: single
   split: tune
@@ -921,10 +997,9 @@ questions:
   - 2024
   gold_items:
   - '3'
-  must_contain_all: []
-  must_contain_any:
+  must_contain_all:
   - $14.6 million
-  - civil penalties
+  must_contain_any: []
   gold_numbers: []
   evidence:
   - ticker: GM
@@ -977,8 +1052,9 @@ questions:
   - '7'
   must_contain_all: []
   must_contain_any:
-  - Mustang Mach-E
-  - F-150 Lightning
+  - EBIT loss
+  - $5,076 million
+  - 35%
   - lower net pricing
   gold_numbers: []
   evidence:
@@ -989,6 +1065,11 @@ questions:
       and F-150 Lightning wholesales due to competitive market conditions, offset partially by the introduction
       of the Explorer BEV and Capri in Europe. Full year 2024 revenue decreased 35%, driven primarily
       by lower net pricing and lower wholesales.
+  - ticker: F
+    fiscal_year: 2024
+    item: '7'
+    quote: Ford Model e's 2024 full year EBIT loss was $5,076 million, a $375 million higher loss than
+      a year ago, with an EBIT margin of negative 131.8%.
   notes: Explicit 2024 year; MD&A segment discussion.
 - id: auto-s5
   type: single
@@ -1001,6 +1082,8 @@ questions:
   - 2025
   gold_items:
   - '1'
+  - 1A
+  - '7'
   must_contain_all: []
   must_contain_any:
   - personal vehicles
@@ -1016,6 +1099,16 @@ questions:
       Cruise leadership team to restructure Cruise's operations and have combined the GM and Cruise technical
       efforts to build on the success of Super Cruise and prioritize the development of advanced driver-assistance
       systems (ADAS) on a path to fully autonomous personal vehicles.
+  - ticker: GM
+    fiscal_year: 2025
+    item: 1A
+    quote: In December 2024, we announced plans to refocus our autonomous driving strategy on personal
+      vehicles and that we would no longer fund Cruise's robotaxi development work.
+  - ticker: GM
+    fiscal_year: 2025
+    item: '7'
+    quote: In December 2024, we announced that we will no longer fund Cruise's robotaxi development work
+      and will refocus our autonomous driving strategy on personal vehicles.
   notes: Latest year; Item 1 Business description of Cruise refocus.
 - id: auto-c1
   type: compare
@@ -1041,6 +1134,7 @@ questions:
     - realign
     - EV capacity
     - customer demand
+    - $7.9 billion
   gold_numbers: []
   evidence:
   - ticker: F
@@ -1055,6 +1149,12 @@ questions:
     quote: Despite our recent EV sales growth, U.S. regulatory and economic policy changes have impacted
       our expectations regarding the pace of EV growth and consumer demand. We have taken actions to strategically
       realign our EV capacity and manufacturing footprint with the slowing in customer demand for EVs.
+  - ticker: GM
+    fiscal_year: 2025
+    item: '7'
+    quote: In the three months ended September 30, 2025 and December 31, 2025, to realign our EV capacity
+      and manufacturing footprint to consumer demand, we recorded charges of $1.6 billion and $6.0 billion.
+      For the year ended December 31, 2025, we recorded charges in GMNA of $7.9 billion.
   notes: Brief's demo question; both scaled back EV plans in 2025.
 - id: auto-c2
   type: compare
@@ -1111,11 +1211,11 @@ questions:
   must_contain_all: []
   must_contain_any:
     F:
-    - tariffs
+    - $3 billion
+    - $2 billion
     - increased costs
     - disruption
     GM:
-    - tariffs
     - EBIT-adjusted
     - $3.1 billion
   gold_numbers: []
@@ -1126,6 +1226,12 @@ questions:
     quote: Tariffs implemented to date in the United States and elsewhere have caused significant disruption,
       increased costs (both directly and indirectly), and uncertainty in the automotive industry, including
       for Ford, other OEMs, suppliers, and dealers, as well as customers.
+  - ticker: F
+    fiscal_year: 2025
+    item: '7'
+    quote: In 2025, Ford's gross costs related to tariffs implemented or revised in 2025 was about $3
+      billion, including the impact of tariff relief, and the net EBIT impact was about $2 billion after
+      offsets.
   - ticker: GM
     fiscal_year: 2025
     item: '7'
@@ -1161,7 +1267,7 @@ questions:
   type: numeric
   split: tune
   verified: false
-  question: How much did GM's EV strategic realignment cost in charges in 2025?
+  question: How much did charges for GM's EV strategic realignment add to its costs in 2025?
   companies:
   - GM
   years:
@@ -1179,7 +1285,8 @@ questions:
     item: '7'
     quote: 'In the year ended December 31, 2025, increased Cost was primarily due to: (1) charges of $7.7
       billion due to our EV strategic realignment;'
-  notes: Figure from MD&A prose; distractor numbers nearby ($3.1 billion tariffs).
+  notes: 'The cost line: $7.7 billion of charges raised Cost. GMNA''s total EV charges were $7.9 billion,
+    which answers a different question. Distractor nearby ($3.1 billion tariffs).'
 - id: app-s1
   type: single
   split: holdout
@@ -1261,34 +1368,29 @@ questions:
   type: single
   split: holdout
   verified: false
-  question: What was Under Armour's 2025 restructuring plan intended to do and how much was it expected
+  question: What was Under Armour's 2025 restructuring plan intended to do and how much is it now expected
     to cost?
   companies:
   - UAA
   years:
-  - 2025
+  - 2026
   gold_items:
   - '7'
-  must_contain_all: []
+  must_contain_all:
+  - $305 million
   must_contain_any:
   - operational efficiencies
-  - $140 million
-  - $160 million
   gold_numbers: []
   evidence:
   - ticker: UAA
-    fiscal_year: 2025
+    fiscal_year: 2026
     item: '7'
-    quote: On May 15, 2024, our Board of Directors approved a restructuring plan (the "2025 restructuring
-      plan") designed to strengthen and support our financial and operational efficiencies.
-  - ticker: UAA
-    fiscal_year: 2025
-    item: '7'
-    quote: On September 5, 2024, our Board of Directors approved a $70 million increase to the 2025 restructuring
-      plan, resulting in an updated restructuring plan of approximately $140 million to $160 million of
-      pre-tax restructuring and related charges, which is expected to be substantially complete by the
-      end of Fiscal 2026.
-  notes: Named plan in the FY2025 MD&A; tests retrieval from the older filing.
+    quote: During Fiscal 2025, our Board of Directors approved a restructuring plan (the "2025 restructuring
+      plan") designed to strengthen and support our financial and operational efficiencies. On May 11,
+      2026, our Board of Directors approved an increase of up to $50 million of additional charges, resulting
+      in a total restructuring plan of approximately $305 million
+  notes: The plan's name contains "2025" but the question asks for the current cost, so the latest filing
+    (about $305 million) is right; the FY2025 filing's $140-160 million is out of date.
 - id: app-s5
   type: single
   split: holdout
@@ -1369,16 +1471,20 @@ questions:
   - 2026
   gold_items:
   - 1A
+  - 7A
   must_contain_all: []
   must_contain_any:
     NKE:
     - various currencies
     - U.S. Dollar
     - exchange rates
+    - product sourcing
+    - hedge
     UAA:
     - translation
     - local foreign currencies
     - U.S. dollars
+    - derivative instruments
   gold_numbers: []
   evidence:
   - ticker: NKE
@@ -1395,12 +1501,30 @@ questions:
       foreign currencies, and we are exposed to potential gains or losses from the translation of those
       amounts into U.S. dollars for consolidation into our financial statements. These amounts can be
       material.
-  notes: Currency risk discussed in both Item 1A sections.
+  - ticker: NKE
+    fiscal_year: 2026
+    item: 7A
+    quote: We are exposed to foreign currency fluctuations, primarily as a result of our international
+      sales, product sourcing and funding activities.
+  - ticker: NKE
+    fiscal_year: 2026
+    item: 7A
+    quote: We use forward and option contracts to hedge certain anticipated, but not yet firmly committed,
+      transactions as well as certain firm commitments and the related receivables and payables, including
+      third-party and intercompany transactions.
+  - ticker: UAA
+    fiscal_year: 2026
+    item: 7A
+    quote: We are exposed to global market risks, including the effects of changes in foreign currency
+      and interest rates. We use derivative instruments to manage financial exposures that occur in the
+      normal course of business and do not hold or issue derivatives for trading or speculative purposes.
+  notes: Currency risk is in both companies' Item 1A and in their Item 7A market-risk sections.
 - id: app-c3
   type: compare
   split: holdout
   verified: false
-  question: How did direct-to-consumer sales change at Nike and Under Armour last year?
+  question: How did direct-to-consumer sales change at Nike and Under Armour in their most recent fiscal
+    year?
   companies:
   - NKE
   - UAA
@@ -1415,6 +1539,7 @@ questions:
     - $17.7 billion
     - $18.8 billion
     - decrease in traffic
+    - down 6%
     UAA:
     - decreased 1.7%
     - direct-to-consumer revenue
@@ -1425,12 +1550,18 @@ questions:
     item: '7'
     quote: NIKE Direct revenues were $17.7 billion in fiscal 2026 compared to $18.8 billion in fiscal
       2025, primarily driven by a decrease in traffic.
+  - ticker: NKE
+    fiscal_year: 2026
+    item: '7'
+    quote: NIKE Direct revenues were $17.7 billion in fiscal 2026 compared to $18.8 billion in fiscal
+      2025, down 6% on a reported basis.
   - ticker: UAA
     fiscal_year: 2026
     item: '7'
     quote: Within our distribution channels, wholesale revenue decreased 4.9% and direct-to-consumer revenue
       decreased 1.7%.
-  notes: Both companies' DTC channels declined in FY2026; Nike via NIKE Direct (traffic), UA -1.7%.
+  notes: Says 'most recent' because the brief maps 'last year' to the older filing. Both DTC channels
+    declined in FY2026; Nike down 6% (traffic), UA down 1.7%.
 - id: app-n1
   type: numeric
   split: tune

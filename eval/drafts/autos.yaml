@@ -20,8 +20,8 @@ questions:
     companies: [GM]
     years: [2024]
     gold_items: ["3"]
-    must_contain_all: []
-    must_contain_any: ["$14.6 million", "civil penalties"]
+    must_contain_all: ["$14.6 million"]
+    must_contain_any: []
     gold_numbers: []
     expected_refusal: null
     evidence:
@@ -49,11 +49,12 @@ questions:
     years: [2024]
     gold_items: ["7"]
     must_contain_all: []
-    must_contain_any: ["Mustang Mach-E", "F-150 Lightning", "lower net pricing"]
+    must_contain_any: ["EBIT loss", "$5,076 million", "35%", "lower net pricing"]
     gold_numbers: []
     expected_refusal: null
     evidence:
       - {ticker: F, fiscal_year: 2024, item: "7", quote: "In 2024, Ford Model e's wholesales decreased 9% from a year ago, reflecting lower Mustang Mach-E and F-150 Lightning wholesales due to competitive market conditions, offset partially by the introduction of the Explorer BEV and Capri in Europe. Full year 2024 revenue decreased 35%, driven primarily by lower net pricing and lower wholesales."}
+      - {ticker: F, fiscal_year: 2024, item: "7", quote: "Ford Model e's 2024 full year EBIT loss was $5,076 million, a $375 million higher loss than a year ago, with an EBIT margin of negative 131.8%."}
     notes: "Explicit 2024 year; MD&A segment discussion."
   - id: auto-s5
     type: single
@@ -61,13 +62,15 @@ questions:
     question: "What is GM doing with Cruise now that it has stopped robotaxi work?"
     companies: [GM]
     years: [2025]
-    gold_items: ["1"]
+    gold_items: ["1", "1A", "7"]
     must_contain_all: []
     must_contain_any: ["personal vehicles", "Super Cruise", "ADAS"]
     gold_numbers: []
     expected_refusal: null
     evidence:
       - {ticker: GM, fiscal_year: 2025, item: "1", quote: "GM Cruise Holdings LLC (Cruise Holdings), our wholly-owned subsidiary, has refocused from robotaxi development to developing our automated driving systems for personal vehicles. We worked with the Cruise leadership team to restructure Cruise's operations and have combined the GM and Cruise technical efforts to build on the success of Super Cruise and prioritize the development of advanced driver-assistance systems (ADAS) on a path to fully autonomous personal vehicles."}
+      - {ticker: GM, fiscal_year: 2025, item: "1A", quote: "In December 2024, we announced plans to refocus our autonomous driving strategy on personal vehicles and that we would no longer fund Cruise's robotaxi development work."}
+      - {ticker: GM, fiscal_year: 2025, item: "7", quote: "In December 2024, we announced that we will no longer fund Cruise's robotaxi development work and will refocus our autonomous driving strategy on personal vehicles."}
     notes: "Latest year; Item 1 Business description of Cruise refocus."
   - id: auto-c1
     type: compare
@@ -77,12 +80,13 @@ questions:
     years: [2025, 2025]
     gold_items: ["7", "1"]
     must_contain_all: []
-    must_contain_any: {F: ["F-150 Lightning", "cancelling three", "EV manufacturing capacity"], GM: ["realign", "EV capacity", "customer demand"]}
+    must_contain_any: {F: ["F-150 Lightning", "cancelling three", "EV manufacturing capacity"], GM: ["realign", "EV capacity", "customer demand", "$7.9 billion"]}
     gold_numbers: []
     expected_refusal: null
     evidence:
       - {ticker: F, fiscal_year: 2025, item: "7", quote: "In December 2025, we announced our decision to rationalize our EV manufacturing capacity and product roadmap, including cancelling three previously planned EVs and ending production of the current generation F-150 Lightning EV."}
       - {ticker: GM, fiscal_year: 2025, item: "1", quote: "Despite our recent EV sales growth, U.S. regulatory and economic policy changes have impacted our expectations regarding the pace of EV growth and consumer demand. We have taken actions to strategically realign our EV capacity and manufacturing footprint with the slowing in customer demand for EVs."}
+      - {ticker: GM, fiscal_year: 2025, item: "7", quote: "In the three months ended September 30, 2025 and December 31, 2025, to realign our EV capacity and manufacturing footprint to consumer demand, we recorded charges of $1.6 billion and $6.0 billion. For the year ended December 31, 2025, we recorded charges in GMNA of $7.9 billion."}
     notes: "Brief's demo question; both scaled back EV plans in 2025."
   - id: auto-c2
     type: compare
@@ -107,11 +111,12 @@ questions:
     years: [2025, 2025]
     gold_items: ["7"]
     must_contain_all: []
-    must_contain_any: {F: ["tariffs", "increased costs", "disruption"], GM: ["tariffs", "EBIT-adjusted", "$3.1 billion"]}
+    must_contain_any: {F: ["$3 billion", "$2 billion", "increased costs", "disruption"], GM: ["EBIT-adjusted", "$3.1 billion"]}
     gold_numbers: []
     expected_refusal: null
     evidence:
       - {ticker: F, fiscal_year: 2025, item: "7", quote: "Tariffs implemented to date in the United States and elsewhere have caused significant disruption, increased costs (both directly and indirectly), and uncertainty in the automotive industry, including for Ford, other OEMs, suppliers, and dealers, as well as customers."}
+      - {ticker: F, fiscal_year: 2025, item: "7", quote: "In 2025, Ford's gross costs related to tariffs implemented or revised in 2025 was about $3 billion, including the impact of tariff relief, and the net EBIT impact was about $2 billion after offsets."}
       - {ticker: GM, fiscal_year: 2025, item: "7", quote: "In 2025, impacts to earnings before interest and taxes (EBIT)-adjusted from tariffs were $3.1 billion. Based on the current tariff environment, we estimate that impacts to EBIT-adjusted could range from $3.0 billion to $4.0 billion for the year ending December 31, 2026."}
     notes: "Both discuss 2025 tariff impact in MD&A."
   - id: auto-n1
@@ -131,7 +136,7 @@ questions:
   - id: auto-n2
     type: numeric
     verified: false
-    question: "How much did GM's EV strategic realignment cost in charges in 2025?"
+    question: "How much did charges for GM's EV strategic realignment add to its costs in 2025?"
     companies: [GM]
     years: [2025]
     gold_items: ["7"]
@@ -141,4 +146,4 @@ questions:
     expected_refusal: null
     evidence:
       - {ticker: GM, fiscal_year: 2025, item: "7", quote: "In the year ended December 31, 2025, increased Cost was primarily due to: (1) charges of $7.7 billion due to our EV strategic realignment;"}
-    notes: "Figure from MD&A prose; distractor numbers nearby ($3.1 billion tariffs)."
+    notes: "The cost line: $7.7 billion of charges raised Cost. GMNA's total EV charges were $7.9 billion, which answers a different question. Distractor nearby ($3.1 billion tariffs)."

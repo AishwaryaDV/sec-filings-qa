@@ -72,30 +72,25 @@ questions:
 - id: app-s4
   type: single
   verified: false
-  question: What was Under Armour's 2025 restructuring plan intended to do and how much was it expected to cost?
+  question: What was Under Armour's 2025 restructuring plan intended to do and how much is it now expected to cost?
   companies:
   - UAA
   years:
-  - 2025
+  - 2026
   gold_items:
   - '7'
-  must_contain_all: []
+  must_contain_all:
+  - $305 million
   must_contain_any:
   - operational efficiencies
-  - $140 million
-  - $160 million
   gold_numbers: []
   expected_refusal: null
   evidence:
   - ticker: UAA
-    fiscal_year: 2025
+    fiscal_year: 2026
     item: '7'
-    quote: On May 15, 2024, our Board of Directors approved a restructuring plan (the "2025 restructuring plan") designed to strengthen and support our financial and operational efficiencies.
-  - ticker: UAA
-    fiscal_year: 2025
-    item: '7'
-    quote: On September 5, 2024, our Board of Directors approved a $70 million increase to the 2025 restructuring plan, resulting in an updated restructuring plan of approximately $140 million to $160 million of pre-tax restructuring and related charges, which is expected to be substantially complete by the end of Fiscal 2026.
-  notes: Named plan in the FY2025 MD&A; tests retrieval from the older filing.
+    quote: During Fiscal 2025, our Board of Directors approved a restructuring plan (the "2025 restructuring plan") designed to strengthen and support our financial and operational efficiencies. On May 11, 2026, our Board of Directors approved an increase of up to $50 million of additional charges, resulting in a total restructuring plan of approximately $305 million
+  notes: The plan's name contains "2025" but the question asks for the current cost, so the latest filing (about $305 million) is right; the FY2025 filing's $140-160 million is out of date.
 - id: app-s5
   type: single
   verified: false
@@ -166,16 +161,20 @@ questions:
   - 2026
   gold_items:
   - 1A
+  - 7A
   must_contain_all: []
   must_contain_any:
     NKE:
     - various currencies
     - U.S. Dollar
     - exchange rates
+    - product sourcing
+    - hedge
     UAA:
     - translation
     - local foreign currencies
     - U.S. dollars
+    - derivative instruments
   gold_numbers: []
   expected_refusal: null
   evidence:
@@ -187,11 +186,23 @@ questions:
     fiscal_year: 2026
     item: 1A
     quote: Revenues and certain expenses in markets outside of the United States are recognized in local foreign currencies, and we are exposed to potential gains or losses from the translation of those amounts into U.S. dollars for consolidation into our financial statements. These amounts can be material.
-  notes: Currency risk discussed in both Item 1A sections.
+  - ticker: NKE
+    fiscal_year: 2026
+    item: 7A
+    quote: We are exposed to foreign currency fluctuations, primarily as a result of our international sales, product sourcing and funding activities.
+  - ticker: NKE
+    fiscal_year: 2026
+    item: 7A
+    quote: We use forward and option contracts to hedge certain anticipated, but not yet firmly committed, transactions as well as certain firm commitments and the related receivables and payables, including third-party and intercompany transactions.
+  - ticker: UAA
+    fiscal_year: 2026
+    item: 7A
+    quote: We are exposed to global market risks, including the effects of changes in foreign currency and interest rates. We use derivative instruments to manage financial exposures that occur in the normal course of business and do not hold or issue derivatives for trading or speculative purposes.
+  notes: Currency risk is in both companies' Item 1A and in their Item 7A market-risk sections.
 - id: app-c3
   type: compare
   verified: false
-  question: How did direct-to-consumer sales change at Nike and Under Armour last year?
+  question: How did direct-to-consumer sales change at Nike and Under Armour in their most recent fiscal year?
   companies:
   - NKE
   - UAA
@@ -206,6 +217,7 @@ questions:
     - $17.7 billion
     - $18.8 billion
     - decrease in traffic
+    - down 6%
     UAA:
     - decreased 1.7%
     - direct-to-consumer revenue
@@ -216,11 +228,15 @@ questions:
     fiscal_year: 2026
     item: '7'
     quote: NIKE Direct revenues were $17.7 billion in fiscal 2026 compared to $18.8 billion in fiscal 2025, primarily driven by a decrease in traffic.
+  - ticker: NKE
+    fiscal_year: 2026
+    item: '7'
+    quote: NIKE Direct revenues were $17.7 billion in fiscal 2026 compared to $18.8 billion in fiscal 2025, down 6% on a reported basis.
   - ticker: UAA
     fiscal_year: 2026
     item: '7'
     quote: Within our distribution channels, wholesale revenue decreased 4.9% and direct-to-consumer revenue decreased 1.7%.
-  notes: Both companies' DTC channels declined in FY2026; Nike via NIKE Direct (traffic), UA -1.7%.
+  notes: Says 'most recent' because the brief maps 'last year' to the older filing. Both DTC channels declined in FY2026; Nike down 6% (traffic), UA down 1.7%.
 - id: app-n1
   type: numeric
   verified: false

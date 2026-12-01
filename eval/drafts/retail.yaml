@@ -21,7 +21,7 @@ questions:
     years: [2026]
     gold_items: ["3"]
     must_contain_all: []
-    must_contain_any: ["Driver Platform", "Federal Trade Commission"]
+    must_contain_any: ["Driver Platform"]
     gold_numbers: []
     expected_refusal: null
     evidence:
@@ -49,13 +49,13 @@ questions:
     companies: [WMT]
     years: [2025]
     gold_items: ["7"]
-    must_contain_all: []
-    must_contain_any: ["VIZIO", "$1.9 billion"]
+    must_contain_all: ["VIZIO", "$1.9 billion"]
+    must_contain_any: []
     gold_numbers: []
     expected_refusal: null
     evidence:
       - {ticker: WMT, fiscal_year: 2025, item: "7", quote: "In December 2024, the Walmart U.S. segment completed the acquisition of VIZIO Holding Corp. for net cash consideration of $1.9 billion."}
-    notes: "Specific-year MD&A fact; tests retrieval from the FY2025 filing rather than the latest."
+    notes: "Specific-year MD&A fact; tests retrieval from the FY2025 filing rather than the latest. Asks two things, so both are required."
   - id: ret-s5
     type: single
     verified: false
@@ -78,7 +78,7 @@ questions:
     years: [2026, 2026]
     gold_items: ["1A"]
     must_contain_all: []
-    must_contain_any: {WMT: ["tariffs", "trade policies", "trade barriers"], TGT: ["tariffs", "trade policy", "raising prices"]}
+    must_contain_any: {WMT: ["trade policies", "trade barriers", "sanctions"], TGT: ["trade policy", "raising prices", "alternative sources"]}
     gold_numbers: []
     expected_refusal: null
     evidence:
@@ -108,13 +108,15 @@ questions:
     years: [2026, 2026]
     gold_items: ["1A", "1"]
     must_contain_all: []
-    must_contain_any: {WMT: ["picked up", "pickup", "delivery"], TGT: ["Order Pickup", "Drive Up", "Same-Day Delivery"]}
+    must_contain_any: {WMT: ["same-day pickup", "picked up", "fulfill and deliver"], TGT: ["Order Pickup", "Drive Up", "Same-Day Delivery"]}
     gold_numbers: []
     expected_refusal: null
     evidence:
+      - {ticker: WMT, fiscal_year: 2026, item: "1", quote: "Substantially all our stores provide same-day pickup and delivery, offering expedited delivery options that enable us to reach customers faster and in the ways they prefer, including in-home delivery and digital pharmacy fulfillment."}
+      - {ticker: WMT, fiscal_year: 2026, item: "1", quote: "As an omnichannel retailer, we ship merchandise purchased by customers on our eCommerce platforms by a number of methods from multiple locations, including leveraging our network of stores and clubs to fulfill and deliver customer orders, as well as shipping directly from eCommerce fulfillment centers and other distribution facilities."}
       - {ticker: WMT, fiscal_year: 2026, item: "1A", quote: "As a part of our omnichannel sales strategy, we offer various pickup, delivery and shipping programs including options where many products available for purchase online can be picked up by the customer or member at a local Walmart store or Sam's Club, which provides additional customer traffic at such stores and clubs."}
       - {ticker: TGT, fiscal_year: 2026, item: "1", quote: "Our stores fulfill the majority of digitally originated sales, which allows improved product availability, faster fulfillment times, reduced shipping costs, and allows us to offer guests a suite of same-day fulfillment options such as Order Pickup, Drive Up, and Same-Day Delivery."}
-    notes: "Different items per company (WMT 1A, TGT 1); tests cross-item retrieval."
+    notes: "Both answer mainly in Item 1; Walmart also mentions store pickup in Item 1A."
   - id: ret-n1
     type: numeric
     verified: false
@@ -132,7 +134,7 @@ questions:
   - id: ret-n2
     type: numeric
     verified: false
-    question: "By how much did Target's comparable sales change in fiscal 2026?"
+    question: "By how much did Target's comparable sales change in its fiscal year ended January 2026?"
     companies: [TGT]
     years: [2026]
     gold_items: ["7"]
@@ -142,4 +144,4 @@ questions:
     expected_refusal: null
     evidence:
       - {ticker: TGT, fiscal_year: 2026, item: "7", quote: "Comparable sales decreased 2.6 percent, driven by a 2.2 percent decrease in traffic and a 0.4 percent decrease in average transaction amount."}
-    notes: "Target calls this year '2025' in its text; fiscal_year 2026 per period end -- tests year mapping. Prose bullet, not the table."
+    notes: "Target calls this year 'fiscal 2025' in its own text, so the question names the end date to stay unambiguous; fiscal_year 2026 per period end. Prose bullet, not the table."
