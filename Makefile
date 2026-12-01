@@ -4,7 +4,7 @@ PY := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 RUFF := $(VENV)/bin/ruff
 
-.PHONY: setup db-up db-down ingest item-report probe test lint run clean
+.PHONY: setup db-up db-down ingest item-report probe questions eval-retrieval test lint run clean
 
 setup: ## Create the virtualenv and install the package
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else "Python 3.11+ is required; run: make setup PYTHON=python3.11")'
@@ -26,6 +26,13 @@ item-report: ## Items found per filing, with word counts; saves docs/item-report
 
 probe: ## Top 5 chunks for the ten probe questions; saves docs/retrieval-probe.md
 	$(PY) scripts/retrieval_probe.py --file eval/probe_questions.txt --write docs/retrieval-probe.md
+
+questions: ## Rebuild eval/questions.yaml from the drafts, check it, and refresh the review sheet
+	$(PY) -m eval.build_questions
+	$(PY) -m eval.review_sheet
+
+eval-retrieval: ## Retrieval metrics on the verified tune questions (no model needed)
+	$(PY) -m eval.run_retrieval --split tune
 
 test: ## Run the test suite (everything except live_llm)
 	$(PY) -m pytest -m "not live_llm"
