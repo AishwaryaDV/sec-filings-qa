@@ -4,7 +4,7 @@ PY := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 RUFF := $(VENV)/bin/ruff
 
-.PHONY: setup db-up db-down ingest item-report probe questions eval-retrieval experiments ci-fixture test lint run clean
+.PHONY: setup db-up db-down ingest item-report probe questions eval-retrieval experiments eval-answers record-answers ci-fixture test lint run clean
 
 setup: ## Create the virtualenv and install the package
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else "Python 3.11+ is required; run: make setup PYTHON=python3.11")'
@@ -37,6 +37,12 @@ eval-retrieval: ## Retrieval and understanding metrics on the verified tune ques
 experiments: ## Both retrieval experiments on tune (filters off, one combined search)
 	$(PY) -m eval.run_retrieval --split tune --config eval/configs/filters_off.yaml
 	$(PY) -m eval.run_retrieval --split tune --config eval/configs/combined.yaml
+
+eval-answers: ## Answer metrics on the tune questions, replayed from eval/llm_cache (no model call)
+	$(PY) -m eval.run_answers --split tune --mode replay --gate
+
+record-answers: ## Re-record tune answers with a real model (BACKEND=claude_sdk for a local login)
+	$(PY) -m eval.run_answers --split tune --mode record $(if $(BACKEND),--backend $(BACKEND),)
 
 ci-fixture: ## Rebuild the small CI index from the full local index (after retrieval changes)
 	$(PY) -m eval.ci_fixture build
