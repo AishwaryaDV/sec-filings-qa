@@ -75,15 +75,15 @@ WITH scope AS (
             (SELECT * FROM unnest(%(tickers)s::text[], %(years)s::int[])))
     AND (%(items)s::text[] IS NULL OR c.item = ANY(%(items)s::text[]))
 ), vec AS (
-  SELECT c.id, row_number() OVER (ORDER BY c.embedding <=> %(qvec)s) AS r
+  SELECT c.id, row_number() OVER (ORDER BY c.embedding <=> %(qvec)s, c.id) AS r
   FROM chunks c JOIN scope USING (id)
-  ORDER BY c.embedding <=> %(qvec)s
+  ORDER BY c.embedding <=> %(qvec)s, c.id
   LIMIT %(k_vector)s
 ), fts AS (
-  SELECT c.id, row_number() OVER (ORDER BY ts_rank_cd(c.tsv, q) DESC) AS r
+  SELECT c.id, row_number() OVER (ORDER BY ts_rank_cd(c.tsv, q) DESC, c.id) AS r
   FROM chunks c JOIN scope USING (id), websearch_to_tsquery('english', %(qtext)s) q
   WHERE c.tsv @@ q
-  ORDER BY ts_rank_cd(c.tsv, q) DESC
+  ORDER BY ts_rank_cd(c.tsv, q) DESC, c.id
   LIMIT %(k_fulltext)s
 )
 SELECT c.id, c.ticker, c.fiscal_year, c.item, c.heading, c.text, f.url, c.token_count,
