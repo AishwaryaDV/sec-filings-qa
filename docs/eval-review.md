@@ -254,12 +254,12 @@ the expected answer right? Refusal questions only need the reason to be right.
 - _Note: Both answer mainly in Item 1; Walmart also mentions store pickup in Item 1A._
 
 ### [ ] ret-n1 (numeric, tune)
-**Q:** How many associates does Walmart employ?
-- Expected number: 2.1 million
-- A correct answer mentions: 2.1 million, associates
-- [WMT FY2026, Item 1](https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm):
-  > Our business is focused on serving people and this is delivered by our approximately 2.1 million associates around the world with approximately 1.6 million associates in the U.S. and approximately 0.5 million associates internationally.
-- _Note: Headcount from Item 1 prose (latest filing)._
+**Q:** By how much did Walmart's total revenues grow in its latest fiscal year?
+- Expected number: $32.2 billion
+- A correct answer mentions: $32.2 billion, 4.7%
+- [WMT FY2026, Item 7](https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm):
+  > Our total revenues increased $32.2 billion or 4.7% and $32.9 billion or 5.1% for fiscal 2026 and 2025, respectively, when compared to the previous fiscal year.
+- _Note: Money figure from MD&A prose; the same sentence gives the prior year ($32.9 billion), so the answer must pick fiscal 2026._
 
 ### [ ] ret-n2 (numeric, tune)
 **Q:** By how much did Target's comparable sales change in its fiscal year ended January 2026?
@@ -431,12 +431,12 @@ the expected answer right? Refusal questions only need the reason to be right.
 - _Note: Says 'most recent' because the brief maps 'last year' to the older filing. Both DTC channels declined in FY2026; Nike down 6% (traffic), UA down 1.7%._
 
 ### [ ] app-n1 (numeric, tune)
-**Q:** How many employees did Nike have at the end of fiscal 2026?
-- Expected number: 73,000
-- A correct answer mentions: 73,000
-- [NKE FY2026, Item 1](https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm):
-  > As of May 31, 2026, we had approximately 73,000 employees worldwide, including retail and part-time employees.
-- _Note: Headcount stated in Item 1 prose._
+**Q:** What were Nike's total revenues in fiscal 2026?
+- Expected number: $46.4 billion
+- A correct answer mentions: $46.4 billion
+- [NKE FY2026, Item 7](https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm):
+  > NIKE, Inc. Revenues were $46.4 billion in fiscal 2026 compared to $46.3 billion in fiscal 2025, flat on a reported basis and down 2% on a currency-neutral basis.
+- _Note: Money figure from the MD&A highlights; the same sentence gives fiscal 2025 ($46.3 billion) as a near-identical distractor._
 
 ### [ ] app-n2 (numeric, holdout)
 **Q:** How many people work at Under Armour?

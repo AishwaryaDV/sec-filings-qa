@@ -240,25 +240,25 @@ questions:
 - id: app-n1
   type: numeric
   verified: false
-  question: How many employees did Nike have at the end of fiscal 2026?
+  question: What were Nike's total revenues in fiscal 2026?
   companies:
   - NKE
   years:
   - 2026
   gold_items:
-  - '1'
+  - '7'
   must_contain_all: []
   must_contain_any:
-  - 73,000
+  - $46.4 billion
   gold_numbers:
-  - 73,000
+  - $46.4 billion
   expected_refusal: null
   evidence:
   - ticker: NKE
     fiscal_year: 2026
-    item: '1'
-    quote: As of May 31, 2026, we had approximately 73,000 employees worldwide, including retail and part-time employees.
-  notes: Headcount stated in Item 1 prose.
+    item: '7'
+    quote: NIKE, Inc. Revenues were $46.4 billion in fiscal 2026 compared to $46.3 billion in fiscal 2025, flat on a reported basis and down 2% on a currency-neutral basis.
+  notes: Money figure from the MD&A highlights; the same sentence gives fiscal 2025 ($46.3 billion) as a near-identical distractor.
 - id: app-n2
   type: numeric
   verified: false

@@ -912,27 +912,27 @@ questions:
   type: numeric
   split: tune
   verified: false
-  question: How many associates does Walmart employ?
+  question: By how much did Walmart's total revenues grow in its latest fiscal year?
   companies:
   - WMT
   years:
   - 2026
   gold_items:
-  - '1'
+  - '7'
   must_contain_all: []
   must_contain_any:
-  - 2.1 million
-  - associates
+  - $32.2 billion
+  - 4.7%
   gold_numbers:
-  - 2.1 million
+  - $32.2 billion
   evidence:
   - ticker: WMT
     fiscal_year: 2026
-    item: '1'
-    quote: Our business is focused on serving people and this is delivered by our approximately 2.1 million
-      associates around the world with approximately 1.6 million associates in the U.S. and approximately
-      0.5 million associates internationally.
-  notes: Headcount from Item 1 prose (latest filing).
+    item: '7'
+    quote: Our total revenues increased $32.2 billion or 4.7% and $32.9 billion or 5.1% for fiscal 2026
+      and 2025, respectively, when compared to the previous fiscal year.
+  notes: Money figure from MD&A prose; the same sentence gives the prior year ($32.9 billion), so the
+    answer must pick fiscal 2026.
 - id: ret-n2
   type: numeric
   split: tune
@@ -1566,25 +1566,26 @@ questions:
   type: numeric
   split: tune
   verified: false
-  question: How many employees did Nike have at the end of fiscal 2026?
+  question: What were Nike's total revenues in fiscal 2026?
   companies:
   - NKE
   years:
   - 2026
   gold_items:
-  - '1'
+  - '7'
   must_contain_all: []
   must_contain_any:
-  - 73,000
+  - $46.4 billion
   gold_numbers:
-  - 73,000
+  - $46.4 billion
   evidence:
   - ticker: NKE
     fiscal_year: 2026
-    item: '1'
-    quote: As of May 31, 2026, we had approximately 73,000 employees worldwide, including retail and part-time
-      employees.
-  notes: Headcount stated in Item 1 prose.
+    item: '7'
+    quote: NIKE, Inc. Revenues were $46.4 billion in fiscal 2026 compared to $46.3 billion in fiscal 2025,
+      flat on a reported basis and down 2% on a currency-neutral basis.
+  notes: Money figure from the MD&A highlights; the same sentence gives fiscal 2025 ($46.3 billion) as
+    a near-identical distractor.
 - id: app-n2
   type: numeric
   split: holdout

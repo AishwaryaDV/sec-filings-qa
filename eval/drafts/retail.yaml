@@ -120,17 +120,17 @@ questions:
   - id: ret-n1
     type: numeric
     verified: false
-    question: "How many associates does Walmart employ?"
+    question: "By how much did Walmart's total revenues grow in its latest fiscal year?"
     companies: [WMT]
     years: [2026]
-    gold_items: ["1"]
+    gold_items: ["7"]
     must_contain_all: []
-    must_contain_any: ["2.1 million", "associates"]
-    gold_numbers: ["2.1 million"]
+    must_contain_any: ["$32.2 billion", "4.7%"]
+    gold_numbers: ["$32.2 billion"]
     expected_refusal: null
     evidence:
-      - {ticker: WMT, fiscal_year: 2026, item: "1", quote: "Our business is focused on serving people and this is delivered by our approximately 2.1 million associates around the world with approximately 1.6 million associates in the U.S. and approximately 0.5 million associates internationally."}
-    notes: "Headcount from Item 1 prose (latest filing)."
+      - {ticker: WMT, fiscal_year: 2026, item: "7", quote: "Our total revenues increased $32.2 billion or 4.7% and $32.9 billion or 5.1% for fiscal 2026 and 2025, respectively, when compared to the previous fiscal year."}
+    notes: "Money figure from MD&A prose; the same sentence gives the prior year ($32.9 billion), so the answer must pick fiscal 2026."
   - id: ret-n2
     type: numeric
     verified: false
