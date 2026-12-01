@@ -33,7 +33,7 @@ from secqa import retrieve as retrieval
 from secqa.calc import CALCULATE_TOOL, CalcError, Calculation, calculate
 from secqa.companies import Company, load_companies
 from secqa.config import RetrievalConfig
-from secqa.llm_client import LLMClient, SchemaViolation
+from secqa.llm_client import CacheMiss, LLMClient, QuotaExceeded, SchemaViolation
 from secqa.numbers import extract_numbers, rounds_to, same_number
 from secqa.retrieve import Evidence
 from secqa.understand import Catalog, Query, understand
@@ -535,6 +535,8 @@ def model_fallback(llm: LLMClient, companies: list[Company]):
         try:
             result = llm.generate(messages, response_schema=schema)
             return Query(companies=json.loads(result.text or "{}").get("companies", []))
+        except (CacheMiss, QuotaExceeded):
+            raise  # a replay miss or an empty budget must stop the run, not be swallowed
         except Exception:
             logger.exception("understanding fallback failed")
             return None
