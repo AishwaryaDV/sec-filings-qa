@@ -24,6 +24,7 @@ dependencies = [
     "numpy>=1.26",
     "beautifulsoup4>=4.12",
     "lxml>=5.0",
+    "fastembed>=0.9",
 ]
 
 [project.optional-dependencies]
