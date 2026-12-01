@@ -1,0 +1,19 @@
+{
+ "items": {
+  "1": {
+   "words": 36,
+   "first_line": "Business paragraph 0: Microsoft explains business.",
+   "last_line": "Business paragraph 5: Microsoft explains business."
+  },
+  "1A": {
+   "words": 48,
+   "first_line": "Risk paragraph 0: Microsoft explains risk.",
+   "last_line": "Risk paragraph 7: Microsoft explains risk."
+  },
+  "7": {
+   "words": 36,
+   "first_line": "Results paragraph 0: Microsoft explains results.",
+   "last_line": "Results paragraph 5: Microsoft explains results."
+  }
+ }
+}
