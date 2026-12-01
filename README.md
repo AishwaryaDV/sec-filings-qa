@@ -18,6 +18,8 @@ make db-up     # Postgres with pgvector in Docker, on port 5440
 make ingest    # download, parse, chunk and embed the filings (needs SEC_USER_AGENT in .env)
 make item-report  # items found per filing, with word counts (docs/item-report.md)
 make probe     # top 5 search results for ten test questions (docs/retrieval-probe.md)
+make questions # rebuild and check the 60 eval questions; refresh docs/eval-review.md
+make eval-retrieval  # retrieval metrics on the verified tune questions (no model needed)
 make test      # test suite
 make lint      # ruff lint + format check
 ```
@@ -81,6 +83,23 @@ The index holds 2,900 chunks from the 20 filings (mean 378 tokens, max 498). Re-
 adds nothing; if the parser or chunker changes, only the affected chunks are re-embedded and the
 old ones removed. [`docs/retrieval-probe.md`](docs/retrieval-probe.md) shows the top 5 results for
 ten test questions (`make probe`).
+
+## Eval questions
+
+[`eval/questions.yaml`](eval/questions.yaml) holds 60 questions: 25 about one company, 15
+comparisons, 10 asking for a figure, and 10 that must be refused (a company or year that is not
+indexed, a forecast, investment advice, off topic). 40 are for tuning and 20 are held back,
+split once with a fixed seed.
+
+Every answerable question carries the exact quote from the filing that answers it. A script
+checks that each quote really is in the parsed filing, each expected number is in its quote, and
+each expected phrase is in its evidence; the owner then confirms each question against the real
+filing ([`docs/eval-review.md`](docs/eval-review.md)). Only verified questions count in any
+reported metric.
+
+Retrieval is scored without a model (`make eval-retrieval`): Hit@5 (a chunk from the right
+company, year and section in the top 5), MRR, right-filing rate, and comparison balance (both
+companies present in a comparison's evidence).
 
 ## Licence
 

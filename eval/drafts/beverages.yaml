@@ -1,0 +1,157 @@
+questions:
+  - id: bev-s1
+    type: single
+    verified: false
+    question: "Is PepsiCo being sued over plastic pollution?"
+    companies: [PEP]
+    years: [2025]
+    gold_items: ["3"]
+    must_contain_all: []
+    must_contain_any: ["public nuisance", "Baltimore", "Los Angeles", "Virgin Islands"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: PEP, fiscal_year: 2025, item: "3", quote: "We are party to the following litigation asserting claims for public nuisance, and deceptive acts or practices in the conduct of business among other related claims allegedly resulting in plastic pollution in certain areas."}
+      - {ticker: PEP, fiscal_year: 2025, item: "3", quote: "On June 20, 2024, the Mayor and City Council of Baltimore, Maryland filed a lawsuit against PepsiCo, Inc., Frito-Lay, Inc., Frito-Lay North America, Inc., and several other unrelated parties"}
+      - {ticker: PEP, fiscal_year: 2025, item: "3", quote: "On October 29, 2024, County Counsel for the County of Los Angeles, on behalf of the people of the State of California, filed a lawsuit against PepsiCo, Inc., Pepsi Bottling Ventures LLC, and two other unrelated parties (the Los Angeles Matter)."}
+      - {ticker: PEP, fiscal_year: 2025, item: "3", quote: "On April 11, 2025, the Commissioner of the Department of Licensing and Consumer Affairs and Government of the United States Virgin Islands filed a lawsuit against PepsiCo, Inc., PepsiCo Caribbean, Inc., and two other unrelated parties (the USVI Matter)."}
+    notes: "Latest-year Item 3 question with no year stated; answer should name the public nuisance suits (New York, Baltimore, Los Angeles, US Virgin Islands)."
+  - id: bev-s2
+    type: single
+    verified: false
+    question: "In fiscal 2024, did Coca-Cola flag running out of water as a risk to its business?"
+    companies: [KO]
+    years: [2024]
+    gold_items: ["1A"]
+    must_contain_all: []
+    must_contain_any: ["water scarcity", "poor quality"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: KO, fiscal_year: 2024, item: "1A", quote: "Water scarcity and poor quality could negatively impact the Coca-Cola system's costs and capacity."}
+    notes: "Hard case: user says 'running out of water' while the filing frames it as 'water scarcity and poor quality'."
+  - id: bev-s3
+    type: single
+    verified: false
+    question: "What is Coca-Cola's tax fight with the IRS about, according to its fiscal 2024 10-K?"
+    companies: [KO]
+    years: [2024]
+    gold_items: ["3", "7"]
+    must_contain_all: []
+    must_contain_any: ["transfer pricing", "foreign affiliates", "Tax Court"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: KO, fiscal_year: 2024, item: "3", quote: "The Notice concerned the Company's transfer pricing between its U.S. parent company and certain of its foreign affiliates."}
+      - {ticker: KO, fiscal_year: 2024, item: "7", quote: "On November 18, 2020, the Tax Court issued the Opinion regarding the Company's 2015 litigation with the IRS involving transfer pricing tax adjustments in which it predominantly sided with the IRS."}
+    notes: "Explicit fiscal year; the dispute is in Item 3 and Item 7. Answer should identify the transfer pricing dispute."
+  - id: bev-s4
+    type: single
+    verified: false
+    question: "How are tariffs affecting PepsiCo?"
+    companies: [PEP]
+    years: [2025]
+    gold_items: ["7", "1A"]
+    must_contain_all: []
+    must_contain_any: ["supply chain", "input costs"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: PEP, fiscal_year: 2025, item: "7", quote: "The imposition of tariffs (including U.S. tariffs imposed or threatened to be imposed on China, the European Union, Canada and Mexico and other countries and any tariffs imposed by such countries) have impacted and could continue to impact our supply chain resulting in increased input costs"}
+      - {ticker: PEP, fiscal_year: 2025, item: "1A", quote: "In addition, the imposition of tariffs (including U.S. tariffs imposed or threatened to be imposed on China, the European Union, Canada and Mexico and other countries and any tariffs imposed by such countries) have impacted and could continue to impact our supply chain resulting in increased input costs, including the cost of certain raw materials and packaging."}
+    notes: "The same tariff sentence is in Item 7 (Risks Associated with Tariffs) and Item 1A."
+  - id: bev-s5
+    type: single
+    verified: false
+    question: "What's the main sweetener Coca-Cola uses in its US drinks?"
+    companies: [KO]
+    years: [2025]
+    gold_items: ["1"]
+    must_contain_all: []
+    must_contain_any: ["HFCS", "high fructose corn syrup", "nutritive sweetener"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: KO, fiscal_year: 2025, item: "1", quote: "In addition to water, the principal raw materials used in our business are nutritive and non-nutritive sweeteners. In the United States, the principal nutritive sweetener is HFCS, which is nutritionally equivalent to sugar."}
+      - {ticker: KO, fiscal_year: 2025, item: "1", quote: "We and our bottling partners use various ingredients in our business, such as sucrose, high fructose corn syrup (\"HFCS\")"}
+    notes: "Item 1 raw materials question; answer is HFCS (high fructose corn syrup)."
+  - id: bev-c1
+    type: compare
+    verified: false
+    question: "Do Coca-Cola and PepsiCo think weight-loss drugs could hurt demand for their products?"
+    companies: [KO, PEP]
+    years: [2025, 2025]
+    gold_items: ["1A"]
+    must_contain_all: []
+    must_contain_any:
+      KO: ["consumption patterns", "obesity"]
+      PEP: ["GLP-1", "diet", "eating habits"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: KO, fiscal_year: 2025, item: "1A", quote: "Continued governmental focus on such initiatives, as well as ongoing public concern about obesity; other health-related public concerns surrounding consumption of sweetened beverages; the effects or perceived effects of the usage of weight-loss drugs on consumption patterns"}
+      - {ticker: PEP, fiscal_year: 2025, item: "1A", quote: "diet (whether due to changes in consumer behavior and eating habits, increasing use of weight-loss drugs, such as GLP-1 medications, or other factors)"}
+    notes: "Both cite weight-loss drugs within broader demand/health risk factors."
+  - id: bev-c2
+    type: compare
+    verified: false
+    question: "How do Coca-Cola and PepsiCo describe the risk from packaging and plastics regulations?"
+    companies: [KO, PEP]
+    years: [2025, 2025]
+    gold_items: ["1A"]
+    must_contain_all: []
+    must_contain_any:
+      KO: ["deposits", "extended producer responsibility", "recycling"]
+      PEP: ["extended producer responsibility", "single-use plastics", "packaging taxes"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: KO, fiscal_year: 2025, item: "1A", quote: "Other proposals relating to beverage container deposits, recycling, recycling content, tethered bottle caps, ecotax and/or extended producer responsibility laws, or prohibitions on certain types of plastic products, packages and cups (including packaging containing PFAS) have been introduced and/or adopted in various jurisdictions"}
+      - {ticker: PEP, fiscal_year: 2025, item: "1A", quote: "These laws, regulations and policies vary in form and scope and include extended producer responsibility policies, plastic or packaging taxes, minimum recycled content requirements, restrictions on certain products and materials, requirements for bottle caps to be tethered to bottles, restrictions or bans on the use of certain types of packaging, including single-use plastics and packaging containing PFAS"}
+    notes: "Both have dedicated packaging-regulation risk factors with overlapping specifics (EPR, tethered caps, PFAS)."
+  - id: bev-c3
+    type: compare
+    verified: false
+    question: "Who do Coke and Pepsi say they compete against?"
+    companies: [KO, PEP]
+    years: [2025, 2025]
+    gold_items: ["1"]
+    must_contain_all: []
+    must_contain_any:
+      KO: ["PepsiCo", "primary competitor", "Nestlé", "Keurig Dr Pepper"]
+      PEP: ["The Coca-Cola Company", "Coca-Cola", "primary beverage competitor"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: KO, fiscal_year: 2025, item: "1", quote: "In many of the countries in which we do business, PepsiCo, Inc. is a primary competitor. Other significant competitors include, but are not limited to, Nestlé S.A., Keurig Dr Pepper Inc., Danone S.A., Suntory Beverage & Food Limited, Anheuser-Busch InBev, Kirin Holdings, Heineken N.V., Diageo plc and Red Bull GmbH."}
+      - {ticker: PEP, fiscal_year: 2025, item: "1", quote: "In many countries in which our products are sold, including the United States, The Coca-Cola Company is our primary beverage competitor."}
+    notes: "Each names the other as its primary competitor; Coca-Cola also lists Nestlé, Keurig Dr Pepper and others."
+  - id: bev-n1
+    type: numeric
+    verified: false
+    question: "How many people does PepsiCo employ worldwide?"
+    companies: [PEP]
+    years: [2025]
+    gold_items: ["1"]
+    must_contain_all: []
+    must_contain_any: ["306,000", "worldwide"]
+    gold_numbers: ["306,000"]
+    expected_refusal: null
+    evidence:
+      - {ticker: PEP, fiscal_year: 2025, item: "1", quote: "We employed approximately 306,000 people worldwide as of December 27, 2025, including approximately 125,000 people within the United States."}
+    notes: "Headcount from Item 1 human capital prose."
+  - id: bev-n2
+    type: numeric
+    verified: false
+    question: "How many unit cases did the Coca-Cola system sell in 2025?"
+    companies: [KO]
+    years: [2025]
+    gold_items: ["1", "7"]
+    must_contain_all: []
+    must_contain_any: ["33.8 billion", "unit cases"]
+    gold_numbers: ["33.8 billion"]
+    expected_refusal: null
+    evidence:
+      - {ticker: KO, fiscal_year: 2025, item: "1", quote: "The Coca-Cola system sold 33.8 billion and 33.7 billion unit cases of our products in 2025 and 2024, respectively."}
+      - {ticker: KO, fiscal_year: 2025, item: "7", quote: "The Coca-Cola system sold 33.8 billion and 33.7 billion unit cases of our products in 2025 and 2024, respectively."}
+    notes: "The sentence is in Item 1 and Item 7; it also gives the 2024 figure (33.7 billion); answer must pick 2025."

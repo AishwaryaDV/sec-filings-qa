@@ -1,0 +1,283 @@
+questions:
+- id: app-s1
+  type: single
+  verified: false
+  question: Where does Nike get most of its shoes made?
+  companies:
+  - NKE
+  years:
+  - 2026
+  gold_items:
+  - '1'
+  must_contain_all: []
+  must_contain_any:
+  - Vietnam
+  - Indonesia
+  - China
+  gold_numbers: []
+  expected_refusal: null
+  evidence:
+  - ticker: NKE
+    fiscal_year: 2026
+    item: '1'
+    quote: For fiscal 2026, factories in Vietnam, Indonesia and China manufactured approximately 52%, 27% and 16% of total NIKE Brand footwear, respectively.
+  notes: No year given -> latest filing; 'shoes' vs filing's 'footwear'.
+- id: app-s2
+  type: single
+  verified: false
+  question: What could happen to Under Armour if one of the stores that sells its products goes bust?
+  companies:
+  - UAA
+  years:
+  - 2026
+  gold_items:
+  - 1A
+  must_contain_all: []
+  must_contain_any:
+  - bankruptcy
+  - financial difficulties
+  - collect
+  - receivables
+  gold_numbers: []
+  expected_refusal: null
+  evidence:
+  - ticker: UAA
+    fiscal_year: 2026
+    item: 1A
+    quote: From time to time, certain of our customers have experienced financial difficulties and we have been unable to collect all or a portion of the amounts owed to us. To the extent one or more of our customers experience significant financial difficulty, bankruptcy, insolvency or cease operations, this could have a material adverse effect on our sales, our ability to collect on receivables and our financial condition and results of operations.
+  notes: 'Hard: ''stores ... goes bust'' vs filing''s ''customers experience significant financial difficulty, bankruptcy, insolvency''.'
+- id: app-s3
+  type: single
+  verified: false
+  question: How did Nike Direct sales perform in fiscal 2025?
+  companies:
+  - NKE
+  years:
+  - 2025
+  gold_items:
+  - '7'
+  must_contain_all: []
+  must_contain_any:
+  - declined 13%
+  - $18.8 billion
+  - 42%
+  gold_numbers: []
+  expected_refusal: null
+  evidence:
+  - ticker: NKE
+    fiscal_year: 2025
+    item: '7'
+    quote: NIKE Direct revenues declined 13% from $21.5 billion in fiscal 2024 to $18.8 billion in fiscal 2025, and represented approximately 42% of total NIKE Brand revenues for fiscal 2025
+  notes: Specific fiscal year (2025); answer from MD&A highlights.
+- id: app-s4
+  type: single
+  verified: false
+  question: What was Under Armour's 2025 restructuring plan intended to do and how much is it now expected to cost?
+  companies:
+  - UAA
+  years:
+  - 2026
+  gold_items:
+  - '7'
+  must_contain_all:
+  - $305 million
+  must_contain_any:
+  - operational efficiencies
+  gold_numbers: []
+  expected_refusal: null
+  evidence:
+  - ticker: UAA
+    fiscal_year: 2026
+    item: '7'
+    quote: During Fiscal 2025, our Board of Directors approved a restructuring plan (the "2025 restructuring plan") designed to strengthen and support our financial and operational efficiencies. On May 11, 2026, our Board of Directors approved an increase of up to $50 million of additional charges, resulting in a total restructuring plan of approximately $305 million
+  notes: The plan's name contains "2025" but the question asks for the current cost, so the latest filing (about $305 million) is right; the FY2025 filing's $140-160 million is out of date.
+- id: app-s5
+  type: single
+  verified: false
+  question: How does Under Armour get products to its North American customers?
+  companies:
+  - UAA
+  years:
+  - 2026
+  gold_items:
+  - '1'
+  must_contain_all: []
+  must_contain_any:
+  - Maryland
+  - Tennessee
+  - distribution facilities
+  - third-party logistics
+  gold_numbers: []
+  expected_refusal: null
+  evidence:
+  - ticker: UAA
+    fiscal_year: 2026
+    item: '1'
+    quote: We distribute the majority of our products to North American wholesale customers, as well as to our own Brand and Factory House retail stores and e-commerce channels, from distribution facilities that we lease and operate in Maryland and Tennessee. In Canada, we distribute our products through a third-party logistics provider.
+  notes: Business section; distribution facilities in Maryland and Tennessee.
+- id: app-c1
+  type: compare
+  verified: false
+  question: How do Nike and Under Armour describe the risks tied to their athlete endorsement and sponsorship deals?
+  companies:
+  - NKE
+  - UAA
+  years:
+  - 2026
+  - 2026
+  gold_items:
+  - 1A
+  must_contain_all: []
+  must_contain_any:
+    NKE:
+    - endorsers
+    - sponsorships
+    - costs
+    UAA:
+    - sponsorship contracts
+    - negative publicity
+    - athletes
+  gold_numbers: []
+  expected_refusal: null
+  evidence:
+  - ticker: NKE
+    fiscal_year: 2026
+    item: 1A
+    quote: However, as competition in our industry has increased, the costs associated with establishing and retaining such sponsorships and other relationships have increased, and competition to attract and retain high-quality endorsers has intensified
+  - ticker: UAA
+    fiscal_year: 2026
+    item: 1A
+    quote: In addition, we have sponsorship contracts with a variety of athletes, teams and leagues and also enter into collaborative arrangements with athletes, designers or other partners. Negative publicity regarding these partners could have an adverse impact our brand image
+  notes: Both risk sections cover endorsers/sponsorships; Nike stresses cost/competition, UA stresses negative publicity.
+- id: app-c2
+  type: compare
+  verified: false
+  question: Compare how Nike and Under Armour are exposed to foreign currency exchange rate changes.
+  companies:
+  - NKE
+  - UAA
+  years:
+  - 2026
+  - 2026
+  gold_items:
+  - 1A
+  - 7A
+  must_contain_all: []
+  must_contain_any:
+    NKE:
+    - various currencies
+    - U.S. Dollar
+    - exchange rates
+    - product sourcing
+    - hedge
+    UAA:
+    - translation
+    - local foreign currencies
+    - U.S. dollars
+    - derivative instruments
+  gold_numbers: []
+  expected_refusal: null
+  evidence:
+  - ticker: NKE
+    fiscal_year: 2026
+    item: 1A
+    quote: We transact in various currencies, which creates exposure to fluctuations in foreign currency exchange rates relative to the U.S. Dollar. Continued volatility in the markets and exchange rates for foreign currencies and contracts in foreign currencies has had and could continue to have a significant impact on our reported operating results and financial condition.
+  - ticker: UAA
+    fiscal_year: 2026
+    item: 1A
+    quote: Revenues and certain expenses in markets outside of the United States are recognized in local foreign currencies, and we are exposed to potential gains or losses from the translation of those amounts into U.S. dollars for consolidation into our financial statements. These amounts can be material.
+  - ticker: NKE
+    fiscal_year: 2026
+    item: 7A
+    quote: We are exposed to foreign currency fluctuations, primarily as a result of our international sales, product sourcing and funding activities.
+  - ticker: NKE
+    fiscal_year: 2026
+    item: 7A
+    quote: We use forward and option contracts to hedge certain anticipated, but not yet firmly committed, transactions as well as certain firm commitments and the related receivables and payables, including third-party and intercompany transactions.
+  - ticker: UAA
+    fiscal_year: 2026
+    item: 7A
+    quote: We are exposed to global market risks, including the effects of changes in foreign currency and interest rates. We use derivative instruments to manage financial exposures that occur in the normal course of business and do not hold or issue derivatives for trading or speculative purposes.
+  notes: Currency risk is in both companies' Item 1A and in their Item 7A market-risk sections.
+- id: app-c3
+  type: compare
+  verified: false
+  question: How did direct-to-consumer sales change at Nike and Under Armour in their most recent fiscal year?
+  companies:
+  - NKE
+  - UAA
+  years:
+  - 2026
+  - 2026
+  gold_items:
+  - '7'
+  must_contain_all: []
+  must_contain_any:
+    NKE:
+    - $17.7 billion
+    - $18.8 billion
+    - decrease in traffic
+    - down 6%
+    UAA:
+    - decreased 1.7%
+    - direct-to-consumer revenue
+  gold_numbers: []
+  expected_refusal: null
+  evidence:
+  - ticker: NKE
+    fiscal_year: 2026
+    item: '7'
+    quote: NIKE Direct revenues were $17.7 billion in fiscal 2026 compared to $18.8 billion in fiscal 2025, primarily driven by a decrease in traffic.
+  - ticker: NKE
+    fiscal_year: 2026
+    item: '7'
+    quote: NIKE Direct revenues were $17.7 billion in fiscal 2026 compared to $18.8 billion in fiscal 2025, down 6% on a reported basis.
+  - ticker: UAA
+    fiscal_year: 2026
+    item: '7'
+    quote: Within our distribution channels, wholesale revenue decreased 4.9% and direct-to-consumer revenue decreased 1.7%.
+  notes: Says 'most recent' because the brief maps 'last year' to the older filing. Both DTC channels declined in FY2026; Nike down 6% (traffic), UA down 1.7%.
+- id: app-n1
+  type: numeric
+  verified: false
+  question: What were Nike's total revenues in fiscal 2026?
+  companies:
+  - NKE
+  years:
+  - 2026
+  gold_items:
+  - '7'
+  must_contain_all: []
+  must_contain_any:
+  - $46.4 billion
+  gold_numbers:
+  - $46.4 billion
+  expected_refusal: null
+  evidence:
+  - ticker: NKE
+    fiscal_year: 2026
+    item: '7'
+    quote: NIKE, Inc. Revenues were $46.4 billion in fiscal 2026 compared to $46.3 billion in fiscal 2025, flat on a reported basis and down 2% on a currency-neutral basis.
+  notes: Money figure from the MD&A highlights; the same sentence gives fiscal 2025 ($46.3 billion) as a near-identical distractor.
+- id: app-n2
+  type: numeric
+  verified: false
+  question: How many people work at Under Armour?
+  companies:
+  - UAA
+  years:
+  - 2026
+  gold_items:
+  - '1'
+  must_contain_all: []
+  must_contain_any:
+  - 14,100
+  gold_numbers:
+  - 14,100
+  expected_refusal: null
+  evidence:
+  - ticker: UAA
+    fiscal_year: 2026
+    item: '1'
+    quote: As of March 31, 2026, we had approximately 14,100 teammates worldwide, including approximately 10,100 in our Brand and Factory House stores and approximately 900 at our distribution facilities.
+  notes: Filing says 'teammates' rather than employees; no year -> latest.

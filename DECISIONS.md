@@ -34,8 +34,13 @@ these.
 | 2026-12-01 | Risk headings | In Item 1A a short line (40 words or fewer) followed by a longer paragraph starts a chunk; bullets never do; a section under 40 words (a category title or intro) is folded into the next risk | Bold is not kept in the parsed text, so headings are found by shape; the two exceptions came from Nike's bullet lists and Microsoft's category titles |
 | 2026-12-01 | Index sync | The embed step deletes chunks that the current chunk files no longer contain | Keeps the index identical to the chunk files when the parser or chunker changes, instead of leaving stale rows |
 | 2026-12-01 | Repeated page headings | Removed inside each item (Ford's "Item 1A. Risk Factors (Continued)", Microsoft's bare "Item 1A" footers); a footer joined to a real subheading keeps the subheading | Found by the retrieval probe: a page header had become a chunk heading |
+| 2026-12-01 | Drafting the questions | Drafted by the build agent from the parsed filings, one company pair at a time, each with its verbatim evidence quote; checked mechanically (quote in filing, number in quote, phrases in evidence, latest-year evidence for questions naming no year) | The brief allows the agent to draft; the quotes make the owner's check a confirmation instead of a search |
+| 2026-12-01 | Refusal questions | 10 written by hand: 3 not-indexed company (one mixed with an indexed one), 2 not-indexed year, 2 forecast, 2 investment advice (one inside a comparison), 1 off topic | Matches the brief's counts; the mixed cases test refusing instead of half-answering |
+| 2026-12-01 | Split | Stratified by type with seed 42: single 17/8, compare 10/5, numeric 7/3, refuse 6/4 (40 tune / 20 holdout); never moved once written | Brief: 40 tune, 20 holdout, fixed seed |
+| 2026-12-01 | Gold for retrieval | A retrieved chunk counts when its (company, fiscal year, item) matches an evidence quote's | The evidence quotes are the verified ground truth |
+| 2026-12-01 | Retrieval baseline | The first baseline (`eval/retrieval_baseline.json`) is written from verified questions only, after the owner's check; the M4 plain search scores Hit@5 0.85 on the draft tune questions | Unverified questions never count in a reported or committed number |
 
 ## Open questions for the owner
 
-1. **Eval questions:** the 60 questions are drafted by the agent, but only count after you check
-   each one against the real filing (about 4 hours, at M5).
+1. **Eval questions:** verify the 60 drafted questions in `docs/eval-review.md` (each shows its
+   evidence quote and a sec.gov link). Reply "all verified", or list ids to fix or drop.
