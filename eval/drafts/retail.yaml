@@ -19,13 +19,14 @@ questions:
     question: "In Walmart's fiscal 2026 10-K, what lawsuit did the FTC bring against Walmart?"
     companies: [WMT]
     years: [2026]
-    gold_items: ["3"]
+    gold_items: ["3", "7"]
     must_contain_all: []
     must_contain_any: ["Driver Platform"]
     gold_numbers: []
     expected_refusal: null
     evidence:
       - {ticker: WMT, fiscal_year: 2026, item: "3", quote: "Federal Trade Commission and State Attorneys General Driver Platform Litigation: Federal Trade Commission, et al. v. Walmart Inc., USDC, N.D. Cal., 2/26/26."}
+      - {ticker: WMT, fiscal_year: 2026, item: "7", quote: "as well as matters related to independent contractor drivers on the driver platform under \"Driver Platform Matters.\""}
     notes: "Item 3 lookup of a specific new proceeding (filed 2/26/26, so only in the FY2026 filing)."
   - id: ret-s3
     type: single
@@ -35,13 +36,14 @@ questions:
     years: [2026]
     gold_items: ["3"]
     must_contain_all: []
-    must_contain_any: ["class actions", "securities", "diversity, equity"]
+    must_contain_any: ["diversity, equity", "Pride", "environmental, social"]
     gold_numbers: []
     expected_refusal: null
     evidence:
       - {ticker: TGT, fiscal_year: 2026, item: "3", quote: "On January 31, 2025, and February 20, 2025, Target Corporation and members of its Board of Directors were named as defendants in two purported federal securities law class actions filed in the United States District Court for the Middle District of Florida."}
       - {ticker: TGT, fiscal_year: 2026, item: "3", quote: "The complaints allege violations of Sections 10(b), 14(a), and 20(a) of the Securities Exchange Act of 1934, as amended, and Rules 10b-5 and 14a-9 relating to certain prior disclosures of Target about risks related to its environmental, social, and governance initiatives (including with respect to diversity, equity, and inclusion) and oversight of those risks."}
-    notes: "No year given -> latest filing; answer should mention the securities class actions tied to ESG/DEI disclosures."
+      - {ticker: TGT, fiscal_year: 2026, item: "3", quote: "based on allegations that the defendants misled investors, including about the risks associated with Target's environmental, social, and governance initiatives (including with respect to diversity, equity, and inclusion) and its 2023 Pride Month merchandise collection, and oversight of those risks."}
+    notes: "No year given -> latest filing; answer should tie the suits to ESG/DEI disclosures. The older filing's dismissed inventory class action would not pass."
   - id: ret-s4
     type: single
     verified: false
@@ -55,6 +57,7 @@ questions:
     expected_refusal: null
     evidence:
       - {ticker: WMT, fiscal_year: 2025, item: "7", quote: "In December 2024, the Walmart U.S. segment completed the acquisition of VIZIO Holding Corp. for net cash consideration of $1.9 billion."}
+      - {ticker: WMT, fiscal_year: 2026, item: "7", quote: "partially offset by the acquisition of VIZIO for net consideration of $1.9 billion in the prior year."}
     notes: "Specific-year MD&A fact; tests retrieval from the FY2025 filing rather than the latest. Asks two things, so both are required."
   - id: ret-s5
     type: single
@@ -78,12 +81,14 @@ questions:
     years: [2026, 2026]
     gold_items: ["1A"]
     must_contain_all: []
-    must_contain_any: {WMT: ["trade policies", "trade barriers", "sanctions"], TGT: ["trade policy", "raising prices", "alternative sources"]}
+    must_contain_any: {WMT: ["trade barriers", "sanctions", "incremental import tariffs"], TGT: ["raising prices", "alternative sources", "IEEPA", "Supreme Court"]}
     gold_numbers: []
     expected_refusal: null
     evidence:
       - {ticker: WMT, fiscal_year: 2026, item: "1A", quote: "In addition, U.S. and international trade policies, tariffs, trade barriers and other restrictions on the exportation and importation of goods, trade sanctions imposed between certain countries and entities, the limitation on the exportation or importation of certain types of goods or of goods containing certain materials from other countries and other factors relating to foreign trade are beyond our control."}
+      - {ticker: WMT, fiscal_year: 2026, item: "1A", quote: "We experienced the impacts noted above during fiscal 2026 as a result of incremental import tariffs."}
       - {ticker: TGT, fiscal_year: 2026, item: "1A", quote: "Any trade disputes or further changes in tax or trade policy, including the imposition of additional tariffs or duties on imported products or changes in tariff levels, between the U.S. and countries from which we source merchandise directly or indirectly through vendors could require us to take certain actions, including raising prices on products we sell and seeking alternative sources of supply from vendors in other countries."}
+      - {ticker: TGT, fiscal_year: 2026, item: "1A", quote: "Supreme Court ruled that tariffs imposed under the International Emergency Economic Powers Act (IEEPA) were not authorized by the statute."}
     notes: "Both 1A sections discuss tariffs; Target adds concrete price/sourcing responses."
   - id: ret-c2
     type: compare
@@ -93,7 +98,7 @@ questions:
     years: [2026, 2026]
     gold_items: ["1"]
     must_contain_all: []
-    must_contain_any: {WMT: ["warehouse clubs", "eCommerce", "supermarkets"], TGT: ["omnichannel retailers", "wholesale clubs", "online marketplaces"]}
+    must_contain_any: {WMT: ["warehouse clubs", "gasoline stations", "social commerce", "digital advertising"], TGT: ["off-price", "online marketplaces", "direct-to-consumer brands", "category-specific"]}
     gold_numbers: []
     expected_refusal: null
     evidence:
@@ -139,7 +144,7 @@ questions:
     years: [2026]
     gold_items: ["7"]
     must_contain_all: []
-    must_contain_any: ["2.6 percent", "decreased"]
+    must_contain_any: ["2.6 percent"]
     gold_numbers: ["2.6 percent"]
     expected_refusal: null
     evidence:

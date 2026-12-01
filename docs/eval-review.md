@@ -29,14 +29,16 @@ the expected answer right? Refusal questions only need the reason to be right.
 - A correct answer mentions: monopolization, performance smartphones, equitable relief
 - [AAPL FY2025, Item 3](https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm):
   > On March 21, 2024, the DOJ and a number of state and district attorneys general filed a civil antitrust lawsuit in the U.S. District Court for the District of New Jersey against the Company alleging monopolization or attempted monopolization in the markets for "performance smartphones" and "smartphones" in violation of U.S. antitrust laws. The DOJ is seeking equitable relief to redress the alleged anticompetitive behavior.
+- [AAPL FY2025, Item 1A](https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm):
+  > For example, the Company is subject to civil antitrust lawsuits in the U.S. alleging monopolization or attempted monopolization in the markets for "performance smartphones" and "smartphones" generally in violation of U.S. antitrust laws.
 - _Note: Names a specific fiscal year; user says 'Justice Department', filing says 'DOJ'._
 
 ### [ ] tech-s4 (single, holdout)
 **Q:** What drove Microsoft's revenue growth in fiscal 2025?
-- A correct answer mentions: Azure, Microsoft 365 Commercial cloud, each of our segments
+- A correct answer mentions: $36.6 billion, 15%, each of our segments
 - [MSFT FY2025, Item 7](https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm):
   > Revenue increased $36.6 billion or 15% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud.
-- _Note: Must use the FY2025 filing, not the latest (FY2026 drivers differ, e.g. XBOX decline)._
+- _Note: Must use the FY2025 filing. FY2026 names the same drivers (Azure, Microsoft 365) with $50.1 billion / 18%, so only FY2025 facts are accepted._
 
 ### [ ] tech-s5 (single, holdout)
 **Q:** why did apple's products gross margin go up this year
@@ -56,7 +58,7 @@ the expected answer right? Refusal questions only need the reason to be right.
 
 ### [ ] tech-c2 (compare, tune)
 **Q:** Who oversees cybersecurity at Apple versus Microsoft?
-- A correct answer mentions: AAPL: Audit Committee, Head of Corporate Information Security; MSFT: Board of Directors, Board, CISO, Chief Information Security Officer
+- A correct answer mentions: AAPL: Audit Committee, Head of Corporate Information Security; MSFT: Board of Directors, CISO, Chief Information Security Officer, quarterly
 - [AAPL FY2026, Item 1C](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm):
   > The Audit Committee assists the Board in the oversight and monitoring of cybersecurity matters. The Audit Committee regularly reviews and discusses the Company's cybersecurity risks with management, including the Company's Head of Corporate Information Security, its General Counsel and the Heads of Compliance and Business Conduct, Business Assurance, and Internal Audit, and receives updates, as necessary, regarding cybersecurity incidents.
 - [MSFT FY2026, Item 1C](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm):
@@ -94,9 +96,11 @@ the expected answer right? Refusal questions only need the reason to be right.
 
 ### [ ] bev-s1 (single, tune)
 **Q:** Is PepsiCo being sued over plastic pollution?
-- A correct answer mentions: public nuisance, Baltimore, Los Angeles, Virgin Islands
+- A correct answer mentions: public nuisance, New York, Baltimore, Los Angeles, Virgin Islands
 - [PEP FY2025, Item 3](https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm):
   > We are party to the following litigation asserting claims for public nuisance, and deceptive acts or practices in the conduct of business among other related claims allegedly resulting in plastic pollution in certain areas.
+- [PEP FY2025, Item 3](https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm):
+  > On November 15, 2023, the Attorney General of New York, on behalf of the people of the State of New York, filed a lawsuit against PepsiCo, Inc., Frito-Lay, Inc. and Frito-Lay North America, Inc. (the NYS Matter).
 - [PEP FY2025, Item 3](https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm):
   > On June 20, 2024, the Mayor and City Council of Baltimore, Maryland filed a lawsuit against PepsiCo, Inc., Frito-Lay, Inc., Frito-Lay North America, Inc., and several other unrelated parties
 - [PEP FY2025, Item 3](https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm):
@@ -119,7 +123,9 @@ the expected answer right? Refusal questions only need the reason to be right.
   > The Notice concerned the Company's transfer pricing between its U.S. parent company and certain of its foreign affiliates.
 - [KO FY2024, Item 7](https://www.sec.gov/Archives/edgar/data/21344/000002134425000011/ko-20241231.htm):
   > On November 18, 2020, the Tax Court issued the Opinion regarding the Company's 2015 litigation with the IRS involving transfer pricing tax adjustments in which it predominantly sided with the IRS.
-- _Note: Explicit fiscal year; the dispute is in Item 3 and Item 7. Answer should identify the transfer pricing dispute._
+- [KO FY2024, Item 1A](https://www.sec.gov/Archives/edgar/data/21344/000002134425000011/ko-20241231.htm):
+  > For instance, the United States Internal Revenue Service ("IRS") is seeking to increase our U.S. taxable income for tax years 2007 through 2009 by an amount that creates a potential additional U.S. federal income tax liability of approximately $3.3 billion for that period, plus interest.
+- _Note: Explicit fiscal year; the dispute is in Items 3, 7 and 1A. Answer should identify the transfer pricing dispute._
 
 ### [ ] bev-s4 (single, tune)
 **Q:** How are tariffs affecting PepsiCo?
@@ -132,7 +138,7 @@ the expected answer right? Refusal questions only need the reason to be right.
 
 ### [ ] bev-s5 (single, tune)
 **Q:** What's the main sweetener Coca-Cola uses in its US drinks?
-- A correct answer mentions: HFCS, high fructose corn syrup, nutritive sweetener
+- A correct answer mentions: HFCS, high fructose corn syrup
 - [KO FY2025, Item 1](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm):
   > In addition to water, the principal raw materials used in our business are nutritive and non-nutritive sweeteners. In the United States, the principal nutritive sweetener is HFCS, which is nutritionally equivalent to sugar.
 - [KO FY2025, Item 1](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm):
@@ -150,7 +156,7 @@ the expected answer right? Refusal questions only need the reason to be right.
 
 ### [ ] bev-c2 (compare, tune)
 **Q:** How do Coca-Cola and PepsiCo describe the risk from packaging and plastics regulations?
-- A correct answer mentions: KO: deposits, extended producer responsibility, recycling; PEP: extended producer responsibility, single-use plastics, packaging taxes
+- A correct answer mentions: KO: deposits, ecotax; PEP: packaging taxes, single-use plastics, recycled content
 - [KO FY2025, Item 1A](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm):
   > Other proposals relating to beverage container deposits, recycling, recycling content, tethered bottle caps, ecotax and/or extended producer responsibility laws, or prohibitions on certain types of plastic products, packages and cups (including packaging containing PFAS) have been introduced and/or adopted in various jurisdictions
 - [PEP FY2025, Item 1A](https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm):
@@ -159,17 +165,19 @@ the expected answer right? Refusal questions only need the reason to be right.
 
 ### [ ] bev-c3 (compare, tune)
 **Q:** Who do Coke and Pepsi say they compete against?
-- A correct answer mentions: KO: PepsiCo, primary competitor, Nestlé, Keurig Dr Pepper; PEP: The Coca-Cola Company, Coca-Cola, primary beverage competitor
+- A correct answer mentions: KO: Danone, Suntory, Diageo, Heineken, Anheuser-Busch; PEP: Mondelēz, Kraft Heinz, Campbell, Conagra, Monster
 - [KO FY2025, Item 1](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm):
   > In many of the countries in which we do business, PepsiCo, Inc. is a primary competitor. Other significant competitors include, but are not limited to, Nestlé S.A., Keurig Dr Pepper Inc., Danone S.A., Suntory Beverage & Food Limited, Anheuser-Busch InBev, Kirin Holdings, Heineken N.V., Diageo plc and Red Bull GmbH.
 - [PEP FY2025, Item 1](https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm):
   > In many countries in which our products are sold, including the United States, The Coca-Cola Company is our primary beverage competitor.
-- _Note: Each names the other as its primary competitor; Coca-Cola also lists Nestlé, Keurig Dr Pepper and others._
+- [PEP FY2025, Item 1](https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm):
+  > Other beverage and convenient food competitors include, but are not limited to, The Campbell's Company, Conagra Brands, Inc., Hormel Foods Corporation, Keurig Dr Pepper Inc., The Kraft Heinz Company, Link Snacks, Inc., Mars, Incorporated, Mondelēz International, Inc., Monster Beverage Corporation, Nestlé S.A., Primo Brands Corporation, Red Bull GmbH and Utz Brands, Inc.
+- _Note: Each names the other as its primary competitor, so the phrases test the other competitors only each one lists (Nestlé, Keurig Dr Pepper and Red Bull are in both lists, so they prove nothing)._
 
 ### [ ] bev-n1 (numeric, tune)
 **Q:** How many people does PepsiCo employ worldwide?
 - Expected number: 306,000
-- A correct answer mentions: 306,000, worldwide
+- A correct answer mentions: 306,000
 - [PEP FY2025, Item 1](https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm):
   > We employed approximately 306,000 people worldwide as of December 27, 2025, including approximately 125,000 people within the United States.
 - _Note: Headcount from Item 1 human capital prose._
@@ -177,7 +185,7 @@ the expected answer right? Refusal questions only need the reason to be right.
 ### [ ] bev-n2 (numeric, holdout)
 **Q:** How many unit cases did the Coca-Cola system sell in 2025?
 - Expected number: 33.8 billion
-- A correct answer mentions: 33.8 billion, unit cases
+- A correct answer mentions: 33.8 billion
 - [KO FY2025, Item 1](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm):
   > The Coca-Cola system sold 33.8 billion and 33.7 billion unit cases of our products in 2025 and 2024, respectively.
 - [KO FY2025, Item 7](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm):
@@ -198,21 +206,27 @@ the expected answer right? Refusal questions only need the reason to be right.
 - A correct answer mentions: Driver Platform
 - [WMT FY2026, Item 3](https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm):
   > Federal Trade Commission and State Attorneys General Driver Platform Litigation: Federal Trade Commission, et al. v. Walmart Inc., USDC, N.D. Cal., 2/26/26.
+- [WMT FY2026, Item 7](https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm):
+  > as well as matters related to independent contractor drivers on the driver platform under "Driver Platform Matters."
 - _Note: Item 3 lookup of a specific new proceeding (filed 2/26/26, so only in the FY2026 filing)._
 
 ### [ ] ret-s3 (single, tune)
 **Q:** What shareholder lawsuits is Target facing?
-- A correct answer mentions: class actions, securities, diversity, equity
+- A correct answer mentions: diversity, equity, Pride, environmental, social
 - [TGT FY2026, Item 3](https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/tgt-20260131.htm):
   > On January 31, 2025, and February 20, 2025, Target Corporation and members of its Board of Directors were named as defendants in two purported federal securities law class actions filed in the United States District Court for the Middle District of Florida.
 - [TGT FY2026, Item 3](https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/tgt-20260131.htm):
   > The complaints allege violations of Sections 10(b), 14(a), and 20(a) of the Securities Exchange Act of 1934, as amended, and Rules 10b-5 and 14a-9 relating to certain prior disclosures of Target about risks related to its environmental, social, and governance initiatives (including with respect to diversity, equity, and inclusion) and oversight of those risks.
-- _Note: No year given -> latest filing; answer should mention the securities class actions tied to ESG/DEI disclosures._
+- [TGT FY2026, Item 3](https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/tgt-20260131.htm):
+  > based on allegations that the defendants misled investors, including about the risks associated with Target's environmental, social, and governance initiatives (including with respect to diversity, equity, and inclusion) and its 2023 Pride Month merchandise collection, and oversight of those risks.
+- _Note: No year given -> latest filing; answer should tie the suits to ESG/DEI disclosures. The older filing's dismissed inventory class action would not pass._
 
 ### [ ] ret-s4 (single, tune)
 **Q:** What company did Walmart buy in fiscal 2025, and for how much?
 - [WMT FY2025, Item 7](https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm):
   > In December 2024, the Walmart U.S. segment completed the acquisition of VIZIO Holding Corp. for net cash consideration of $1.9 billion.
+- [WMT FY2026, Item 7](https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm):
+  > partially offset by the acquisition of VIZIO for net consideration of $1.9 billion in the prior year.
 - _Note: Specific-year MD&A fact; tests retrieval from the FY2025 filing rather than the latest. Asks two things, so both are required._
 
 ### [ ] ret-s5 (single, tune)
@@ -224,16 +238,20 @@ the expected answer right? Refusal questions only need the reason to be right.
 
 ### [ ] ret-c1 (compare, holdout)
 **Q:** How do Walmart and Target describe the risk from tariffs and trade policy?
-- A correct answer mentions: WMT: trade policies, trade barriers, sanctions; TGT: trade policy, raising prices, alternative sources
+- A correct answer mentions: WMT: trade barriers, sanctions, incremental import tariffs; TGT: raising prices, alternative sources, IEEPA, Supreme Court
 - [WMT FY2026, Item 1A](https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm):
   > In addition, U.S. and international trade policies, tariffs, trade barriers and other restrictions on the exportation and importation of goods, trade sanctions imposed between certain countries and entities, the limitation on the exportation or importation of certain types of goods or of goods containing certain materials from other countries and other factors relating to foreign trade are beyond our control.
+- [WMT FY2026, Item 1A](https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm):
+  > We experienced the impacts noted above during fiscal 2026 as a result of incremental import tariffs.
 - [TGT FY2026, Item 1A](https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/tgt-20260131.htm):
   > Any trade disputes or further changes in tax or trade policy, including the imposition of additional tariffs or duties on imported products or changes in tariff levels, between the U.S. and countries from which we source merchandise directly or indirectly through vendors could require us to take certain actions, including raising prices on products we sell and seeking alternative sources of supply from vendors in other countries.
+- [TGT FY2026, Item 1A](https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/tgt-20260131.htm):
+  > Supreme Court ruled that tariffs imposed under the International Emergency Economic Powers Act (IEEPA) were not authorized by the statute.
 - _Note: Both 1A sections discuss tariffs; Target adds concrete price/sourcing responses._
 
 ### [ ] ret-c2 (compare, tune)
 **Q:** Who do Walmart and Target say their competitors are?
-- A correct answer mentions: WMT: warehouse clubs, eCommerce, supermarkets; TGT: omnichannel retailers, wholesale clubs, online marketplaces
+- A correct answer mentions: WMT: warehouse clubs, gasoline stations, social commerce, digital advertising; TGT: off-price, online marketplaces, direct-to-consumer brands, category-specific
 - [WMT FY2026, Item 1](https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm):
   > We compete with brick and mortar, eCommerce and omnichannel retailers operating discount, department, retail and wholesale grocery, drug, dollar, variety and specialty stores, supermarkets, supercenter-type stores, membership-only warehouse clubs, gasoline stations and social commerce platforms, as well as companies that offer services in digital advertising, fulfillment and delivery services, health and wellness and financial services.
 - [TGT FY2026, Item 1](https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/tgt-20260131.htm):
@@ -264,7 +282,7 @@ the expected answer right? Refusal questions only need the reason to be right.
 ### [ ] ret-n2 (numeric, tune)
 **Q:** By how much did Target's comparable sales change in its fiscal year ended January 2026?
 - Expected number: 2.6 percent
-- A correct answer mentions: 2.6 percent, decreased
+- A correct answer mentions: 2.6 percent
 - [TGT FY2026, Item 7](https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/tgt-20260131.htm):
   > Comparable sales decreased 2.6 percent, driven by a 2.2 percent decrease in traffic and a 0.4 percent decrease in average transaction amount.
 - _Note: Target calls this year 'fiscal 2025' in its own text, so the question names the end date to stay unambiguous; fiscal_year 2026 per period end. Prose bullet, not the table._
@@ -293,12 +311,14 @@ the expected answer right? Refusal questions only need the reason to be right.
 
 ### [ ] auto-s4 (single, holdout)
 **Q:** How did Ford's Model e electric vehicle segment perform in 2024?
-- A correct answer mentions: EBIT loss, $5,076 million, 35%, lower net pricing
+- A correct answer mentions: $5,076 million, $5,105 million, 35%
 - [F FY2024, Item 7](https://www.sec.gov/Archives/edgar/data/37996/000003799625000013/f-20241231.htm):
   > In 2024, Ford Model e's wholesales decreased 9% from a year ago, reflecting lower Mustang Mach-E and F-150 Lightning wholesales due to competitive market conditions, offset partially by the introduction of the Explorer BEV and Capri in Europe. Full year 2024 revenue decreased 35%, driven primarily by lower net pricing and lower wholesales.
 - [F FY2024, Item 7](https://www.sec.gov/Archives/edgar/data/37996/000003799625000013/f-20241231.htm):
   > Ford Model e's 2024 full year EBIT loss was $5,076 million, a $375 million higher loss than a year ago, with an EBIT margin of negative 131.8%.
-- _Note: Explicit 2024 year; MD&A segment discussion._
+- [F FY2025, Item 7](https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm):
+  > Ford Model e's 2024 full year EBIT loss was $5,105 million, a $327 million higher loss than in 2023, with an EBIT margin of negative 132.3%.
+- _Note: Explicit 2024 year; MD&A segment discussion. The FY2025 filing restates the 2024 loss as $5,105 million, so both filings' figures are accepted._
 
 ### [ ] auto-s5 (single, tune)
 **Q:** What is GM doing with Cruise now that it has stopped robotaxi work?
@@ -320,11 +340,13 @@ the expected answer right? Refusal questions only need the reason to be right.
   > Despite our recent EV sales growth, U.S. regulatory and economic policy changes have impacted our expectations regarding the pace of EV growth and consumer demand. We have taken actions to strategically realign our EV capacity and manufacturing footprint with the slowing in customer demand for EVs.
 - [GM FY2025, Item 7](https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm):
   > In the three months ended September 30, 2025 and December 31, 2025, to realign our EV capacity and manufacturing footprint to consumer demand, we recorded charges of $1.6 billion and $6.0 billion. For the year ended December 31, 2025, we recorded charges in GMNA of $7.9 billion.
+- [GM FY2025, Item 1A](https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm):
+  > we have reassessed our EV capacity and manufacturing footprint and completed a strategic realignment to expected consumer demand, and have recorded charges of $1.6 and $6.0 billion in the three months ended September 30, 2025 and December 31, 2025.
 - _Note: Brief's demo question; both scaled back EV plans in 2025._
 
 ### [ ] auto-c2 (compare, holdout)
 **Q:** How do Ford and GM each describe the risk from vehicle recalls?
-- A correct answer mentions: F: recall campaigns, warranty costs, defects; GM: recall campaigns, vehicle repurchases, reputation
+- A correct answer mentions: F: warranty costs, new model launches; GM: vehicle repurchases, reputation, government safety standards
 - [F FY2025, Item 1A](https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm):
   > Ford's products have been and could continue to be affected by defects that result in recall campaigns, increased warranty costs, or delays in new model launches, and the time it takes to improve the quality of our products and services and reduce the costs associated therewith could continue to have an adverse effect on our business.
 - [GM FY2025, Item 1A](https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm):
@@ -333,7 +355,7 @@ the expected answer right? Refusal questions only need the reason to be right.
 
 ### [ ] auto-c3 (compare, tune)
 **Q:** How have tariffs affected Ford versus GM?
-- A correct answer mentions: F: $3 billion, $2 billion, increased costs, disruption; GM: EBIT-adjusted, $3.1 billion
+- A correct answer mentions: F: $3 billion, $2 billion, net EBIT impact; GM: EBIT-adjusted, $3.1 billion
 - [F FY2025, Item 7](https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm):
   > Tariffs implemented to date in the United States and elsewhere have caused significant disruption, increased costs (both directly and indirectly), and uncertainty in the automotive industry, including for Ford, other OEMs, suppliers, and dealers, as well as customers.
 - [F FY2025, Item 7](https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm):
@@ -351,18 +373,17 @@ the expected answer right? Refusal questions only need the reason to be right.
 - _Note: Headcount stated in Item 1 prose ("about 169,000 employees")._
 
 ### [ ] auto-n2 (numeric, tune)
-**Q:** How much did charges for GM's EV strategic realignment add to its costs in 2025?
-- Expected number: $7.7 billion
-- A correct answer mentions: $7.7 billion
+**Q:** What total charges did GM record in 2025 to realign its EV capacity?
+- Expected number: $7.9 billion
+- A correct answer mentions: $7.9 billion
 - [GM FY2025, Item 7](https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm):
-  > In the year ended December 31, 2025, increased Cost was primarily due to: (1) charges of $7.7 billion due to our EV strategic realignment;
-- _Note: The cost line: $7.7 billion of charges raised Cost. GMNA's total EV charges were $7.9 billion, which answers a different question. Distractor nearby ($3.1 billion tariffs)._
+  > For the year ended December 31, 2025, we recorded charges in GMNA of $7.9 billion.
+- _Note: Total charges are $7.9 billion ($1.6 billion + $6.0 billion by quarter). The $7.7 billion in the Cost variance is the part booked to Cost, a narrower figure._
 
 ## Apparel
 
 ### [ ] app-s1 (single, holdout)
 **Q:** Where does Nike get most of its shoes made?
-- A correct answer mentions: Vietnam, Indonesia, China
 - [NKE FY2026, Item 1](https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm):
   > For fiscal 2026, factories in Vietnam, Indonesia and China manufactured approximately 52%, 27% and 16% of total NIKE Brand footwear, respectively.
 - _Note: No year given -> latest filing; 'shoes' vs filing's 'footwear'._
@@ -397,16 +418,20 @@ the expected answer right? Refusal questions only need the reason to be right.
 
 ### [ ] app-c1 (compare, holdout)
 **Q:** How do Nike and Under Armour describe the risks tied to their athlete endorsement and sponsorship deals?
-- A correct answer mentions: NKE: endorsers, sponsorships, costs; UAA: sponsorship contracts, negative publicity, athletes
+- A correct answer mentions: NKE: high-quality endorsers, personal brands, athlete-led; UAA: sponsorship contracts, negative publicity, official supplier, increased greatly
 - [NKE FY2026, Item 1A](https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm):
   > However, as competition in our industry has increased, the costs associated with establishing and retaining such sponsorships and other relationships have increased, and competition to attract and retain high-quality endorsers has intensified
 - [UAA FY2026, Item 1A](https://www.sec.gov/Archives/edgar/data/1336917/000133691726000073/ua-20260331.htm):
   > In addition, we have sponsorship contracts with a variety of athletes, teams and leagues and also enter into collaborative arrangements with athletes, designers or other partners. Negative publicity regarding these partners could have an adverse impact our brand image
-- _Note: Both risk sections cover endorsers/sponsorships; Nike stresses cost/competition, UA stresses negative publicity._
+- [NKE FY2026, Item 1A](https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm):
+  > competition to attract and retain high-quality endorsers has intensified, including due to the growing influence of athletes' personal brands, the proliferation of athlete-led commercial ventures and a broader pool of competing brands seeking endorsement relationships.
+- [UAA FY2026, Item 1A](https://www.sec.gov/Archives/edgar/data/1336917/000133691726000073/ua-20260331.htm):
+  > However, as competition in the performance apparel and footwear industry has increased, the costs associated with athlete sponsorships and official supplier licensing agreements, including the costs of obtaining and retaining these sponsorships and agreements, have varied and at times increased greatly.
+- _Note: Both risk sections say sponsorship costs are rising and that endorsers can bring negative publicity. Nike adds athletes' personal brands and athlete-led ventures; Under Armour adds its official-supplier deals._
 
 ### [ ] app-c2 (compare, tune)
 **Q:** Compare how Nike and Under Armour are exposed to foreign currency exchange rate changes.
-- A correct answer mentions: NKE: various currencies, U.S. Dollar, exchange rates, product sourcing, hedge; UAA: translation, local foreign currencies, U.S. dollars, derivative instruments
+- A correct answer mentions: NKE: various currencies, product sourcing, hedge; UAA: translation, local foreign currencies, derivative instruments
 - [NKE FY2026, Item 1A](https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm):
   > We transact in various currencies, which creates exposure to fluctuations in foreign currency exchange rates relative to the U.S. Dollar. Continued volatility in the markets and exchange rates for foreign currencies and contracts in foreign currencies has had and could continue to have a significant impact on our reported operating results and financial condition.
 - [UAA FY2026, Item 1A](https://www.sec.gov/Archives/edgar/data/1336917/000133691726000073/ua-20260331.htm):
@@ -421,7 +446,7 @@ the expected answer right? Refusal questions only need the reason to be right.
 
 ### [ ] app-c3 (compare, holdout)
 **Q:** How did direct-to-consumer sales change at Nike and Under Armour in their most recent fiscal year?
-- A correct answer mentions: NKE: $17.7 billion, $18.8 billion, decrease in traffic, down 6%; UAA: decreased 1.7%, direct-to-consumer revenue
+- A correct answer mentions: NKE: $17.7 billion, down 6%, decrease in traffic; UAA: 1.7%
 - [NKE FY2026, Item 7](https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm):
   > NIKE Direct revenues were $17.7 billion in fiscal 2026 compared to $18.8 billion in fiscal 2025, primarily driven by a decrease in traffic.
 - [NKE FY2026, Item 7](https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm):
