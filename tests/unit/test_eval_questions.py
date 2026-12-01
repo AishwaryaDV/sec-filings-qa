@@ -41,3 +41,42 @@ def test_check_catches_a_quote_that_is_not_in_the_filing(tmp_path):
     assert not [p for p in problems if p.startswith("a:")]
     assert any("b: quote not found" in p for p in problems)
     assert any("b: gold number" in p for p in problems)
+
+
+def test_check_catches_phrases_a_wrong_answer_would_pass(tmp_path):
+    import json
+
+    for ticker, text in {
+        "F": "Recall campaigns raise warranty costs.",
+        "GM": "Recall campaigns and vehicle repurchases hurt our reputation.",
+    }.items():
+        (tmp_path / ticker).mkdir()
+        (tmp_path / ticker / "a.json").write_text(
+            json.dumps({"fiscal_year": 2025, "items": {"1A": {"text": text}}})
+        )
+    evidence = [
+        Evidence(
+            ticker="F", fiscal_year=2025, item="1A", quote="Recall campaigns raise warranty costs."
+        ),
+        Evidence(
+            ticker="GM",
+            fiscal_year=2025,
+            item="1A",
+            quote="vehicle repurchases hurt our reputation",
+        ),
+    ]
+    compare = q(
+        "c",
+        "compare",
+        question="How do Ford and GM describe warranty costs?",
+        companies=["F", "GM"],
+        evidence=evidence,
+        must_contain_any={"F": ["warranty costs"], "GM": ["recall campaigns", "reputation"]},
+        must_contain_all=["warranty costs"],
+    )
+    problems = check([compare], tmp_path)
+    assert "c: phrase 'warranty costs' repeats the question" in problems
+    assert "c: required phrase 'warranty costs' repeats the question" in problems
+    assert "c: phrase 'recall campaigns' is not in its evidence" in problems
+    assert "c: GM phrase 'recall campaigns' is in another company's evidence" in problems
+    assert not any("'reputation'" in p for p in problems)
