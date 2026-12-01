@@ -263,7 +263,11 @@ def understand(
     catalog: Catalog,
     companies: list[Company] | None = None,
     fallback: Callable[[str], Query | None] | None = None,
+    chosen_companies: list[str] | None = None,
+    chosen_years: list[int] | None = None,
 ) -> Query:
+    """``chosen_companies`` / ``chosen_years`` come from the UI's filter chips and override
+    what the question says; the understanding line says so."""
     companies = companies or load_companies()
     by_ticker = {c.ticker: c for c in companies}
     q = Query()
@@ -278,6 +282,8 @@ def understand(
         return q
 
     q.companies = find_companies(question, companies)
+    if chosen_companies:
+        q.companies = [t for t in chosen_companies if t in by_ticker]
     stranger = _unindexed_company(question, companies, q.companies)
     if stranger:
         q.refuse = "company_not_indexed"
@@ -286,6 +292,8 @@ def understand(
         return q
 
     years, relative = find_years(question)
+    if chosen_years:
+        years, relative = sorted(set(chosen_years)), None
     newest = max((f.fiscal_year for fs in catalog.values() for f in fs), default=None)
     if newest and any(y > newest for y in years) and re.search(r"\bwill\b", question, re.I):
         q.refuse = "forward_looking"  # "What will Microsoft's revenue be in 2028?"
@@ -353,6 +361,8 @@ def understand(
     q.notes.insert(2, "Sections: " + (", ".join(f"Item {i}" for i in q.items) or "any"))
     mode = {"compare": "comparison", "numeric": "figure", "single": "single company"}[q.intent]
     q.notes.insert(3, f"Mode: {mode}")
+    if chosen_companies or chosen_years:
+        q.notes.append("Filters chosen by you override the question")
     return q
 
 

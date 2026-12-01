@@ -290,3 +290,10 @@ def test_fallback_is_not_used_for_refusals():
 
     assert u("Should I buy Ford stock?", fallback=fallback).refuse == "investment_advice"
     assert u("What's the weather today?", fallback=fallback).refuse == "off_topic"
+
+
+def test_filter_chips_override_the_question_and_say_so():
+    q = u("What are Ford's risks?", chosen_companies=["GM"], chosen_years=[2024])
+    assert q.companies == ["GM"] and q.targets == [("GM", 2024)]
+    assert "override" in q.understanding_line()
+    assert u("Apple risks", chosen_years=[2019]).refuse == "year_not_indexed"
