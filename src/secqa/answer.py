@@ -34,7 +34,7 @@ from secqa.calc import CALCULATE_TOOL, CalcError, Calculation, calculate
 from secqa.companies import Company, load_companies
 from secqa.config import RetrievalConfig
 from secqa.llm_client import CacheMiss, LLMClient, QuotaExceeded, SchemaViolation
-from secqa.numbers import extract_numbers, rounds_to, supported_by
+from secqa.numbers import evidence_figures, extract_numbers, rounds_to, supported_by
 from secqa.retrieve import Evidence
 from secqa.understand import Catalog, Query, understand
 
@@ -231,7 +231,7 @@ def check_numbers(
             m
             for n in cited
             if 1 <= n <= len(evidence)
-            for m in extract_numbers(evidence[n - 1].text)
+            for m in evidence_figures(evidence[n - 1].text)
         ]
         for m in extract_numbers(text):
             if any(supported_by(m.value, source) for source in pool):
@@ -254,7 +254,7 @@ def check_numbers(
 
 def check_calculations(calculations: list[Calculation], evidence: list[Evidence]) -> list[str]:
     """Calculator inputs must be figures from the evidence (in any unit scale)."""
-    pool = [m for e in evidence for m in extract_numbers(e.text)]
+    pool = [m for e in evidence for m in evidence_figures(e.text)]
     errors = []
     for c in calculations:
         for value in (c.a, c.b):

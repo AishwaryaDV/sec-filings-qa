@@ -52,6 +52,7 @@ class Mention(BaseModel):
     percent: bool
     scaled: bool  # written with a dollar sign, a scale word or a percent sign
     start: int
+    table_scales: tuple[Decimal, ...] = (Decimal(1),)  # see evidence_figures
 
 
 def _clean(text: str) -> str:
@@ -94,15 +95,32 @@ def same_number(a: Decimal, b: Decimal) -> bool:
     return abs(a) == abs(b)
 
 
-TABLE_SCALES = (Decimal(1), Decimal(10) ** 3, Decimal(10) ** 6, Decimal(10) ** 9)
+DECLARED_UNIT = re.compile(r"\bin\s+(thousands|millions|billions)\b", re.IGNORECASE)
+UNIT_SCALES = {
+    "thousands": SCALES["thousand"],
+    "millions": SCALES["million"],
+    "billions": SCALES["billion"],
+}
+
+
+def evidence_figures(text: str) -> list[Mention]:
+    """The figures in an evidence chunk. A bare figure may carry its table's unit: the unit the
+    chunk declares ("in thousands"), or else millions, the usual 10-K table unit (a long table
+    is often split from its "(Dollars in millions)" header). One unit only, never every scale,
+    so an answer 1,000 times off ("$4,235 billion" for a table's 4,235) is still caught."""
+    declared = {UNIT_SCALES[m.group(1).lower()] for m in DECLARED_UNIT.finditer(text)}
+    scales = (Decimal(1), *sorted(declared or {SCALES["million"]}))
+    return [
+        m if m.scaled else m.model_copy(update={"table_scales": scales})
+        for m in extract_numbers(text)
+    ]
 
 
 def supported_by(figure: Decimal, source: Mention) -> bool:
-    """Whether a figure in an answer is the source figure. A bare source number may be from a
-    table printed "in thousands" or "in millions", so "$4,235 million" matches a bare "4,235"."""
+    """Whether a figure in an answer is the source figure (see evidence_figures)."""
     if source.scaled:
         return same_number(figure, source.value)
-    return any(same_number(figure, source.value * s) for s in TABLE_SCALES)
+    return any(same_number(figure, source.value * s) for s in source.table_scales)
 
 
 def rounds_to(answer: Decimal, exact: Decimal) -> bool:

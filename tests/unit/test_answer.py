@@ -325,8 +325,23 @@ def test_an_unmarked_sentence_is_checked_against_the_listed_citations(tmp_path):
 
 def test_a_figure_from_a_table_in_millions_matches_its_written_form(tmp_path):
     result, _ = run_single(tmp_path, single("Total revenues were $713,163 million [2].", [2]))
-    table = [ev(103, "WMT", "Total revenues | 713,163 | 680,985")]
+    table = [ev(103, "WMT", "(Amounts in millions)\nTotal revenues | 713,163 | 680,985")]
     from_table, _ = run_single(
         tmp_path / "b", single("Total revenues were $713,163 million [1].", [1]), evidence=table
     )
     assert result.errors == [[]] and from_table.errors == [[]]
+
+
+def test_a_table_figure_only_takes_the_unit_its_table_declares(tmp_path):
+    undeclared = [ev(104, "WMT", "Total revenues | 713,163 | 680,985")]
+    declared = [ev(105, "WMT", "(Amounts in millions)\nTotal revenues | 713,163 | 680,985")]
+    in_millions = single("Total revenues were $713,163 million [1].", [1])
+    billions = single("Total revenues were $713,163 billion [1].", [1])  # 1,000 times off
+    for evidence, cache in ((undeclared, "u"), (declared, "d")):
+        result, _ = run_single(tmp_path / cache, billions, billions, evidence=evidence)
+        assert result.unsupported_number and result.kind == "refusal"
+    default, _ = run_single(tmp_path / "n", in_millions, evidence=undeclared)
+    assert default.kind == "single"  # no unit stated: millions, the usual 10-K table unit
+    in_thousands = [ev(106, "WMT", "(in thousands)\nTotal revenues | 713,163 | 680,985")]
+    wrong, _ = run_single(tmp_path / "t", in_millions, in_millions, evidence=in_thousands)
+    assert wrong.kind == "refusal"  # the table says thousands
