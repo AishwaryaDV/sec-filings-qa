@@ -46,6 +46,19 @@ jobs:
       - name: Test (everything except live_llm)
         run: pytest -m "not live_llm"
 
+      # Retrieval metrics on every push: the small fixture index (eval/ci_fixture.py) gives the
+      # same numbers as the full index, so the gate is the committed retrieval_baseline.json.
+      - name: Cache the embedding model
+        uses: actions/cache@v4
+        with:
+          path: data/models
+          key: fastembed-bge-small-en-v1.5-${{ hashFiles('pyproject.toml') }}
+
+      - name: Retrieval gate (fails on a Hit@5 drop of more than 3 points)
+        run: |
+          python -m eval.ci_fixture load --force  # CI's throwaway database
+          python -m eval.run_retrieval --split tune --gate
+
   web:
     runs-on: ubuntu-latest
     steps:

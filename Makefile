@@ -4,7 +4,7 @@ PY := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 RUFF := $(VENV)/bin/ruff
 
-.PHONY: setup db-up db-down ingest item-report probe questions eval-retrieval test lint run clean
+.PHONY: setup db-up db-down ingest item-report probe questions eval-retrieval experiments ci-fixture test lint run clean
 
 setup: ## Create the virtualenv and install the package
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else "Python 3.11+ is required; run: make setup PYTHON=python3.11")'
@@ -24,15 +24,22 @@ ingest: ## Download SEC filings into data/raw and the filings table (owner's mac
 item-report: ## Items found per filing, with word counts; saves docs/item-report.md
 	$(PY) scripts/item_report.py --write
 
-probe: ## Top 5 chunks for the ten probe questions; saves docs/retrieval-probe.md
+probe: ## Understanding and top evidence for the ten probe questions; saves docs/retrieval-probe.md
 	$(PY) scripts/retrieval_probe.py --file eval/probe_questions.txt --write docs/retrieval-probe.md
 
 questions: ## Rebuild eval/questions.yaml from the drafts, check it, and refresh the review sheet
 	$(PY) -m eval.build_questions
 	$(PY) -m eval.review_sheet
 
-eval-retrieval: ## Retrieval metrics on the verified tune questions (no model needed)
-	$(PY) -m eval.run_retrieval --split tune
+eval-retrieval: ## Retrieval and understanding metrics on the verified tune questions (no model)
+	$(PY) -m eval.run_retrieval --split tune --gate
+
+experiments: ## Both retrieval experiments on tune (filters off, one combined search)
+	$(PY) -m eval.run_retrieval --split tune --config eval/configs/filters_off.yaml
+	$(PY) -m eval.run_retrieval --split tune --config eval/configs/combined.yaml
+
+ci-fixture: ## Rebuild the small CI index from the full local index (after retrieval changes)
+	$(PY) -m eval.ci_fixture build
 
 test: ## Run the test suite (everything except live_llm)
 	$(PY) -m pytest -m "not live_llm"
