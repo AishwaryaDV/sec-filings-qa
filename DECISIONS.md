@@ -39,8 +39,8 @@ these.
 | 2026-12-01 | Split | Stratified by type with seed 42: single 17/8, compare 10/5, numeric 7/3, refuse 6/4 (40 tune / 20 holdout); never moved once written | Brief: 40 tune, 20 holdout, fixed seed |
 | 2026-12-01 | Gold for retrieval | A retrieved chunk counts when its (company, fiscal year, item) matches an evidence quote's | The evidence quotes are the verified ground truth |
 | 2026-12-01 | Retrieval baseline | The first baseline (`eval/retrieval_baseline.json`) is written from verified questions only, after the owner's check; the M4 plain search scores Hit@5 0.85 on the draft tune questions | Unverified questions never count in a reported or committed number |
+| 2026-12-01 | Owner verification | Two independent audits by fresh agents (26 then 25 fixes, reviewed each time), then the owner verified all 60; `check()` now also rejects phrases that repeat the question or appear in the other compared company's evidence | A wrong answer must not pass by restating the question or quoting the other company |
 
 ## Open questions for the owner
 
-1. **Eval questions:** verify the 60 drafted questions in `docs/eval-review.md` (each shows its
-   evidence quote and a sec.gov link). Reply "all verified", or list ids to fix or drop.
+None right now.
