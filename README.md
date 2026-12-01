@@ -146,6 +146,43 @@ CI runs these metrics on every push against a small fixture index
 which reproduces the full-index numbers exactly) and fails if Hit@5 drops more than 3 points
 below [`eval/retrieval_baseline.json`](eval/retrieval_baseline.json).
 
+## Answers
+
+[`src/secqa/answer.py`](src/secqa/answer.py) makes one model call with the evidence numbered
+[E1], [E2]... and the rules in [`prompts/answer.md`](prompts/answer.md) (versioned; its hash is
+stored with every eval run). The model returns JSON: a cited answer, or for a comparison a table
+with one column per company. For arithmetic it must call `calculate` ([`src/secqa/calc.py`](src/secqa/calc.py):
+percentage change, ratio, difference, in decimal arithmetic, refusing a zero denominator), and the
+answer shows the formula.
+
+Nothing the model writes is trusted until code has checked it:
+
+1. The JSON matches the schema.
+2. Every cited evidence number is one that was retrieved (code maps them to chunk ids).
+3. An answer has a citation; every comparison cell has one, from its own company.
+4. **Number check:** every figure in a sentence appears in a chunk that sentence cites, or is a
+   calculator result ([`src/secqa/numbers.py`](src/secqa/numbers.py) normalises "$1.9 billion",
+   "$1,900 million" and a table's bare "1,900" in millions to the same value).
+
+On a failure the model gets one retry with the errors; a second failure becomes a "not in the
+filings" refusal. Refusal sentences are written in code, never by the model.
+
+Answer results on the 40 verified tune questions ([`docs/answer-results.md`](docs/answer-results.md),
+replayed from the committed cache, so CI re-scores them on every push with no model call):
+
+| Metric | Tune |
+|---|---|
+| Answer correctness (34 answerable) | 0.88 |
+| Numeric exact match (7) | 1.00 |
+| Refusal accuracy (all 40) | 0.93 |
+| Unsupported-number rate | 0.06 (both fixed by the retry) |
+
+All four misses are questions where search found the right section but not the paragraph that
+answers it, so the model correctly said the answer was not there (or, for one comparison, missed
+the expected detail). The new *passage hit* metric measures this: 0.91 on tune, against 0.79 for
+the M4 plain search. The answers were recorded with the owner's Claude login (`claude_sdk`,
+testing only); production uses `anthropic_api` with Gemini as the fallback.
+
 ## Licence
 
 MIT. See [`LICENSE`](LICENSE).
