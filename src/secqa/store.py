@@ -126,3 +126,74 @@ def upsert_filing(conn: psycopg.Connection, filing) -> int:
         ),
     ).fetchone()
     return row[0]
+
+
+# --- chunks and meta (brief: Storage). Syntax checked against the pgvector README 2026-11-30. ---
+
+CHUNKS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS chunks (
+  id SERIAL PRIMARY KEY,
+  filing_id INT NOT NULL REFERENCES filings(id),
+  company TEXT NOT NULL,
+  ticker TEXT NOT NULL,
+  fiscal_year INT NOT NULL,
+  item TEXT NOT NULL,              -- '1', '1A', '1C', '3', '7', '7A'
+  item_title TEXT NOT NULL,
+  position INT NOT NULL,           -- order within the item
+  heading TEXT,
+  text TEXT NOT NULL,              -- includes the label line
+  token_count INT NOT NULL,
+  content_hash TEXT UNIQUE NOT NULL,
+  embedding vector(384) NOT NULL,
+  tsv tsvector GENERATED ALWAYS AS (to_tsvector('english', text)) STORED
+);
+CREATE INDEX IF NOT EXISTS chunks_filter ON chunks (ticker, fiscal_year, item);
+CREATE INDEX IF NOT EXISTS chunks_tsv ON chunks USING gin (tsv);
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+"""
+# Built after the bulk insert, which pgvector's README recommends for speed.
+VECTOR_INDEX = (
+    "CREATE INDEX IF NOT EXISTS chunks_vec ON chunks USING hnsw (embedding vector_cosine_ops)"
+)
+
+
+def ensure_chunks(conn: psycopg.Connection) -> None:
+    ensure_filings(conn)
+    conn.execute(CHUNKS_SCHEMA)
+
+
+def create_vector_index(conn: psycopg.Connection) -> None:
+    conn.execute(VECTOR_INDEX)
+
+
+def get_meta(conn: psycopg.Connection, key: str) -> str | None:
+    row = conn.execute("SELECT value FROM meta WHERE key = %s", (key,)).fetchone()
+    return row[0] if row else None
+
+
+def set_meta(conn: psycopg.Connection, key: str, value: str) -> None:
+    conn.execute(
+        "INSERT INTO meta (key, value) VALUES (%s, %s) "
+        "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value",
+        (key, value),
+    )
+
+
+def existing_hashes(conn: psycopg.Connection) -> set[str]:
+    return {row[0] for row in conn.execute("SELECT content_hash FROM chunks")}
+
+
+def insert_chunks(conn: psycopg.Connection, rows: list[tuple]) -> int:
+    """Insert (filing_id, company, ticker, fiscal_year, item, item_title, position, heading, text,
+    token_count, content_hash, embedding) rows; a hash already present is skipped."""
+    with conn.transaction(), conn.cursor() as cur:
+        cur.executemany(
+            """
+            INSERT INTO chunks (filing_id, company, ticker, fiscal_year, item, item_title,
+                                position, heading, text, token_count, content_hash, embedding)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            ON CONFLICT (content_hash) DO NOTHING
+            """,
+            rows,
+        )
+    return len(rows)

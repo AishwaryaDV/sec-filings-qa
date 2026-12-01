@@ -28,6 +28,12 @@ these.
 | 2026-11-30 | Short items kept as found | Microsoft, Nike and Under Armour's Item 3 and PepsiCo's Item 7A are a few lines that refer to another section | That is how those companies file them; they are indexed as written, and only Items 1, 1A and 7 have a minimum |
 | 2026-11-30 | Microsoft page footers | Its bare "Item 1A"-style page footers stay in the text as tiny noise | Its real headings look identical, so removing them risks losing real headings; the longest-span rule already picks the right span |
 | 2026-11-30 | Test excerpts | The three fixtures copy real filings' heading markup (Apple, Walmart, Microsoft) with shortened body text | Full filings are 1.5-8 MB; the markup is what parsing depends on |
+| 2026-12-01 | Embedding model | BAAI/bge-small-en-v1.5 through fastembed 0.9.1, vectors normalised, recorded in the `meta` table | Brief default. Model card read 2026-12-01: 384 dimensions, 512 tokens, cosine similarity, query prefix for queries only |
+| 2026-12-01 | Query prefix | Added by our code ("Represent this sentence for searching relevant passages: ") | fastembed's `query_embed` does not add it for this model (checked: same vector as plain `embed`) |
+| 2026-12-01 | Chunk count | 2,900 chunks, below the brief's 5,000-10,000 estimate | The estimate assumed smaller chunks; ours average 378 tokens, close to the 350 target, and Item 8 is not indexed |
+| 2026-12-01 | Risk headings | In Item 1A a short line (40 words or fewer) followed by a longer paragraph starts a chunk; bullets never do; a section under 40 words (a category title or intro) is folded into the next risk | Bold is not kept in the parsed text, so headings are found by shape; the two exceptions came from Nike's bullet lists and Microsoft's category titles |
+| 2026-12-01 | Index sync | The embed step deletes chunks that the current chunk files no longer contain | Keeps the index identical to the chunk files when the parser or chunker changes, instead of leaving stale rows |
+| 2026-12-01 | Repeated page headings | Removed inside each item (Ford's "Item 1A. Risk Factors (Continued)", Microsoft's bare "Item 1A" footers); a footer joined to a real subheading keeps the subheading | Found by the retrieval probe: a page header had become a chunk heading |
 
 ## Open questions for the owner
 
