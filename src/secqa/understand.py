@@ -121,7 +121,7 @@ ITEM_HINTS: tuple[tuple[str, str], ...] = (
     (
         r"\bcompetition\b|\bcompetitors?\b|\bcompete\b|\bcompetitive\b|\bstrategy\b|"
         r"\bbusiness model\b|"
-        r"\bsegments?\b|\bproducts?\b|\bemployees?\b|\bworkforce\b|\bheadcount\b",
+        r"\bsegments?\b|\bemployees?\b|\bworkforce\b|\bheadcount\b",
         "1",
     ),
     (
