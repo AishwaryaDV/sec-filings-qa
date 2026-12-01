@@ -1,0 +1,145 @@
+questions:
+  - id: ret-s1
+    type: single
+    verified: false
+    question: "Is shoplifting a risk Target worries about?"
+    companies: [TGT]
+    years: [2026]
+    gold_items: ["1A"]
+    must_contain_all: []
+    must_contain_any: ["shrink", "theft", "organized retail crime"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: TGT, fiscal_year: 2026, item: "1A", quote: "We have historically experienced loss of inventory (also called shrink) due to damage, theft (including from organized retail crime), and other causes."}
+    notes: "Hard: user says 'shoplifting'; filing says 'inventory shrink', 'theft' and 'organized retail crime'."
+  - id: ret-s2
+    type: single
+    verified: false
+    question: "In Walmart's fiscal 2026 10-K, what lawsuit did the FTC bring against Walmart?"
+    companies: [WMT]
+    years: [2026]
+    gold_items: ["3"]
+    must_contain_all: []
+    must_contain_any: ["Driver Platform", "Federal Trade Commission"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: WMT, fiscal_year: 2026, item: "3", quote: "Federal Trade Commission and State Attorneys General Driver Platform Litigation: Federal Trade Commission, et al. v. Walmart Inc., USDC, N.D. Cal., 2/26/26."}
+    notes: "Item 3 lookup of a specific new proceeding (filed 2/26/26, so only in the FY2026 filing)."
+  - id: ret-s3
+    type: single
+    verified: false
+    question: "What shareholder lawsuits is Target facing?"
+    companies: [TGT]
+    years: [2026]
+    gold_items: ["3"]
+    must_contain_all: []
+    must_contain_any: ["class actions", "securities", "diversity, equity"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: TGT, fiscal_year: 2026, item: "3", quote: "On January 31, 2025, and February 20, 2025, Target Corporation and members of its Board of Directors were named as defendants in two purported federal securities law class actions filed in the United States District Court for the Middle District of Florida."}
+      - {ticker: TGT, fiscal_year: 2026, item: "3", quote: "The complaints allege violations of Sections 10(b), 14(a), and 20(a) of the Securities Exchange Act of 1934, as amended, and Rules 10b-5 and 14a-9 relating to certain prior disclosures of Target about risks related to its environmental, social, and governance initiatives (including with respect to diversity, equity, and inclusion) and oversight of those risks."}
+    notes: "No year given -> latest filing; answer should mention the securities class actions tied to ESG/DEI disclosures."
+  - id: ret-s4
+    type: single
+    verified: false
+    question: "What company did Walmart buy in fiscal 2025, and for how much?"
+    companies: [WMT]
+    years: [2025]
+    gold_items: ["7"]
+    must_contain_all: []
+    must_contain_any: ["VIZIO", "$1.9 billion"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: WMT, fiscal_year: 2025, item: "7", quote: "In December 2024, the Walmart U.S. segment completed the acquisition of VIZIO Holding Corp. for net cash consideration of $1.9 billion."}
+    notes: "Specific-year MD&A fact; tests retrieval from the FY2025 filing rather than the latest."
+  - id: ret-s5
+    type: single
+    verified: false
+    question: "What training and education programs does Walmart offer its workers?"
+    companies: [WMT]
+    years: [2026]
+    gold_items: ["1"]
+    must_contain_all: []
+    must_contain_any: ["Walmart Academy", "Live Better U"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: WMT, fiscal_year: 2026, item: "1", quote: "Development is further supported through targeted programs such as Walmart Academy, which provides training in retail skills, leadership and well-being, along with Live Better U, which offers eligible associates access to high school diplomas, certificates, skills credentials and college degrees that are aligned to business needs and in-demand roles."}
+    notes: "User says 'workers'; filing says 'associates'. Item 1 human capital section."
+  - id: ret-c1
+    type: compare
+    verified: false
+    question: "How do Walmart and Target describe the risk from tariffs and trade policy?"
+    companies: [WMT, TGT]
+    years: [2026, 2026]
+    gold_items: ["1A"]
+    must_contain_all: []
+    must_contain_any: {WMT: ["tariffs", "trade policies", "trade barriers"], TGT: ["tariffs", "trade policy", "raising prices"]}
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: WMT, fiscal_year: 2026, item: "1A", quote: "In addition, U.S. and international trade policies, tariffs, trade barriers and other restrictions on the exportation and importation of goods, trade sanctions imposed between certain countries and entities, the limitation on the exportation or importation of certain types of goods or of goods containing certain materials from other countries and other factors relating to foreign trade are beyond our control."}
+      - {ticker: TGT, fiscal_year: 2026, item: "1A", quote: "Any trade disputes or further changes in tax or trade policy, including the imposition of additional tariffs or duties on imported products or changes in tariff levels, between the U.S. and countries from which we source merchandise directly or indirectly through vendors could require us to take certain actions, including raising prices on products we sell and seeking alternative sources of supply from vendors in other countries."}
+    notes: "Both 1A sections discuss tariffs; Target adds concrete price/sourcing responses."
+  - id: ret-c2
+    type: compare
+    verified: false
+    question: "Who do Walmart and Target say their competitors are?"
+    companies: [WMT, TGT]
+    years: [2026, 2026]
+    gold_items: ["1"]
+    must_contain_all: []
+    must_contain_any: {WMT: ["warehouse clubs", "eCommerce", "supermarkets"], TGT: ["omnichannel retailers", "wholesale clubs", "online marketplaces"]}
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: WMT, fiscal_year: 2026, item: "1", quote: "We compete with brick and mortar, eCommerce and omnichannel retailers operating discount, department, retail and wholesale grocery, drug, dollar, variety and specialty stores, supermarkets, supercenter-type stores, membership-only warehouse clubs, gasoline stations and social commerce platforms, as well as companies that offer services in digital advertising, fulfillment and delivery services, health and wellness and financial services."}
+      - {ticker: TGT, fiscal_year: 2026, item: "1", quote: "We compete with omnichannel retailers, including department stores, off-price general merchandise retailers, wholesale clubs, category-specific retailers, drug stores, supermarkets, direct-to-consumer brands, online marketplaces, and other forms of retail commerce."}
+    notes: "Item 1 competition paragraphs for both companies."
+  - id: ret-c3
+    type: compare
+    verified: false
+    question: "How do Walmart and Target use their stores to fulfill online orders?"
+    companies: [WMT, TGT]
+    years: [2026, 2026]
+    gold_items: ["1A", "1"]
+    must_contain_all: []
+    must_contain_any: {WMT: ["picked up", "pickup", "delivery"], TGT: ["Order Pickup", "Drive Up", "Same-Day Delivery"]}
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: WMT, fiscal_year: 2026, item: "1A", quote: "As a part of our omnichannel sales strategy, we offer various pickup, delivery and shipping programs including options where many products available for purchase online can be picked up by the customer or member at a local Walmart store or Sam's Club, which provides additional customer traffic at such stores and clubs."}
+      - {ticker: TGT, fiscal_year: 2026, item: "1", quote: "Our stores fulfill the majority of digitally originated sales, which allows improved product availability, faster fulfillment times, reduced shipping costs, and allows us to offer guests a suite of same-day fulfillment options such as Order Pickup, Drive Up, and Same-Day Delivery."}
+    notes: "Different items per company (WMT 1A, TGT 1); tests cross-item retrieval."
+  - id: ret-n1
+    type: numeric
+    verified: false
+    question: "How many associates does Walmart employ?"
+    companies: [WMT]
+    years: [2026]
+    gold_items: ["1"]
+    must_contain_all: []
+    must_contain_any: ["2.1 million", "associates"]
+    gold_numbers: ["2.1 million"]
+    expected_refusal: null
+    evidence:
+      - {ticker: WMT, fiscal_year: 2026, item: "1", quote: "Our business is focused on serving people and this is delivered by our approximately 2.1 million associates around the world with approximately 1.6 million associates in the U.S. and approximately 0.5 million associates internationally."}
+    notes: "Headcount from Item 1 prose (latest filing)."
+  - id: ret-n2
+    type: numeric
+    verified: false
+    question: "By how much did Target's comparable sales change in fiscal 2026?"
+    companies: [TGT]
+    years: [2026]
+    gold_items: ["7"]
+    must_contain_all: []
+    must_contain_any: ["2.6 percent", "decreased"]
+    gold_numbers: ["2.6 percent"]
+    expected_refusal: null
+    evidence:
+      - {ticker: TGT, fiscal_year: 2026, item: "7", quote: "Comparable sales decreased 2.6 percent, driven by a 2.2 percent decrease in traffic and a 0.4 percent decrease in average transaction amount."}
+    notes: "Target calls this year '2025' in its text; fiscal_year 2026 per period end -- tests year mapping. Prose bullet, not the table."

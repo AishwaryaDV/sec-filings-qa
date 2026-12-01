@@ -1,0 +1,144 @@
+questions:
+  - id: auto-s1
+    type: single
+    verified: false
+    question: "What is the Hetsler v. Ford lawsuit about?"
+    companies: [F]
+    years: [2025]
+    gold_items: ["3"]
+    must_contain_all: []
+    must_contain_any: ["Roush Mustang", "fire", "$103 million"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: F, fiscal_year: 2025, item: "3", quote: "Plaintiff, Robert Hetsler, filed this product liability action against Ford in the Circuit Court of the Fourth Judicial Circuit in and for Duval County, Florida on April 24, 2020 alleging that a 2016 Roush Mustang had a manufacturing defect in an unidentified component of the engine compartment that resulted in a fire. After a trial in February 2024, a jury found Ford liable and awarded plaintiff $103 million in damages."}
+    notes: "Latest year (no year in question); single named product liability matter in Item 3."
+  - id: auto-s2
+    type: single
+    verified: false
+    question: "As of the end of 2024, how much in civil penalties had GM racked up over the chemical import issue at its Ultium Cells joint venture?"
+    companies: [GM]
+    years: [2024]
+    gold_items: ["3"]
+    must_contain_all: []
+    must_contain_any: ["$14.6 million", "civil penalties"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: GM, fiscal_year: 2024, item: "3", quote: "As of December 31, 2024, GM has incurred an estimated $14.6 million in civil penalties. These penalties, which will continue to grow until the EPA issues a TSCA 5(e) order, are assessed jointly and severally to GM and Ultium Cells LLC."}
+    notes: "Explicit fiscal year; the 2025 filing reports a different figure ($18.2 million), so year routing matters."
+  - id: auto-s3
+    type: single
+    verified: false
+    question: "Does Ford worry that having unionized plants makes it more expensive to run than non-union rivals?"
+    companies: [F]
+    years: [2025]
+    gold_items: ["1A"]
+    must_contain_all: []
+    must_contain_any: ["UAW", "collective bargaining", "significant cost increases"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: F, fiscal_year: 2025, item: "1A", quote: "Our recent labor contracts, including those with the International Union, United Automobile, Aerospace and Agricultural Implement Workers of America (\"UAW\") in the United States and Unifor in Canada, have resulted in significant cost increases. If we are unable to offset these costs, it could have a significant adverse effect on our business. Some of our competitors do not have such collective bargaining agreements and are not subject to the same constraints."}
+    notes: "Hard: user says 'unionized plants'/'non-union rivals'; filing says 'collective bargaining agreements' and 'competitors do not have such'."
+  - id: auto-s4
+    type: single
+    verified: false
+    question: "How did Ford's Model e electric vehicle segment perform in 2024?"
+    companies: [F]
+    years: [2024]
+    gold_items: ["7"]
+    must_contain_all: []
+    must_contain_any: ["Mustang Mach-E", "F-150 Lightning", "lower net pricing"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: F, fiscal_year: 2024, item: "7", quote: "In 2024, Ford Model e's wholesales decreased 9% from a year ago, reflecting lower Mustang Mach-E and F-150 Lightning wholesales due to competitive market conditions, offset partially by the introduction of the Explorer BEV and Capri in Europe. Full year 2024 revenue decreased 35%, driven primarily by lower net pricing and lower wholesales."}
+    notes: "Explicit 2024 year; MD&A segment discussion."
+  - id: auto-s5
+    type: single
+    verified: false
+    question: "What is GM doing with Cruise now that it has stopped robotaxi work?"
+    companies: [GM]
+    years: [2025]
+    gold_items: ["1"]
+    must_contain_all: []
+    must_contain_any: ["personal vehicles", "Super Cruise", "ADAS"]
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: GM, fiscal_year: 2025, item: "1", quote: "GM Cruise Holdings LLC (Cruise Holdings), our wholly-owned subsidiary, has refocused from robotaxi development to developing our automated driving systems for personal vehicles. We worked with the Cruise leadership team to restructure Cruise's operations and have combined the GM and Cruise technical efforts to build on the success of Super Cruise and prioritize the development of advanced driver-assistance systems (ADAS) on a path to fully autonomous personal vehicles."}
+    notes: "Latest year; Item 1 Business description of Cruise refocus."
+  - id: auto-c1
+    type: compare
+    verified: false
+    question: "Compare Ford and GM on electric vehicles"
+    companies: [F, GM]
+    years: [2025, 2025]
+    gold_items: ["7", "1"]
+    must_contain_all: []
+    must_contain_any: {F: ["F-150 Lightning", "cancelling three", "EV manufacturing capacity"], GM: ["realign", "EV capacity", "customer demand"]}
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: F, fiscal_year: 2025, item: "7", quote: "In December 2025, we announced our decision to rationalize our EV manufacturing capacity and product roadmap, including cancelling three previously planned EVs and ending production of the current generation F-150 Lightning EV."}
+      - {ticker: GM, fiscal_year: 2025, item: "1", quote: "Despite our recent EV sales growth, U.S. regulatory and economic policy changes have impacted our expectations regarding the pace of EV growth and consumer demand. We have taken actions to strategically realign our EV capacity and manufacturing footprint with the slowing in customer demand for EVs."}
+    notes: "Brief's demo question; both scaled back EV plans in 2025."
+  - id: auto-c2
+    type: compare
+    verified: false
+    question: "How do Ford and GM each describe the risk from vehicle recalls?"
+    companies: [F, GM]
+    years: [2025, 2025]
+    gold_items: ["1A"]
+    must_contain_all: []
+    must_contain_any: {F: ["recall campaigns", "warranty costs", "defects"], GM: ["recall campaigns", "vehicle repurchases", "reputation"]}
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: F, fiscal_year: 2025, item: "1A", quote: "Ford's products have been and could continue to be affected by defects that result in recall campaigns, increased warranty costs, or delays in new model launches, and the time it takes to improve the quality of our products and services and reduce the costs associated therewith could continue to have an adverse effect on our business."}
+      - {ticker: GM, fiscal_year: 2025, item: "1A", quote: "The costs and effect on our reputation of product safety recalls and alleged defects in products and services could materially adversely affect our business. Government safety standards require manufacturers to remedy certain product safety defects through recall campaigns and vehicle repurchases."}
+    notes: "Risk-factor comparison on recalls/warranty."
+  - id: auto-c3
+    type: compare
+    verified: false
+    question: "How have tariffs affected Ford versus GM?"
+    companies: [F, GM]
+    years: [2025, 2025]
+    gold_items: ["7"]
+    must_contain_all: []
+    must_contain_any: {F: ["tariffs", "increased costs", "disruption"], GM: ["tariffs", "EBIT-adjusted", "$3.1 billion"]}
+    gold_numbers: []
+    expected_refusal: null
+    evidence:
+      - {ticker: F, fiscal_year: 2025, item: "7", quote: "Tariffs implemented to date in the United States and elsewhere have caused significant disruption, increased costs (both directly and indirectly), and uncertainty in the automotive industry, including for Ford, other OEMs, suppliers, and dealers, as well as customers."}
+      - {ticker: GM, fiscal_year: 2025, item: "7", quote: "In 2025, impacts to earnings before interest and taxes (EBIT)-adjusted from tariffs were $3.1 billion. Based on the current tariff environment, we estimate that impacts to EBIT-adjusted could range from $3.0 billion to $4.0 billion for the year ending December 31, 2026."}
+    notes: "Both discuss 2025 tariff impact in MD&A."
+  - id: auto-n1
+    type: numeric
+    verified: false
+    question: "Roughly how many people does Ford employ?"
+    companies: [F]
+    years: [2025]
+    gold_items: ["1"]
+    must_contain_all: []
+    must_contain_any: ["169,000"]
+    gold_numbers: ["169,000"]
+    expected_refusal: null
+    evidence:
+      - {ticker: F, fiscal_year: 2025, item: "1", quote: "We are a global company based in Dearborn, Michigan. With about 169,000 employees worldwide, the Company is committed to helping build a better world, where every person is free to move and pursue their dreams."}
+    notes: "Headcount stated in Item 1 prose (\"about 169,000 employees\")."
+  - id: auto-n2
+    type: numeric
+    verified: false
+    question: "How much did GM's EV strategic realignment cost in charges in 2025?"
+    companies: [GM]
+    years: [2025]
+    gold_items: ["7"]
+    must_contain_all: []
+    must_contain_any: ["$7.7 billion"]
+    gold_numbers: ["$7.7 billion"]
+    expected_refusal: null
+    evidence:
+      - {ticker: GM, fiscal_year: 2025, item: "7", quote: "In the year ended December 31, 2025, increased Cost was primarily due to: (1) charges of $7.7 billion due to our EV strategic realignment;"}
+    notes: "Figure from MD&A prose; distractor numbers nearby ($3.1 billion tariffs)."
