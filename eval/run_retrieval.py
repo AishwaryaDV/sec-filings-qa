@@ -11,6 +11,8 @@ Metrics over the non-refusal questions:
 - MRR: mean of 1 / rank of the first gold chunk in the top 10 (0 if none).
 - Right-filing rate: share of top-5 chunks from a gold (company, year).
 - Comparison balance: share of compare questions whose top 8 chunks cover every company.
+- Passage hit: share whose retrieved evidence contains the start of a gold quote, the actual
+  passage that answers the question (stricter than Hit@5, which only needs the right section).
 - Comparison evenness: for compare questions, the fewest chunks any compared company got
   divided by the most (1.0 = an even split), averaged.
 
@@ -52,8 +54,15 @@ def _git_sha() -> str:
         return "unknown"
 
 
-def score_question(q: Question, hits: list[tuple[str, int, str]]) -> dict[str, Any]:
-    """Per-question metrics from the ranked (ticker, fiscal_year, item) of retrieved chunks."""
+def _squash(text: str) -> str:
+    return " ".join(text.split()).lower()
+
+
+def score_question(
+    q: Question, hits: list[tuple[str, int, str]], texts: list[str] | None = None
+) -> dict[str, Any]:
+    """Per-question metrics from the ranked (ticker, fiscal_year, item) of retrieved chunks
+    and, when given, their texts."""
     gold, filings = q.gold_targets(), q.gold_filings()
     first = next((rank for rank, h in enumerate(hits[:TOP_K], 1) if h in gold), None)
     top5 = hits[:5]
@@ -62,6 +71,10 @@ def score_question(q: Question, hits: list[tuple[str, int, str]]) -> dict[str, A
         "rr": 1.0 / first if first else 0.0,
         "right_filing": (sum((t, y) in filings for t, y, _ in top5) / len(top5)) if top5 else 0.0,
     }
+    if texts is not None:
+        pool = [_squash(t) for t in texts[:TOP_K]]
+        starts = [_squash(e.quote)[:60] for e in q.evidence]
+        record["passage_hit"] = any(s in t for s in starts for t in pool)
     if q.type == "compare":
         covered = [t for t, _, _ in hits[:COMPARE_K]]
         record["balanced"] = set(q.companies) <= set(covered)
@@ -86,6 +99,7 @@ def aggregate(records: list[dict[str, Any]]) -> dict[str, Any]:
         "right_filing_rate": mean([r["right_filing"] for r in records]),
         "comparison_balance": mean([r["balanced"] for r in compares]),
         "comparison_evenness": mean([r["evenness"] for r in compares]),
+        "passage_hit": mean([r["passage_hit"] for r in records if "passage_hit" in r]),
         "by_type": by_type,
     }
 
@@ -96,7 +110,9 @@ def plain_searcher(conn, embedder, cfg):
 
     def search(q: Question) -> tuple[list[tuple[str, int, str]], dict[str, Any]]:
         found = retrieve.search(conn, embedder.embed_query(q.question), q.question, k=TOP_K)
-        return [(e.ticker, e.fiscal_year, e.item) for e in found], {}
+        return [(e.ticker, e.fiscal_year, e.item) for e in found], {
+            "texts": [e.text for e in found]
+        }
 
     return search
 
@@ -121,6 +137,7 @@ def pipeline_searcher(conn, embedder, cfg):
             return [], info
         found = retrieve.retrieve(conn, query, q.question, embedder.embed_query(q.question), cfg)
         info["notes"] = found.notes
+        info["texts"] = [e.text for e in found.evidence]
         return [(e.ticker, e.fiscal_year, e.item) for e in found.evidence], info
 
     return search
@@ -185,6 +202,7 @@ def run(
         search = SEARCHERS[searcher_name](conn, Embedder(), cfg)
         for q in pool:
             hits, info = search(q)
+            texts = info.pop("texts", None)
             if searcher_name == "pipeline":
                 understood.append({"id": q.id, **info, **score_understanding(q, info)})
             if q.type == "refuse":
@@ -194,7 +212,7 @@ def run(
                     "id": q.id,
                     "type": q.type,
                     "hits": [list(h) for h in hits],
-                    **score_question(q, hits),
+                    **score_question(q, hits, texts),
                 }
             )
     result = {
@@ -236,7 +254,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"retrieval [{name}] {args.split}, {m['questions']} {label}:")
     print(
         f"  Hit@5 {m['hit5']}  MRR {m['mrr']}  right-filing {m['right_filing_rate']}  "
-        f"comparison balance {m['comparison_balance']}  evenness {m['comparison_evenness']}"
+        f"comparison balance {m['comparison_balance']}  evenness {m['comparison_evenness']}  "
+        f"passage hit {m['passage_hit']}"
     )
     for qtype, t in m["by_type"].items():
         print(f"  {qtype}: Hit@5 {t['hit5']} over {t['n']}")

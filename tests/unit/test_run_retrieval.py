@@ -50,3 +50,19 @@ def test_understanding_scores_refusals_and_filings():
     assert score_understanding(refusal, {"refuse": "investment_advice"}) == {"refusal_ok": True}
     m = understanding_metrics([right, stale, refused])
     assert m["refusal_accuracy"] == round(2 / 3, 4) and m["filings_correct"] == round(1 / 3, 4)
+
+
+def test_passage_hit_needs_the_gold_quote_itself():
+    ev = [
+        Evidence(
+            ticker="WMT", fiscal_year=2025, item="7", quote="acquisition of VIZIO Holding Corp."
+        )
+    ]
+    question = q("p", companies=["WMT"], years=[2025], evidence=ev)
+    hits = [("WMT", 2025, "7")]
+    found = score_question(
+        question, hits, ["...completed the acquisition of\nVIZIO Holding Corp. for"]
+    )
+    missed = score_question(question, hits, ["Walmart's revenue grew in fiscal 2025."])
+    assert found["passage_hit"] is True and missed["passage_hit"] is False
+    assert missed["hit5"] is True  # the right section, but not the passage
