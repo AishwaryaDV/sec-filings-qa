@@ -328,3 +328,29 @@ def save_feedback(
         (answer_id, helpful, comment),
     ).fetchone()
     return row[0]
+
+
+def section_chunks(
+    conn: psycopg.Connection, ticker: str, fiscal_year: int, item: str
+) -> list[dict[str, Any]]:
+    """One filing's item, chunk by chunk in order (for the MCP server's get_section)."""
+    rows = conn.execute(
+        """SELECT c.id, c.position, c.heading, c.text, c.token_count, f.url, f.period_end,
+                  c.item_title
+           FROM chunks c JOIN filings f ON f.id = c.filing_id
+           WHERE c.ticker = %s AND c.fiscal_year = %s AND c.item = %s ORDER BY c.position""",
+        (ticker, fiscal_year, item),
+    ).fetchall()
+    return [
+        {
+            "chunk_id": r[0],
+            "position": r[1],
+            "heading": r[2],
+            "label": r[3].split("\n", 1)[0],
+            "text": r[3].split("\n", 1)[1] if "\n" in r[3] else "",
+            "url": r[5],
+            "period_end": r[6].isoformat(),
+            "item_title": r[7],
+        }
+        for r in rows
+    ]
