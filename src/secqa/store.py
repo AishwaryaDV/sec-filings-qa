@@ -6,12 +6,15 @@ back by id (for the evidence event and the source panel).
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import psycopg
 from pgvector.psycopg import register_vector
 
 from secqa.config import Settings
+
+logger = logging.getLogger("secqa.store")
 
 
 def connect(database_url: str | None = None) -> psycopg.Connection:
@@ -21,7 +24,10 @@ def connect(database_url: str | None = None) -> psycopg.Connection:
     register_vector(conn)
     # A filtered search through the HNSW index would otherwise stop after ef_search candidates
     # and could return fewer rows than asked for; strict_order keeps scanning, in exact order.
-    conn.execute("SET hnsw.iterative_scan = strict_order")
+    try:
+        conn.execute("SET hnsw.iterative_scan = strict_order")
+    except psycopg.errors.UndefinedObject:  # pgvector older than 0.8: no iterative scans
+        logger.warning("pgvector is older than 0.8; filtered vector search may return too few rows")
     return conn
 
 
