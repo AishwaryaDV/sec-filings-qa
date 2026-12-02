@@ -303,3 +303,9 @@ def test_possessive_stranger_listed_beside_an_indexed_company_is_refused():
     assert u("Compare Apple and Tesla's AI strategy").refuse == "company_not_indexed"
     assert u("Ford vs Toyota's recalls").refuse == "company_not_indexed"
     assert u("What did Apple say about the Justice Department's lawsuit?").refuse is None
+
+
+def test_period_filter_applies_to_each_companys_own_years():
+    q = u("Compare Ford and Apple risks", chosen_period="previous")
+    assert q.targets == [("F", 2024), ("AAPL", 2025)]
+    assert u("Ford risks in 2024", chosen_period="both").targets == [("F", 2025), ("F", 2024)]

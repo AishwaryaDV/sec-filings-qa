@@ -269,9 +269,11 @@ def understand(
     fallback: Callable[[str], Query | None] | None = None,
     chosen_companies: list[str] | None = None,
     chosen_years: list[int] | None = None,
+    chosen_period: Literal["latest", "previous", "both"] | None = None,
 ) -> Query:
-    """``chosen_companies`` / ``chosen_years`` come from the UI's filter chips and override
-    what the question says; the understanding line says so."""
+    """``chosen_companies``, ``chosen_years`` and ``chosen_period`` come from the UI's filters
+    and override what the question says; the understanding line says so. A period applies to
+    each company's own filings, whose fiscal years can differ."""
     companies = companies or load_companies()
     by_ticker = {c.ticker: c for c in companies}
     q = Query()
@@ -298,6 +300,8 @@ def understand(
     years, relative = find_years(question)
     if chosen_years:
         years, relative = sorted(set(chosen_years)), None
+    elif chosen_period:
+        years, relative = [], chosen_period
     newest = max((f.fiscal_year for fs in catalog.values() for f in fs), default=None)
     if newest and any(y > newest for y in years) and re.search(r"\bwill\b", question, re.I):
         q.refuse = "forward_looking"  # "What will Microsoft's revenue be in 2028?"
@@ -365,7 +369,7 @@ def understand(
     q.notes.insert(2, "Sections: " + (", ".join(f"Item {i}" for i in q.items) or "any"))
     mode = {"compare": "comparison", "numeric": "figure", "single": "single company"}[q.intent]
     q.notes.insert(3, f"Mode: {mode}")
-    if chosen_companies or chosen_years:
+    if chosen_companies or chosen_years or chosen_period:
         q.notes.append("Filters chosen by you override the question")
     return q
 

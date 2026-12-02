@@ -49,6 +49,7 @@ class Settings(BaseSettings):
     gemini_api_key: str | None = None
     daily_llm_budget: int = 200
     llm_calls_db: str = "data/llm_calls.sqlite"  # the model call log and daily budget counter
+    llm_cache_dir: str = "data/llm_cache"  # model replies; eval/llm_cache replays the eval locally
 
     allowed_origins: str = ""  # comma-separated CORS origins (empty = deny cross-origin)
     trusted_proxies: str = "127.0.0.1,::1"  # peers whose X-Forwarded-For we trust (nginx)
