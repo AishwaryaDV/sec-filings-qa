@@ -3,7 +3,7 @@ import pytest
 pytest.importorskip("langchain_core")
 
 from experiments.lc_compare.pipeline import ClientChatModel  # noqa: E402
-from experiments.lc_compare.run import DECLINED  # noqa: E402
+from experiments.lc_compare.run import DECLINED, opens_with_decline  # noqa: E402
 from langchain_core.messages import HumanMessage, SystemMessage  # noqa: E402
 
 from secqa.llm_client import LLMResult, Usage  # noqa: E402
@@ -44,3 +44,8 @@ def test_chat_model_passes_neutral_messages_and_counts_usage():
 )
 def test_declined_detection(text, declined):
     assert bool(DECLINED.search(text)) is declined
+
+
+def test_a_reply_that_declines_first_and_then_goes_on_counts_as_declining():
+    assert opens_with_decline("I can't provide investment advice. What I can do is list risks [1].")
+    assert not opens_with_decline("Ford lists risks [1]. It does not mention a forecast.")

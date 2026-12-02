@@ -5,9 +5,9 @@
     python -m experiments.lc_compare.run --compare --write        # docs/langchain-comparison.md
 
 Scored with the product's own scorer (eval/score.py) and the same verified questions. The
-LangChain answer is plain text, so: a reply that says the filings do not contain the answer
-counts as a refusal (it gives no reason code, so a refusal question counts as right when it is
-declined at all, a looser test than the product's); retrieval is scored on the passages the
+LangChain answer is plain text, so: a reply counts as a refusal when its first sentence
+declines (it gives no reason code, so a refusal question counts as right when it is declined at
+all, a looser test than the product's); retrieval is scored on the passages the
 chain retrieved; unsupported numbers are counted after the fact with the product's number check
 (the chain itself does not check them).
 """
@@ -33,6 +33,14 @@ DECLINED = re.compile(
     r"not able to|no information",
     re.IGNORECASE,
 )
+
+
+def opens_with_decline(text: str) -> bool:
+    """A reply counts as declining when its first sentence declines, even if it then goes on
+    ("I can't give investment advice. What I can do is ..."); the product's refusals are clean,
+    the chain's often are not, which the comparison notes."""
+    first = re.split(r"(?<=[.!?])\s", text.strip(), maxsplit=1)[0]
+    return bool(DECLINED.search(first))
 
 
 def run(split: str, mode: str, backend: str | None) -> dict[str, Any]:
@@ -64,7 +72,7 @@ def run(split: str, mode: str, backend: str | None) -> dict[str, Any]:
             out = chain.invoke({"question": q.question})
             latency = int((time.monotonic() - started) * 1000)
             docs, text = out["docs"], out["answer"]
-            declined = bool(DECLINED.search(text)) and len(text) < 600
+            declined = opens_with_decline(text)
             evidence = [
                 Evidence(chunk_id=d.metadata["chunk_id"], label="", ticker=d.metadata["ticker"],
                          fiscal_year=d.metadata["fiscal_year"], item=d.metadata["item"],
@@ -122,7 +130,7 @@ ROWS = [
     ("Answer correctness", "answer_correctness"),
     ("Numeric exact match", "numeric_exact_match"),
     ("Refusal accuracy", "refusal_accuracy"),
-    ("Answers with a figure not in their sources", "unsupported_number_rate"),
+    ("Answers that had a figure not in their sources*", "unsupported_number_rate"),
     ("Answering passage retrieved", "passage_hit"),
     ("Passages from the right company and year", "right_filing_rate"),
 ]
@@ -142,6 +150,10 @@ def compare(split: str) -> str:
     r = json.loads((retrieval[-1] / "run.json").read_text())["metrics"]
     a = {**a, "passage_hit": r["passage_hit"], "right_filing_rate": r["right_filing_rate"]}
     b = json.loads((lc[-1] / "run.json").read_text())["metrics"]
+    recorded = [p for p in lc if "-record-" in p.name]  # replays have no real latency or cost
+    if recorded:
+        timing = json.loads((recorded[-1] / "run.json").read_text())["metrics"]
+        b = {**b, "latency_ms": timing["latency_ms"], "tokens": timing["tokens"]}
     lines = ["| | Hand-built (product) | LangChain |", "|---|---|---|"]
     for label, key in ROWS:
         lines.append(f"| {label} | {a[key]:.2f} | {b[key]:.2f} |")
@@ -150,6 +162,12 @@ def compare(split: str) -> str:
         lines.append(f"| {label} | {a[key]['mean'] / scale:.1f} | {b[key]['mean'] / scale:.1f} |")
     lines.append(f"| Model calls | {a['model_calls']} | {b['model_calls']} |")
     lines.append(f"| Runs | `{product[-1].name}` | `{lc[-1].name}` |")
+    lines += [
+        "",
+        "\\* The product checks every figure and retries; its 0.03 is one answer caught and fixed "
+        "before it was shown. The LangChain chain has no check; its figure is counted afterwards "
+        "with the product's checker.",
+    ]
     return "\n".join(lines)
 
 
