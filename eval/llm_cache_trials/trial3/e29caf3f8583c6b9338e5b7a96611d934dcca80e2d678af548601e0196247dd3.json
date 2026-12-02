@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"summary\": \"Both companies assign day-to-day cybersecurity leadership to a senior security executive, with board-level oversight through a committee (Apple) or the full Board (Microsoft).\", \"rows\": [{\"topic\": \"Senior executive responsible\", \"cells\": {\"AAPL\": {\"text\": \"The Head of Corporate Information Security has overall responsibility for identifying, assessing and managing cybersecurity risks, leading a dedicated Information Security team and having over 25 years of industry experience, including leading Apple's team since 2016.\", \"evidence\": [1]}, \"MSFT\": {\"text\": \"The Chief Information Security Officer (CISO) leads the strategy, engineering, and operations of cybersecurity across the company and reports to the EVP of Cloud + AI.\", \"evidence\": [2, 5]}}}, {\"topic\": \"Board-level oversight body\", \"cells\": {\"AAPL\": {\"text\": \"The Audit Committee of the Board assists in oversight and monitoring of cybersecurity matters, regularly reviewing risks with management and receiving updates on incidents.\", \"evidence\": [1, 3]}, \"MSFT\": {\"text\": \"The full Board of Directors oversees cybersecurity risk, with scheduled reviews occurring at least quarterly or more frequently as needed.\", \"evidence\": [2, 4]}}}, {\"topic\": \"Supporting governance structure/reporting lines\", \"cells\": {\"AAPL\": {\"text\": \"The Head of Corporate Information Security reports to senior management and the Audit Committee, alongside input from the General Counsel and Heads of Compliance and Business Conduct, Business Assurance, and Internal Audit; a dedicated Supplier Trust team manages supplier-related security risk.\", \"evidence\": [1, 3]}, \"MSFT\": {\"text\": \"The CISO is supported by a Cybersecurity Governance Council (CGC) of executive-level Deputy CISOs that approves risk assessment processes and mitigation levels; Board presentations also include the EVP of Microsoft Security, EVP of Cloud + AI, and the head of Customer Security and Trust.\", \"evidence\": [2, 5]}}}], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6817,
+    "output_tokens": 827
+  },
+  "latency_ms": 8857,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

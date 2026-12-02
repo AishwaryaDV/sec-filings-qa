@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Walmart's associate development programs focus on 'building leadership, technical and professional capabilities and equipping associates with the skills required for a changing environment,' including 'company-wide AI learning pathways and certifications designed to meet associates where they are' [1][2]. Specific targeted programs include 'Walmart Academy, which provides training in retail skills, leadership and well-being,' and 'Live Better U, which offers eligible associates access to high school diplomas, certificates, skills credentials and college degrees that are aligned to business needs and in-demand roles' [1]. Walmart also emphasizes internal career mobility, noting that 'Approximately 75% of U.S. salaried store, club and supply chain management associates began their careers in hourly positions' [1]. The company additionally states it 'invest[s] significant resources in training and motivating our associates' as part of competing for talent [4].\", \"citations\": [1, 2, 4], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6271,
+    "output_tokens": 418
+  },
+  "latency_ms": 6235,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

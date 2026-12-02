@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Yes. In its Item 1A Risk Factors, Target states it has \\\"historically experienced loss of inventory (also called shrink) due to damage, theft (including from organized retail crime), and other causes,\\\" and that sustained high rates of inventory shrink at certain stores \\\"have contributed, and may continue to contribute, to the closure of certain stores and the impairment of long-term assets.\\\" The filing notes Target has taken and may continue to take operational and strategic actions to combat shrink, though these actions could themselves hurt reputation, guest experience, and results of operations.\", \"citations\": [1], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5201,
+    "output_tokens": 311
+  },
+  "latency_ms": 6627,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

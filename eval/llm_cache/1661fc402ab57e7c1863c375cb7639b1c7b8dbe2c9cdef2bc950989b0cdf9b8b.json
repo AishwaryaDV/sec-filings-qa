@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": false, \"answer\": \"The provided evidence does not directly address what happens if a retailer/store that sells Under Armour products goes bankrupt. The 10-K excerpts discuss risks related to Under Armour's manufacturing suppliers experiencing 'significant financial difficulty, bankruptcy, insolvency or cease operations' (which could force Under Armour to seek alternative suppliers), but they do not discuss the bankruptcy of wholesale retail customers or stores that sell Under Armour's finished products.\", \"citations\": [], \"refusal_reason\": \"not_in_filings\"}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6392,
+    "output_tokens": 747
+  },
+  "latency_ms": 10649,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

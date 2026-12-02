@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"summary\": \"Both retailers rely heavily on their physical store networks to fulfill online/digital orders, offering pickup and delivery options, though Target quantifies this reliance more explicitly than Walmart.\", \"rows\": [{\"topic\": \"Role of stores in fulfilling digital/eCommerce orders\", \"cells\": {\"WMT\": {\"text\": \"Walmart ships merchandise purchased on its eCommerce platforms \\\"by a number of methods from multiple locations, including leveraging our network of stores and clubs to fulfill and deliver customer orders, as well as shipping directly from eCommerce fulfillment centers and other distribution facilities.\\\"\", \"evidence\": [1]}, \"TGT\": {\"text\": \"Target states its \\\"stores fulfill the majority of digitally originated sales,\\\" and that its strategy \\\"leverage[s] stores as fulfillment hubs, with stores fulfilling more than 97 percent of total Merchandise Sales in each of the last three years.\\\"\", \"evidence\": [2, 4]}}}, {\"topic\": \"Pickup and delivery service options\", \"cells\": {\"WMT\": {\"text\": \"Customers \\\"can access pickup or delivery services at over 8,400 locations globally,\\\" building on Walmart's 2007 Site-to-Store service that let customers buy online and pick up in stores.\", \"evidence\": [7]}, \"TGT\": {\"text\": \"Target offers \\\"guest pick-up at our stores, via common carriers..., and same-day delivery,\\\" including \\\"same-day fulfillment options such as Order Pickup, Drive Up, and Same-Day Delivery.\\\"\", \"evidence\": [2]}}}, {\"topic\": \"Benefits cited from store-based fulfillment\", \"cells\": {\"WMT\": {\"text\": \"Walmart frames leveraging its store and club footprint as expanding \\\"customer access\\\" and enabling a global omnichannel retail ecosystem alongside eCommerce fulfillment centers and distribution facilities.\", \"evidence\": [7, 1]}, \"TGT\": {\"text\": \"Target says fulfilling the majority of digital sales through stores \\\"allows improved product availability, faster fulfillment times, reduced shipping costs,\\\" and \\\"provides convenience for our guests at a reduced fulfillment cost.\\\"\", \"evidence\": [2, 4]}}}], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 7027,
+    "output_tokens": 875
+  },
+  "latency_ms": 9729,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

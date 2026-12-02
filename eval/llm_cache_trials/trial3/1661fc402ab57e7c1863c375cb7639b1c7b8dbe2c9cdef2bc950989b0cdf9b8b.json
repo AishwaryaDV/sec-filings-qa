@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": false, \"answer\": \"\", \"citations\": [], \"refusal_reason\": \"not_in_filings\"}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 16532,
+    "output_tokens": 504
+  },
+  "latency_ms": 7475,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

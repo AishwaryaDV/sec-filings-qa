@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"summary\": \"Both companies assign day-to-day cybersecurity leadership to a senior security executive, with ultimate oversight resting at the board level via a committee (Apple) or the full Board (Microsoft).\", \"rows\": [{\"topic\": \"Executive/management-level leadership\", \"cells\": {\"AAPL\": {\"text\": \"Management, led by the Head of Corporate Information Security (over 25 years of cybersecurity experience, leading Apple's Information Security team since 2016), has overall responsibility for identifying, assessing and managing material cybersecurity risks, supported by a dedicated Information Security team and a Supplier Trust team.\", \"evidence\": [1]}, \"MSFT\": {\"text\": \"The Chief Information Security Officer (CISO) leads the strategy, engineering, and operations of cybersecurity across the company and reports to the EVP of Cloud + AI; the CISO is supported by a Cybersecurity Governance Council of Deputy CISOs.\", \"evidence\": [2, 5]}}}, {\"topic\": \"Board-level oversight body\", \"cells\": {\"AAPL\": {\"text\": \"The Audit and Finance Committee (\\\"Audit Committee\\\") of the Board assists the Board in oversight and monitoring of cybersecurity matters, regularly reviewing risks with the Head of Corporate Information Security, General Counsel, and other compliance/audit leads.\", \"evidence\": [1, 3]}, \"MSFT\": {\"text\": \"The full Board of Directors oversees cybersecurity risk directly, with scheduled reviews occurring at least quarterly (or more often as needed), receiving presentations from the CISO, EVP of Microsoft Security, EVP of Cloud + AI, and the head of Customer Security and Trust.\", \"evidence\": [2, 4]}}}, {\"topic\": \"Reporting/escalation flow to the board\", \"cells\": {\"AAPL\": {\"text\": \"The Chair of the Audit Committee regularly reports the substance of cybersecurity reviews and discussions to the full Board, as necessary, and recommends actions the Audit Committee deems appropriate.\", \"evidence\": [1, 3]}, \"MSFT\": {\"text\": \"Microsoft has an escalation process to inform senior management and the Board of significant cybersecurity issues, and such issues are also discussed in connection with ERM, audit, M&A and other Board-level matters.\", \"evidence\": [2, 4]}}}], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6817,
+    "output_tokens": 910
+  },
+  "latency_ms": 10272,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

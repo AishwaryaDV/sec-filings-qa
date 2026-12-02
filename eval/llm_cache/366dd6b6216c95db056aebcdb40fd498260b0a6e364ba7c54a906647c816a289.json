@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Yes. PepsiCo's 10-K for the year ending Dec 27, 2025 discloses several active lawsuits alleging public nuisance and deceptive practices resulting in plastic pollution: a New York Attorney General suit (filed Nov. 15, 2023) that was dismissed but is now on appeal before the Fourth Department; a City of Baltimore suit (filed June 20, 2024) where most claims were dismissed but a public nuisance claim remains stayed pending related Maryland Supreme Court cases; a Los Angeles County suit (filed Oct. 29, 2024) still pending in California state court; and a U.S. Virgin Islands suit (filed April 11, 2025) now in federal court with a pending motion to remand. PepsiCo states these lawsuits 'do not specify the amount of damages sought' and that it 'believe[s it has] strong defenses to each of the respective claims,' and management believes the final outcome will not have a material adverse effect on its financial condition, results of operations or cash flows.\", \"citations\": [1, 2], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6242,
+    "output_tokens": 507
+  },
+  "latency_ms": 8538,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

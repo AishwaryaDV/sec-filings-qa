@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": false, \"answer\": \"The provided evidence does not mention any specific company acquisition by Walmart in fiscal 2025, nor does it state an acquisition amount.\", \"citations\": [], \"refusal_reason\": \"not_in_filings\"}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6649,
+    "output_tokens": 179
+  },
+  "latency_ms": 4329,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

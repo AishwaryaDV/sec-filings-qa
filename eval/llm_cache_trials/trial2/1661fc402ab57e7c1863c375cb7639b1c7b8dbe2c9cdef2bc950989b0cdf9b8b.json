@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"The evidence provided does not directly discuss what happens if a retail store selling Under Armour products goes bankrupt. However, Under Armour's wholesale channel (57% of Fiscal 2026 net revenues) includes national and regional sporting goods chains, independent and specialty retailers, and department store chains [1]. The risk factors in the filing instead focus on the financial risk from the supply side: Under Armour notes that 'if one or more of our suppliers were to experience significant financial difficulty, bankruptcy, insolvency or cease operations... we may be required to seek alternative suppliers,' which 'could have an adverse effect on our ability to meet retail customer and consumer demand for our products and result in lower net revenues and lower results of operations' [2][6]. The filing does not state a specific outcome for the failure of an individual retail customer/store.\", \"citations\": [1, 2, 6], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6392,
+    "output_tokens": 772
+  },
+  "latency_ms": 10114,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

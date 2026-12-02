@@ -1,0 +1,23 @@
+{
+  "text": null,
+  "tool_calls": [
+    {
+      "id": "c8b7ae9ae",
+      "name": "calculate",
+      "arguments": {
+        "op": "difference",
+        "a": 3.1,
+        "b": 2
+      },
+      "signature": null
+    }
+  ],
+  "usage": {
+    "input_tokens": 7309,
+    "output_tokens": 245
+  },
+  "latency_ms": 5837,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"As of December 31, 2024, GM had incurred an estimated $14.6 million in civil penalties related to the Toxic Substances Control Act (TSCA) violations tied to the import of new chemical substances at its Ultium Cells LLC joint venture. These penalties stem from a November 2023 consent agreement with the EPA settling potential violations GM self-disclosed in February 2023, and they continue to grow (assessed jointly and severally to GM and Ultium Cells LLC) until the EPA issues a TSCA 5(e) order.\", \"citations\": [2], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5999,
+    "output_tokens": 317
+  },
+  "latency_ms": 5687,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

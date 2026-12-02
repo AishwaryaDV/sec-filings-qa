@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"In its fiscal year 2025 10-K, PepsiCo states that U.S. tariffs imposed or threatened on China, the European Union, Canada, Mexico and other countries, along with retaliatory tariffs from those countries, \\\"have impacted and could continue to impact our supply chain resulting in increased input costs, including the cost of certain raw materials and packaging,\\\" and that the impact varies depending on where inputs are sourced from and shipped to [1][2]. The company also notes that any resulting supply chain constraints, inflationary impacts, or reduced consumer demand from these tariffs or broader macroeconomic uncertainty \\\"have impacted and could continue to impact our results\\\" [1]. PepsiCo says it will \\\"continue to evaluate the nature and extent of the impact of these tariffs on our business and to identify actions to potentially mitigate, where possible, any unfavorable impacts on our future results\\\" [1]. Tariffs are also cited as a factor affecting pricing and consumer demand, and as a risk tied to broader political/geopolitical conditions and growth in developing/emerging markets [3][4][5][6].\", \"citations\": [1, 2, 3, 4, 5, 6], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6587,
+    "output_tokens": 526
+  },
+  "latency_ms": 6818,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

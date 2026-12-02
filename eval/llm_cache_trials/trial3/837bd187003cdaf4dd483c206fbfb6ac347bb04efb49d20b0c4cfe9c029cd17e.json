@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Yes. Target's 10-K identifies theft as a contributor to inventory shrink, a risk the company explicitly flags: \\\"We have historically experienced loss of inventory (also called shrink) due to damage, theft (including from organized retail crime), and other causes,\\\" and notes that \\\"sustained high rates of inventory shrink at certain stores have contributed, and may continue to contribute, to the closure of certain stores and the impairment of long-term assets.\\\"\", \"citations\": [1], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5201,
+    "output_tokens": 276
+  },
+  "latency_ms": 5231,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

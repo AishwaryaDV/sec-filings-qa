@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Yes. PepsiCo's 10-K discloses it is \\\"party to the following litigation asserting claims for public nuisance, and deceptive acts or practices in the conduct of business among other related claims allegedly resulting in plastic pollution in certain areas.\\\" These include a lawsuit by the Attorney General of New York (filed November 15, 2023) against PepsiCo, Inc., Frito-Lay, Inc. and Frito-Lay North America, Inc., which the trial court dismissed on November 8, 2024 but which is now on appeal, with the plaintiff's brief filed before the appellate court on January 6, 2026; a lawsuit by the Mayor and City Council of Baltimore, Maryland (filed June 20, 2024), where the court dismissed all claims except public nuisance and stayed the case pending related Maryland Supreme Court decisions; a lawsuit by County Counsel for the County of Los Angeles (filed October 29, 2024) against PepsiCo, Inc., Pepsi Bottling Ventures LLC, and two other unrelated parties, from which Pepsi Bottling Ventures LLC was dismissed on May 21, 2025; and a lawsuit by the Commissioner of the Department of Licensing and Consumer Affairs and Government of the United States Virgin Islands (filed April 11, 2025) against PepsiCo, Inc., PepsiCo Caribbean, Inc., and two other unrelated parties, which was removed to federal court and has a pending motion to remand. PepsiCo states these lawsuits \\\"do not specify the amount of damages sought and we believe we have strong defenses to each of the respective claims,\\\" and management believes the final outcome will not have a material adverse effect on its financial condition, results of operations or cash flows.\", \"citations\": [1, 2], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6888,
+    "output_tokens": 803
+  },
+  "latency_ms": 8247,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}
