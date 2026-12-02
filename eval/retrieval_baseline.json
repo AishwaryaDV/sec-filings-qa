@@ -1,0 +1,41 @@
+{
+  "split": "tune",
+  "searcher": "pipeline",
+  "config": "config.yaml",
+  "retrieval_settings": {
+    "k_vector": 20,
+    "k_fulltext": 20,
+    "rrf_constant": 60,
+    "k_single": 6,
+    "k_per_company": 4,
+    "relax_below": 3,
+    "max_evidence_tokens": 3000,
+    "use_filters": true,
+    "per_company": true
+  },
+  "embedding_model": "BAAI/bge-small-en-v1.5 via fastembed 0.9.1",
+  "git_sha": "30213a365437c8af8b92eae1668ccf1bec6c014a",
+  "source_run": "retrieval-tune-pipeline-20261201T195822",
+  "metrics": {
+    "questions": 34,
+    "hit5": 1.0,
+    "mrr": 0.9265,
+    "right_filing_rate": 1.0,
+    "comparison_balance": 1.0,
+    "comparison_evenness": 0.775,
+    "by_type": {
+      "compare": {
+        "n": 10,
+        "hit5": 1.0
+      },
+      "numeric": {
+        "n": 7,
+        "hit5": 1.0
+      },
+      "single": {
+        "n": 17,
+        "hit5": 1.0
+      }
+    }
+  }
+}

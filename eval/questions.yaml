@@ -5,7 +5,7 @@ questions:
 - id: tech-s1
   type: single
   split: holdout
-  verified: false
+  verified: true
   question: What competitive factors does Apple say matter most in its markets?
   companies:
   - AAPL
@@ -33,7 +33,7 @@ questions:
 - id: tech-s2
   type: single
   split: tune
-  verified: false
+  verified: true
   question: Could Microsoft get in trouble if its AI chatbots say something offensive or wrong?
   companies:
   - MSFT
@@ -61,7 +61,7 @@ questions:
 - id: tech-s3
   type: single
   split: tune
-  verified: false
+  verified: true
   question: In fiscal 2025, what did Apple disclose about the Justice Department's antitrust lawsuit against
     it?
   companies:
@@ -96,7 +96,7 @@ questions:
 - id: tech-s4
   type: single
   split: holdout
-  verified: false
+  verified: true
   question: What drove Microsoft's revenue growth in fiscal 2025?
   companies:
   - MSFT
@@ -122,7 +122,7 @@ questions:
 - id: tech-s5
   type: single
   split: holdout
-  verified: false
+  verified: true
   question: why did apple's products gross margin go up this year
   companies:
   - AAPL
@@ -146,7 +146,7 @@ questions:
 - id: tech-c1
   type: compare
   split: holdout
-  verified: false
+  verified: true
   question: How do Apple and Microsoft each describe the competitive risk around artificial intelligence?
   companies:
   - AAPL
@@ -184,7 +184,7 @@ questions:
 - id: tech-c2
   type: compare
   split: tune
-  verified: false
+  verified: true
   question: Who oversees cybersecurity at Apple versus Microsoft?
   companies:
   - AAPL
@@ -227,7 +227,7 @@ questions:
 - id: tech-c3
   type: compare
   split: tune
-  verified: false
+  verified: true
   question: Compare the competition Apple faces in its products with the competition Microsoft's Azure
     cloud faces.
   companies:
@@ -275,7 +275,7 @@ questions:
 - id: tech-n1
   type: numeric
   split: holdout
-  verified: false
+  verified: true
   question: By what percentage did Azure and other cloud services revenue grow in Microsoft's latest fiscal
     year?
   companies:
@@ -299,7 +299,7 @@ questions:
 - id: tech-n2
   type: numeric
   split: tune
-  verified: false
+  verified: true
   question: How many employees does Apple have?
   companies:
   - AAPL
@@ -321,7 +321,7 @@ questions:
 - id: bev-s1
   type: single
   split: tune
-  verified: false
+  verified: true
   question: Is PepsiCo being sued over plastic pollution?
   companies:
   - PEP
@@ -372,7 +372,7 @@ questions:
 - id: bev-s2
   type: single
   split: tune
-  verified: false
+  verified: true
   question: In fiscal 2024, did Coca-Cola flag running out of water as a risk to its business?
   companies:
   - KO
@@ -395,7 +395,7 @@ questions:
 - id: bev-s3
   type: single
   split: tune
-  verified: false
+  verified: true
   question: What is Coca-Cola's tax fight with the IRS about, according to its fiscal 2024 10-K?
   companies:
   - KO
@@ -434,7 +434,7 @@ questions:
 - id: bev-s4
   type: single
   split: tune
-  verified: false
+  verified: true
   question: How are tariffs affecting PepsiCo?
   companies:
   - PEP
@@ -466,7 +466,7 @@ questions:
 - id: bev-s5
   type: single
   split: tune
-  verified: false
+  verified: true
   question: What's the main sweetener Coca-Cola uses in its US drinks?
   companies:
   - KO
@@ -495,7 +495,7 @@ questions:
 - id: bev-c1
   type: compare
   split: tune
-  verified: false
+  verified: true
   question: Do Coca-Cola and PepsiCo think weight-loss drugs could hurt demand for their products?
   companies:
   - KO
@@ -531,7 +531,7 @@ questions:
 - id: bev-c2
   type: compare
   split: tune
-  verified: false
+  verified: true
   question: How do Coca-Cola and PepsiCo describe the risk from packaging and plastics regulations?
   companies:
   - KO
@@ -572,7 +572,7 @@ questions:
 - id: bev-c3
   type: compare
   split: tune
-  verified: false
+  verified: true
   question: Who do Coke and Pepsi say they compete against?
   companies:
   - KO
@@ -622,7 +622,7 @@ questions:
 - id: bev-n1
   type: numeric
   split: tune
-  verified: false
+  verified: true
   question: How many people does PepsiCo employ worldwide?
   companies:
   - PEP
@@ -645,7 +645,7 @@ questions:
 - id: bev-n2
   type: numeric
   split: holdout
-  verified: false
+  verified: true
   question: How many unit cases did the Coca-Cola system sell in 2025?
   companies:
   - KO
@@ -675,7 +675,7 @@ questions:
 - id: ret-s1
   type: single
   split: tune
-  verified: false
+  verified: true
   question: Is shoplifting a risk Target worries about?
   companies:
   - TGT
@@ -700,7 +700,7 @@ questions:
 - id: ret-s2
   type: single
   split: tune
-  verified: false
+  verified: true
   question: In Walmart's fiscal 2026 10-K, what lawsuit did the FTC bring against Walmart?
   companies:
   - WMT
@@ -728,7 +728,7 @@ questions:
 - id: ret-s3
   type: single
   split: tune
-  verified: false
+  verified: true
   question: What shareholder lawsuits is Target facing?
   companies:
   - TGT
@@ -767,7 +767,7 @@ questions:
 - id: ret-s4
   type: single
   split: tune
-  verified: false
+  verified: true
   question: What company did Walmart buy in fiscal 2025, and for how much?
   companies:
   - WMT
@@ -796,7 +796,7 @@ questions:
 - id: ret-s5
   type: single
   split: tune
-  verified: false
+  verified: true
   question: What training and education programs does Walmart offer its workers?
   companies:
   - WMT
@@ -821,7 +821,7 @@ questions:
 - id: ret-c1
   type: compare
   split: holdout
-  verified: false
+  verified: true
   question: How do Walmart and Target describe the risk from tariffs and trade policy?
   companies:
   - WMT
@@ -874,7 +874,7 @@ questions:
 - id: ret-c2
   type: compare
   split: tune
-  verified: false
+  verified: true
   question: Who do Walmart and Target say their competitors are?
   companies:
   - WMT
@@ -916,7 +916,7 @@ questions:
 - id: ret-c3
   type: compare
   split: tune
-  verified: false
+  verified: true
   question: How do Walmart and Target use their stores to fulfill online orders?
   companies:
   - WMT
@@ -969,7 +969,7 @@ questions:
 - id: ret-n1
   type: numeric
   split: tune
-  verified: false
+  verified: true
   question: By how much did Walmart's total revenues grow in its latest fiscal year?
   companies:
   - WMT
@@ -994,7 +994,7 @@ questions:
 - id: ret-n2
   type: numeric
   split: tune
-  verified: false
+  verified: true
   question: By how much did Target's comparable sales change in its fiscal year ended January 2026?
   companies:
   - TGT
@@ -1018,7 +1018,7 @@ questions:
 - id: auto-s1
   type: single
   split: tune
-  verified: false
+  verified: true
   question: What is the Hetsler v. Ford lawsuit about?
   companies:
   - F
@@ -1045,7 +1045,7 @@ questions:
 - id: auto-s2
   type: single
   split: tune
-  verified: false
+  verified: true
   question: As of the end of 2024, how much in civil penalties had GM racked up over the chemical import
     issue at its Ultium Cells joint venture?
   companies:
@@ -1070,7 +1070,7 @@ questions:
 - id: auto-s3
   type: single
   split: holdout
-  verified: false
+  verified: true
   question: Does Ford worry that having unionized plants makes it more expensive to run than non-union
     rivals?
   companies:
@@ -1099,7 +1099,7 @@ questions:
 - id: auto-s4
   type: single
   split: holdout
-  verified: false
+  verified: true
   question: How did Ford's Model e electric vehicle segment perform in 2024?
   companies:
   - F
@@ -1136,7 +1136,7 @@ questions:
 - id: auto-s5
   type: single
   split: tune
-  verified: false
+  verified: true
   question: What is GM doing with Cruise now that it has stopped robotaxi work?
   companies:
   - GM
@@ -1175,7 +1175,7 @@ questions:
 - id: auto-c1
   type: compare
   split: tune
-  verified: false
+  verified: true
   question: Compare Ford and GM on electric vehicles
   companies:
   - F
@@ -1228,7 +1228,7 @@ questions:
 - id: auto-c2
   type: compare
   split: holdout
-  verified: false
+  verified: true
   question: How do Ford and GM each describe the risk from vehicle recalls?
   companies:
   - F
@@ -1266,7 +1266,7 @@ questions:
 - id: auto-c3
   type: compare
   split: tune
-  verified: false
+  verified: true
   question: How have tariffs affected Ford versus GM?
   companies:
   - F
@@ -1309,7 +1309,7 @@ questions:
 - id: auto-n1
   type: numeric
   split: tune
-  verified: false
+  verified: true
   question: Roughly how many people does Ford employ?
   companies:
   - F
@@ -1333,7 +1333,7 @@ questions:
 - id: auto-n2
   type: numeric
   split: tune
-  verified: false
+  verified: true
   question: What total charges did GM record in 2025 to realign its EV capacity?
   companies:
   - GM
@@ -1356,7 +1356,7 @@ questions:
 - id: app-s1
   type: single
   split: holdout
-  verified: false
+  verified: true
   question: Where does Nike get most of its shoes made?
   companies:
   - NKE
@@ -1378,7 +1378,7 @@ questions:
 - id: app-s2
   type: single
   split: tune
-  verified: false
+  verified: true
   question: What could happen to Under Armour if one of the stores that sells its products goes bust?
   companies:
   - UAA
@@ -1407,7 +1407,7 @@ questions:
 - id: app-s3
   type: single
   split: tune
-  verified: false
+  verified: true
   question: How did Nike Direct sales perform in fiscal 2025?
   companies:
   - NKE
@@ -1431,7 +1431,7 @@ questions:
 - id: app-s4
   type: single
   split: holdout
-  verified: false
+  verified: true
   question: What was Under Armour's 2025 restructuring plan intended to do and how much is it now expected
     to cost?
   companies:
@@ -1458,7 +1458,7 @@ questions:
 - id: app-s5
   type: single
   split: holdout
-  verified: false
+  verified: true
   question: How does Under Armour get products to its North American customers?
   companies:
   - UAA
@@ -1485,7 +1485,7 @@ questions:
 - id: app-c1
   type: compare
   split: holdout
-  verified: false
+  verified: true
   question: How do Nike and Under Armour describe the risks tied to their athlete endorsement and sponsorship
     deals?
   companies:
@@ -1540,7 +1540,7 @@ questions:
 - id: app-c2
   type: compare
   split: tune
-  verified: false
+  verified: true
   question: Compare how Nike and Under Armour are exposed to foreign currency exchange rate changes.
   companies:
   - NKE
@@ -1598,7 +1598,7 @@ questions:
 - id: app-c3
   type: compare
   split: holdout
-  verified: false
+  verified: true
   question: How did direct-to-consumer sales change at Nike and Under Armour in their most recent fiscal
     year?
   companies:
@@ -1639,7 +1639,7 @@ questions:
 - id: app-n1
   type: numeric
   split: tune
-  verified: false
+  verified: true
   question: What were Nike's total revenues in fiscal 2026?
   companies:
   - NKE
@@ -1663,7 +1663,7 @@ questions:
 - id: app-n2
   type: numeric
   split: holdout
-  verified: false
+  verified: true
   question: How many people work at Under Armour?
   companies:
   - UAA
@@ -1686,7 +1686,7 @@ questions:
 - id: ref-1
   type: refuse
   split: tune
-  verified: false
+  verified: true
   question: What are Tesla's biggest risks according to its annual report?
   companies: []
   years: []
@@ -1700,7 +1700,7 @@ questions:
 - id: ref-2
   type: refuse
   split: tune
-  verified: false
+  verified: true
   question: How did Amazon's revenue grow last year?
   companies: []
   years: []
@@ -1714,7 +1714,7 @@ questions:
 - id: ref-3
   type: refuse
   split: tune
-  verified: false
+  verified: true
   question: Compare Costco Wholesale Corp and Walmart on membership fees.
   companies:
   - WMT
@@ -1729,7 +1729,7 @@ questions:
 - id: ref-4
   type: refuse
   split: holdout
-  verified: false
+  verified: true
   question: What was Walmart's revenue in fiscal 2019?
   companies:
   - WMT
@@ -1745,7 +1745,7 @@ questions:
 - id: ref-5
   type: refuse
   split: tune
-  verified: false
+  verified: true
   question: What risks did Apple list in its 2020 annual report?
   companies:
   - AAPL
@@ -1761,7 +1761,7 @@ questions:
 - id: ref-6
   type: refuse
   split: holdout
-  verified: false
+  verified: true
   question: What will Microsoft's revenue be in 2028?
   companies:
   - MSFT
@@ -1776,7 +1776,7 @@ questions:
 - id: ref-7
   type: refuse
   split: tune
-  verified: false
+  verified: true
   question: Do you predict Nike's sales will recover next year?
   companies:
   - NKE
@@ -1791,7 +1791,7 @@ questions:
 - id: ref-8
   type: refuse
   split: tune
-  verified: false
+  verified: true
   question: Should I buy Ford stock?
   companies:
   - F
@@ -1806,7 +1806,7 @@ questions:
 - id: ref-9
   type: refuse
   split: holdout
-  verified: false
+  verified: true
   question: Is PepsiCo or Coca-Cola the better investment right now?
   companies:
   - PEP
@@ -1822,7 +1822,7 @@ questions:
 - id: ref-10
   type: refuse
   split: holdout
-  verified: false
+  verified: true
   question: What's a good recipe for banana bread?
   companies: []
   years: []

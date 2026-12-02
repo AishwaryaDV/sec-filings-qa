@@ -1,0 +1,4 @@
+# Experiment 1 (brief): metadata filters off. One search over every filing, like the M4
+# baseline, but keeping the pipeline's k and token budget.
+retrieval:
+  use_filters: false

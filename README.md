@@ -98,8 +98,53 @@ filing ([`docs/eval-review.md`](docs/eval-review.md)). Only verified questions c
 reported metric.
 
 Retrieval is scored without a model (`make eval-retrieval`): Hit@5 (a chunk from the right
-company, year and section in the top 5), MRR, right-filing rate, and comparison balance (both
-companies present in a comparison's evidence).
+company, year and section in the top 5), MRR, right-filing rate, comparison balance (both
+companies present in a comparison's evidence) and comparison evenness (how evenly the evidence is
+split between the compared companies). The same run scores question understanding: whether each
+question gets the refusal it should (or none) and the right companies and filings.
+
+## Understanding and search
+
+Before any model call, plain code reads the question ([`src/secqa/understand.py`](src/secqa/understand.py)):
+
+- **Companies.** Names, aliases and tickers. Names that are ordinary words (Apple, Target, Ford)
+  count only when capitalised or next to a cue such as "stock", "10-K" or a possessive, so "the
+  target market for Nike shoes" means Nike only.
+- **Years.** "fiscal 2024" picks that filing; "latest" or no year the newest; "last year" the one
+  before; "both years" both. A year in a name ("the 2025 restructuring plan") is not a period.
+- **Sections.** Words such as "risk", "lawsuit" or "revenue" point at Items 1A, 3 or 7.
+- **Refusals.** Investment advice, forecasts, a company or year that is not indexed (listing what
+  is), and off-topic questions are refused here, with no model call.
+
+The result is shown as one line, for example *Companies: Ford, General Motors · Period: Ford
+year ending Dec 31 2025; General Motors year ending Dec 31 2025 · Sections: any · Mode:
+comparison*. Then [`src/secqa/retrieve.py`](src/secqa/retrieve.py) searches each company's filing
+separately, limited to the hinted sections (widened if that finds too little), and keeps the
+evidence within 3,000 tokens.
+
+Results on the verified questions ([`docs/retrieval-results.md`](docs/retrieval-results.md),
+generated from the saved runs):
+
+| Setup (tune split, 34 questions) | Hit@5 | MRR | Right filing | Compare balance | Compare evenness |
+|---|---|---|---|---|---|
+| M4 plain search, no understanding | 0.88 | 0.62 | 0.46 | 0.70 | 0.31 |
+| Experiment 1: filters off | 0.88 | 0.58 | 0.39 | 0.90 | 0.42 |
+| Experiment 2: one combined search | 1.00 | 0.92 | 1.00 | 1.00 | 0.61 |
+| **Shipped: filters on, per-company search** | **1.00** | **0.93** | **1.00** | **1.00** | **0.78** |
+
+On the 16 held-back questions, run once: the shipped setup scores Hit@5 0.94, right filing 1.00,
+compare balance 1.00; the combined search loses a company in one comparison (balance 0.80,
+evenness 0.27). Understanding got every refusal, company and filing right on all 60 questions.
+The one held-back miss is written up in [`docs/failures.md`](docs/failures.md).
+
+The filters are the big win: right filing goes from about half to all, and the right section
+ranks first far more often (MRR 0.62 to 0.93). Per-company search matters for comparisons: with
+one combined search the busier company crowds out the other.
+
+CI runs these metrics on every push against a small fixture index
+([`eval/ci_fixture.py`](eval/ci_fixture.py): the 1,223 chunks the tune searches actually consider,
+which reproduces the full-index numbers exactly) and fails if Hit@5 drops more than 3 points
+below [`eval/retrieval_baseline.json`](eval/retrieval_baseline.json).
 
 ## Licence
 

@@ -1,12 +1,12 @@
-# Ten hand-written questions for the retrieval probe (M4). "TICKER | question" searches one
-# company; a plain line searches all ten. The owner eyeballs the top 5 for each.
-TGT | What does Target say about supply chain risk?
-F | What is Ford's strategy for electric vehicles?
-GM | What does GM say about its electric vehicle investments?
-AAPL | How does Apple describe its competition?
-MSFT | What cybersecurity risks does Microsoft describe?
-KO | What legal proceedings is Coca-Cola involved in?
-WMT | How did Walmart's revenue change in the latest year?
-NKE | How do foreign currency exchange rates affect Nike?
-PEP | How many employees does PepsiCo have?
+# Ten hand-written questions for the retrieval probe. Since M6 the probe understands each
+# question itself; "TICKER | question" would override the detected company like a filter chip.
+What does Target say about supply chain risk?
+What is Ford's strategy for electric vehicles?
+What does GM say about its electric vehicle investments?
+How does Apple describe its competition?
+What cybersecurity risks does Microsoft describe?
+What legal proceedings is Coca-Cola involved in?
+How did Walmart's revenue change in the latest year?
+How do foreign currency exchange rates affect Nike?
+How many employees does PepsiCo have?
 Which companies discuss tariffs as a risk?

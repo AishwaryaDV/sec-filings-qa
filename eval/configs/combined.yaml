@@ -1,0 +1,3 @@
+# Experiment 2 (brief): one combined search over all targets instead of one per company.
+retrieval:
+  per_company: false
