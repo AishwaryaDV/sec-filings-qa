@@ -119,9 +119,25 @@ def check(questions: list[Question], parsed_dir: Path = PARSED_DIR) -> list[str]
         )
         for ticker, wanted in phrases.items():
             pool = " ".join(e.quote for e in q.evidence if ticker in (None, e.ticker)).lower()
+            others = " ".join(e.quote for e in q.evidence if ticker not in (None, e.ticker))
             for phrase in wanted:
-                if phrase.lower() not in pool:
+                p = phrase.lower()
+                if p not in pool:
                     problems.append(f"{where} phrase {phrase!r} is not in its evidence")
+                if p in q.question.lower():
+                    # a wrong answer that restates the question would pass
+                    problems.append(f"{where} phrase {phrase!r} repeats the question")
+                if ticker and p in others.lower():
+                    # the other company's half of the answer would satisfy this company's check
+                    problems.append(
+                        f"{where} {ticker} phrase {phrase!r} is in another company's evidence"
+                    )
+        all_quotes = " ".join(quotes).lower()
+        for phrase in q.must_contain_all:
+            if phrase.lower() not in all_quotes:
+                problems.append(f"{where} required phrase {phrase!r} is not in its evidence")
+            if phrase.lower() in q.question.lower():
+                problems.append(f"{where} required phrase {phrase!r} repeats the question")
         if q.type == "compare" and len(set(q.companies)) < 2:
             problems.append(f"{where} a comparison needs two companies")
         if q.type == "compare" and {e.ticker for e in q.evidence} != set(q.companies):

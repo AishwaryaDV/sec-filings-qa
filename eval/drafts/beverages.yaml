@@ -7,11 +7,12 @@ questions:
     years: [2025]
     gold_items: ["3"]
     must_contain_all: []
-    must_contain_any: ["public nuisance", "Baltimore", "Los Angeles", "Virgin Islands"]
+    must_contain_any: ["public nuisance", "New York", "Baltimore", "Los Angeles", "Virgin Islands"]
     gold_numbers: []
     expected_refusal: null
     evidence:
       - {ticker: PEP, fiscal_year: 2025, item: "3", quote: "We are party to the following litigation asserting claims for public nuisance, and deceptive acts or practices in the conduct of business among other related claims allegedly resulting in plastic pollution in certain areas."}
+      - {ticker: PEP, fiscal_year: 2025, item: "3", quote: "On November 15, 2023, the Attorney General of New York, on behalf of the people of the State of New York, filed a lawsuit against PepsiCo, Inc., Frito-Lay, Inc. and Frito-Lay North America, Inc. (the NYS Matter)."}
       - {ticker: PEP, fiscal_year: 2025, item: "3", quote: "On June 20, 2024, the Mayor and City Council of Baltimore, Maryland filed a lawsuit against PepsiCo, Inc., Frito-Lay, Inc., Frito-Lay North America, Inc., and several other unrelated parties"}
       - {ticker: PEP, fiscal_year: 2025, item: "3", quote: "On October 29, 2024, County Counsel for the County of Los Angeles, on behalf of the people of the State of California, filed a lawsuit against PepsiCo, Inc., Pepsi Bottling Ventures LLC, and two other unrelated parties (the Los Angeles Matter)."}
       - {ticker: PEP, fiscal_year: 2025, item: "3", quote: "On April 11, 2025, the Commissioner of the Department of Licensing and Consumer Affairs and Government of the United States Virgin Islands filed a lawsuit against PepsiCo, Inc., PepsiCo Caribbean, Inc., and two other unrelated parties (the USVI Matter)."}
@@ -36,7 +37,7 @@ questions:
     question: "What is Coca-Cola's tax fight with the IRS about, according to its fiscal 2024 10-K?"
     companies: [KO]
     years: [2024]
-    gold_items: ["3", "7"]
+    gold_items: ["3", "7", "1A"]
     must_contain_all: []
     must_contain_any: ["transfer pricing", "foreign affiliates", "Tax Court"]
     gold_numbers: []
@@ -44,7 +45,8 @@ questions:
     evidence:
       - {ticker: KO, fiscal_year: 2024, item: "3", quote: "The Notice concerned the Company's transfer pricing between its U.S. parent company and certain of its foreign affiliates."}
       - {ticker: KO, fiscal_year: 2024, item: "7", quote: "On November 18, 2020, the Tax Court issued the Opinion regarding the Company's 2015 litigation with the IRS involving transfer pricing tax adjustments in which it predominantly sided with the IRS."}
-    notes: "Explicit fiscal year; the dispute is in Item 3 and Item 7. Answer should identify the transfer pricing dispute."
+      - {ticker: KO, fiscal_year: 2024, item: "1A", quote: "For instance, the United States Internal Revenue Service (\"IRS\") is seeking to increase our U.S. taxable income for tax years 2007 through 2009 by an amount that creates a potential additional U.S. federal income tax liability of approximately $3.3 billion for that period, plus interest."}
+    notes: "Explicit fiscal year; the dispute is in Items 3, 7 and 1A. Answer should identify the transfer pricing dispute."
   - id: bev-s4
     type: single
     verified: false
@@ -68,7 +70,7 @@ questions:
     years: [2025]
     gold_items: ["1"]
     must_contain_all: []
-    must_contain_any: ["HFCS", "high fructose corn syrup", "nutritive sweetener"]
+    must_contain_any: ["HFCS", "high fructose corn syrup"]
     gold_numbers: []
     expected_refusal: null
     evidence:
@@ -101,8 +103,8 @@ questions:
     gold_items: ["1A"]
     must_contain_all: []
     must_contain_any:
-      KO: ["deposits", "extended producer responsibility", "recycling"]
-      PEP: ["extended producer responsibility", "single-use plastics", "packaging taxes"]
+      KO: ["deposits", "ecotax"]
+      PEP: ["packaging taxes", "single-use plastics", "recycled content"]
     gold_numbers: []
     expected_refusal: null
     evidence:
@@ -118,14 +120,15 @@ questions:
     gold_items: ["1"]
     must_contain_all: []
     must_contain_any:
-      KO: ["PepsiCo", "primary competitor", "Nestlé", "Keurig Dr Pepper"]
-      PEP: ["The Coca-Cola Company", "Coca-Cola", "primary beverage competitor"]
+      KO: ["Danone", "Suntory", "Diageo", "Heineken", "Anheuser-Busch"]
+      PEP: ["Mondelēz", "Kraft Heinz", "Campbell", "Conagra", "Monster"]
     gold_numbers: []
     expected_refusal: null
     evidence:
       - {ticker: KO, fiscal_year: 2025, item: "1", quote: "In many of the countries in which we do business, PepsiCo, Inc. is a primary competitor. Other significant competitors include, but are not limited to, Nestlé S.A., Keurig Dr Pepper Inc., Danone S.A., Suntory Beverage & Food Limited, Anheuser-Busch InBev, Kirin Holdings, Heineken N.V., Diageo plc and Red Bull GmbH."}
       - {ticker: PEP, fiscal_year: 2025, item: "1", quote: "In many countries in which our products are sold, including the United States, The Coca-Cola Company is our primary beverage competitor."}
-    notes: "Each names the other as its primary competitor; Coca-Cola also lists Nestlé, Keurig Dr Pepper and others."
+      - {ticker: PEP, fiscal_year: 2025, item: "1", quote: "Other beverage and convenient food competitors include, but are not limited to, The Campbell's Company, Conagra Brands, Inc., Hormel Foods Corporation, Keurig Dr Pepper Inc., The Kraft Heinz Company, Link Snacks, Inc., Mars, Incorporated, Mondelēz International, Inc., Monster Beverage Corporation, Nestlé S.A., Primo Brands Corporation, Red Bull GmbH and Utz Brands, Inc."}
+    notes: "Each names the other as its primary competitor, so the phrases test the other competitors only each one lists (Nestlé, Keurig Dr Pepper and Red Bull are in both lists, so they prove nothing)."
   - id: bev-n1
     type: numeric
     verified: false
@@ -134,7 +137,7 @@ questions:
     years: [2025]
     gold_items: ["1"]
     must_contain_all: []
-    must_contain_any: ["306,000", "worldwide"]
+    must_contain_any: ["306,000"]
     gold_numbers: ["306,000"]
     expected_refusal: null
     evidence:
@@ -148,7 +151,7 @@ questions:
     years: [2025]
     gold_items: ["1", "7"]
     must_contain_all: []
-    must_contain_any: ["33.8 billion", "unit cases"]
+    must_contain_any: ["33.8 billion"]
     gold_numbers: ["33.8 billion"]
     expected_refusal: null
     evidence:

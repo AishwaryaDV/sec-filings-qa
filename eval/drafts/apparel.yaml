@@ -9,11 +9,9 @@ questions:
   - 2026
   gold_items:
   - '1'
-  must_contain_all: []
-  must_contain_any:
+  must_contain_all:
   - Vietnam
-  - Indonesia
-  - China
+  must_contain_any: []
   gold_numbers: []
   expected_refusal: null
   evidence:
@@ -130,13 +128,14 @@ questions:
   must_contain_all: []
   must_contain_any:
     NKE:
-    - endorsers
-    - sponsorships
-    - costs
+    - high-quality endorsers
+    - personal brands
+    - athlete-led
     UAA:
     - sponsorship contracts
     - negative publicity
-    - athletes
+    - official supplier
+    - increased greatly
   gold_numbers: []
   expected_refusal: null
   evidence:
@@ -148,7 +147,15 @@ questions:
     fiscal_year: 2026
     item: 1A
     quote: In addition, we have sponsorship contracts with a variety of athletes, teams and leagues and also enter into collaborative arrangements with athletes, designers or other partners. Negative publicity regarding these partners could have an adverse impact our brand image
-  notes: Both risk sections cover endorsers/sponsorships; Nike stresses cost/competition, UA stresses negative publicity.
+  - ticker: NKE
+    fiscal_year: 2026
+    item: 1A
+    quote: competition to attract and retain high-quality endorsers has intensified, including due to the growing influence of athletes' personal brands, the proliferation of athlete-led commercial ventures and a broader pool of competing brands seeking endorsement relationships.
+  - ticker: UAA
+    fiscal_year: 2026
+    item: 1A
+    quote: However, as competition in the performance apparel and footwear industry has increased, the costs associated with athlete sponsorships and official supplier licensing agreements, including the costs of obtaining and retaining these sponsorships and agreements, have varied and at times increased greatly.
+  notes: Both risk sections say sponsorship costs are rising and that endorsers can bring negative publicity. Nike adds athletes' personal brands and athlete-led ventures; Under Armour adds its official-supplier deals.
 - id: app-c2
   type: compare
   verified: false
@@ -166,14 +173,11 @@ questions:
   must_contain_any:
     NKE:
     - various currencies
-    - U.S. Dollar
-    - exchange rates
     - product sourcing
     - hedge
     UAA:
     - translation
     - local foreign currencies
-    - U.S. dollars
     - derivative instruments
   gold_numbers: []
   expected_refusal: null
@@ -215,12 +219,10 @@ questions:
   must_contain_any:
     NKE:
     - $17.7 billion
-    - $18.8 billion
-    - decrease in traffic
     - down 6%
+    - decrease in traffic
     UAA:
-    - decreased 1.7%
-    - direct-to-consumer revenue
+    - 1.7%
   gold_numbers: []
   expected_refusal: null
   evidence:

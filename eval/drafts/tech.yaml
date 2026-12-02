@@ -35,13 +35,14 @@ questions:
     question: "In fiscal 2025, what did Apple disclose about the Justice Department's antitrust lawsuit against it?"
     companies: [AAPL]
     years: [2025]
-    gold_items: ["3"]
+    gold_items: ["3", "1A"]
     must_contain_all: []
     must_contain_any: ["monopolization", "performance smartphones", "equitable relief"]
     gold_numbers: []
     expected_refusal: null
     evidence:
       - {ticker: AAPL, fiscal_year: 2025, item: "3", quote: "On March 21, 2024, the DOJ and a number of state and district attorneys general filed a civil antitrust lawsuit in the U.S. District Court for the District of New Jersey against the Company alleging monopolization or attempted monopolization in the markets for \"performance smartphones\" and \"smartphones\" in violation of U.S. antitrust laws. The DOJ is seeking equitable relief to redress the alleged anticompetitive behavior."}
+      - {ticker: AAPL, fiscal_year: 2025, item: "1A", quote: "For example, the Company is subject to civil antitrust lawsuits in the U.S. alleging monopolization or attempted monopolization in the markets for \"performance smartphones\" and \"smartphones\" generally in violation of U.S. antitrust laws."}
     notes: "Names a specific fiscal year; user says 'Justice Department', filing says 'DOJ'."
 
   - id: tech-s4
@@ -52,12 +53,12 @@ questions:
     years: [2025]
     gold_items: ["7"]
     must_contain_all: []
-    must_contain_any: ["Azure", "Microsoft 365 Commercial cloud", "each of our segments"]
+    must_contain_any: ["$36.6 billion", "15%", "each of our segments"]
     gold_numbers: []
     expected_refusal: null
     evidence:
       - {ticker: MSFT, fiscal_year: 2025, item: "7", quote: "Revenue increased $36.6 billion or 15% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud."}
-    notes: "Must use the FY2025 filing, not the latest (FY2026 drivers differ, e.g. XBOX decline)."
+    notes: "Must use the FY2025 filing. FY2026 names the same drivers (Azure, Microsoft 365) with $50.1 billion / 18%, so only FY2025 facts are accepted."
 
   - id: tech-s5
     type: single
@@ -102,7 +103,7 @@ questions:
     must_contain_all: []
     must_contain_any:
       AAPL: ["Audit Committee", "Head of Corporate Information Security"]
-      MSFT: ["Board of Directors", "Board", "CISO", "Chief Information Security Officer"]
+      MSFT: ["Board of Directors", "CISO", "Chief Information Security Officer", "quarterly"]
     gold_numbers: []
     expected_refusal: null
     evidence:
