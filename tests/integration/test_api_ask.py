@@ -206,6 +206,7 @@ def test_the_21st_question_gets_429(setup):
     for i in range(20):
         status, _ = ask(client, headers, f"TEST-API Walmart revenue question {i}?")
         assert status == 200
+    assert client.get("/api/quota", headers=headers).json() == {"left": 0, "cap": 20}
     status, body = ask(client, headers, "TEST-API Walmart revenue question 21?")
     assert status == 429 and body == {"message": api.LIMIT_MESSAGE, "examples_url": "/api/examples"}
     status, _ = ask(client, headers, "TEST-API Should I buy Walmart stock?")
@@ -249,3 +250,10 @@ def test_companies_examples_chunks_and_eval(setup):
     assert client.get("/api/chunks/1").status_code == 404
     latest = client.get("/api/eval/latest").json()
     assert latest["answers"]["metrics"]["answer_correctness"] > 0
+
+
+def test_period_filter(setup):
+    client, backend, headers = setup
+    backend.replies = [single("Revenues increased $32.2 billion [1].", [1])]
+    _, events = ask(client, headers, "TEST-API Walmart revenue", period="previous")
+    assert events[0][1]["periods"][0]["fiscal_year"] == 2024

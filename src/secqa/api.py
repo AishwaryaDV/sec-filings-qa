@@ -8,6 +8,7 @@ Endpoints:
 - POST /api/feedback        {answer_id, rating: up|down, note?}
 - GET  /api/examples        example questions; asking one returns its stored answer for free
 - GET  /api/eval/latest     the committed eval baselines, for the /eval page
+- GET  /api/quota           questions left today for this visitor
 
 Costs and limits: a question refused in code (advice, forecasts, unknown company or year,
 off topic) and a repeat of a stored answer (same normalised question, filters and prompt) cost
@@ -92,10 +93,15 @@ def sse(event: str, data: dict[str, Any]) -> str:
     return f"event: {event}\ndata: {json.dumps(data)}\n\n"
 
 
-def cache_key(question: str, companies: list[str] | None, years: list[int] | None) -> str:
+def cache_key(
+    question: str,
+    companies: list[str] | None,
+    years: list[int] | None,
+    period: str | None = None,
+) -> str:
     normalised = re.sub(r"\s+", " ", question.strip().lower()).rstrip("?.! ")
     payload = json.dumps(
-        [normalised, sorted(companies or []), sorted(years or []), answer.prompt_hash()]
+        [normalised, sorted(companies or []), sorted(years or []), period, answer.prompt_hash()]
     )
     return hashlib.sha256(payload.encode()).hexdigest()
 
@@ -107,6 +113,7 @@ class AskBody(BaseModel):
     question: str = Field(min_length=1)
     companies: list[str] | None = None  # tickers from the UI chips; override detection
     years: list[int] | None = None  # fiscal years from the UI; override detection
+    period: Literal["latest", "previous", "both"] | None = None  # or a period, per company
 
 
 class FeedbackBody(BaseModel):
@@ -293,6 +300,16 @@ def create_app(settings: Settings | None = None, services: Services | None = Non
             out[name] = json.loads(path.read_text()) if path.exists() else None
         return out
 
+    @app.get("/api/quota")
+    def quota(request: Request) -> dict[str, Any]:
+        with services.connect() as conn:
+            store.ensure_api_requests(conn)
+            used = store.requests_today(conn, ip_hash(request, trusted))
+        return {
+            "left": max(settings.visitor_daily_cap - used, 0),
+            "cap": settings.visitor_daily_cap,
+        }
+
     @app.post("/api/ask")
     def ask(body: AskBody, request: Request):
         from secqa.understand import load_catalog
@@ -304,7 +321,7 @@ def create_app(settings: Settings | None = None, services: Services | None = Non
         unknown = [t for t in body.companies or [] if t not in by_ticker]
         if unknown:
             raise HTTPException(422, f"unknown companies {unknown}; indexed: {sorted(by_ticker)}")
-        key = cache_key(body.question, body.companies, body.years)
+        key = cache_key(body.question, body.companies, body.years, body.period)
 
         with services.connect() as conn:
             store.ensure_answers(conn)
@@ -327,6 +344,7 @@ def create_app(settings: Settings | None = None, services: Services | None = Non
                 companies,
                 chosen_companies=body.companies,
                 chosen_years=body.years,
+                chosen_period=body.period,
             )
             if query.refuse:  # decided in code: free, and not counted
                 result = answer.refusal(body.question, query, query.refuse, catalog, companies)
@@ -360,6 +378,7 @@ def create_app(settings: Settings | None = None, services: Services | None = Non
                             companies,
                             fallback=answer.model_fallback(services.llm, companies),
                             chosen_years=body.years,
+                            chosen_period=body.period,
                         )
                     yield sse("understanding", understanding_event(query, catalog))
                     if query.refuse or not query.targets:

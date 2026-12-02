@@ -54,6 +54,16 @@ def ensure_api_requests(conn: psycopg.Connection) -> None:
     conn.execute(API_REQUESTS_SCHEMA)
 
 
+def requests_today(conn: psycopg.Connection, ip_hash: str) -> int:
+    """How many counted questions this visitor asked today (UTC)."""
+    (count,) = conn.execute(
+        "SELECT count(*) FROM api_requests WHERE ip_hash = %s "
+        "AND ts >= date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'",
+        (ip_hash,),
+    ).fetchone()
+    return count
+
+
 def try_record_request(
     conn: psycopg.Connection, ip_hash: str, visitor_cap: int, global_cap: int
 ) -> bool:
