@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Yes. According to PepsiCo's 10-K (year ending Dec 27, 2025), PepsiCo is party to several lawsuits alleging public nuisance and deceptive acts or practices resulting in plastic pollution: (1) a New York Attorney General suit against PepsiCo, Frito-Lay, Inc. and Frito-Lay North America, Inc., which was dismissed in full by the trial court but is now on appeal; (2) a Baltimore, Maryland suit where most claims were dismissed with prejudice except public nuisance, which is stayed pending related Maryland Supreme Court cases; (3) a Los Angeles County, California suit against PepsiCo, Inc. and Pepsi Bottling Ventures LLC (the latter later dismissed from the suit); and (4) a U.S. Virgin Islands suit against PepsiCo, Inc. and PepsiCo Caribbean, Inc., currently facing a pending motion to remand to local court. PepsiCo states these lawsuits do not specify damages sought and that it believes it has strong defenses, and management does not expect the outcomes to have a material adverse effect on its financial condition, results of operations or cash flows.\", \"citations\": [1, 2], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6242,
+    "output_tokens": 525
+  },
+  "latency_ms": 7393,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

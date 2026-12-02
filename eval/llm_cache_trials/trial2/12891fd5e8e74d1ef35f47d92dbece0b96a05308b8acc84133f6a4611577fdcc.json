@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"summary\": \"Both retailers rely heavily on their physical store networks as fulfillment hubs for online orders, offering pickup and delivery options, though Target quantifies this reliance more explicitly in its filing.\", \"rows\": [{\"topic\": \"Role of stores in fulfilling online orders\", \"cells\": {\"WMT\": {\"text\": \"Walmart leverages its network of stores and clubs to fulfill and deliver customer orders, in addition to shipping directly from eCommerce fulfillment centers and other distribution facilities.\", \"evidence\": [1]}, \"TGT\": {\"text\": \"Target's stores fulfill the majority of digitally originated sales, with stores fulfilling more than 97 percent of total Merchandise Sales in each of the last three years, which the company says improves product availability, speeds fulfillment, and reduces shipping costs.\", \"evidence\": [2, 4]}}}, {\"topic\": \"Specific fulfillment methods via stores\", \"cells\": {\"WMT\": {\"text\": \"Customers can access pickup or delivery services at over 8,400 locations globally, building on Walmart's 2007 Site-to-Store service that let customers buy online and pick up in stores.\", \"evidence\": [7]}, \"TGT\": {\"text\": \"Digital orders are distributed to guests through guest pick-up at stores, common carriers from stores, and same-day options including Order Pickup, Drive Up, and Same-Day Delivery.\", \"evidence\": [2, 5]}}}, {\"topic\": \"Strategic rationale\", \"cells\": {\"WMT\": {\"text\": \"Walmart frames its store footprint as part of a broader omnichannel ecosystem (stores, eCommerce sites, mobile apps, supply chain) designed to make it customers' primary retail destination.\", \"evidence\": [7]}, \"TGT\": {\"text\": \"Target explicitly states its strategy 'continues to leverage stores as fulfillment hubs,' providing convenience for guests at reduced fulfillment cost.\", \"evidence\": [4]}}}], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 7027,
+    "output_tokens": 776
+  },
+  "latency_ms": 8408,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

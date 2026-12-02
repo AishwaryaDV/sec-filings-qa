@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"After GM announced in December 2024 that it would no longer fund Cruise's robotaxi development, GM acquired all remaining noncontrolling equity interests in Cruise Holdings LLC in February 2025, wound down the Cruise robotaxi operations, and combined GM's and Cruise's autonomous technical teams into GM's GMNA segment [1][2][3]. Cruise Holdings, now GM's wholly-owned subsidiary, has 'refocused from robotaxi development to developing automated driving systems for personal vehicles,' working with GM to build on the success of Super Cruise and prioritize advanced driver-assistance systems (ADAS) on a path toward fully autonomous personal vehicles [4][6]. GM expects this refocused AV strategy to be 'less capital intensive than the Cruise robotaxi plan,' though AV/ADAS development will still require significant capital investment [1].\", \"citations\": [1, 2, 3, 4, 6], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6203,
+    "output_tokens": 434
+  },
+  "latency_ms": 6230,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

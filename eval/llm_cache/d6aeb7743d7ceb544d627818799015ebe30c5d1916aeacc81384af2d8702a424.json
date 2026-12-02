@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Walmart invests in 'Associate Growth and Development,' which supports skill-building, leadership development and overall business performance, offering 'multiple career pathways and learning opportunities across roles, levels and geographies,' with a focus on 'building leadership, technical and professional capabilities' and including 'company-wide AI learning pathways and certifications designed to meet associates where they are' [1][2]. Specific programs include Walmart Academy, which 'provides training in retail skills, leadership and well-being,' and Live Better U, which 'offers eligible associates access to high school diplomas, certificates, skills credentials and college degrees that are aligned to business needs and in-demand roles' [1]. The company also notes strong internal mobility, with 'Approximately 75% of U.S. salaried store, club and supply chain management associates' having 'began their careers in hourly positions, reflecting long-term advancement opportunities within the Company' [1]. These efforts sit within a broader workforce strategy aimed at 'development of a digitally skilled, AI-enabled workforce,' preparing associates 'for new roles, technologies and ways of working' [2].\", \"citations\": [1, 2], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 16416,
+    "output_tokens": 996
+  },
+  "latency_ms": 13147,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

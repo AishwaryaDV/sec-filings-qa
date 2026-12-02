@@ -1,0 +1,12 @@
+{
+  "text": "Based on the filings, if a wholesale customer (store/retailer) that sells Under Armour's products experiences financial trouble, several risks could materialize:\n\n- **Order reduction or cancellation**: Under Armour \"face[s] increased risk of order reduction or cancellation and around collectibility when dealing with financially ailing customers or customers struggling with economic uncertainty\" [2][4].\n\n- **Uncollectible receivables**: The company extends credit to wholesale customers \"generally without requiring collateral or getting customer insurance against non-collection\" [2][4]. This means if a retailer goes bankrupt, Under Armour may not recover money owed to it. In fact, the filings note: \"From time to time, certain of our customers have experienced financial difficulties and we have been unable to collect all or a portion of the amounts owed to us\" [2][4].\n\n- **Material adverse effect**: If one or more customers experience \"significant financial difficulty, bankruptcy, insolvency or cease operations, this could have a material adverse effect on our sales, our ability to collect on receivables and our financial condition and results of operations\" [2][4].\n\n- **Scale of exposure**: This risk is significant because Under Armour \"derive[s] a substantial portion of our sales from large wholesale customers,\" with wholesale representing approximately 58% of net revenues in Fiscal 2025 [2] and approximately 57% in Fiscal 2026 [4].\n\nThe filings don't quantify the specific financial impact of a single store closure, but they frame this as a broader risk tied to customer concentration and credit exposure in the wholesale channel.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4695,
+    "output_tokens": 521
+  },
+  "latency_ms": 7264,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

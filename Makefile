@@ -4,7 +4,7 @@ PY := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 RUFF := $(VENV)/bin/ruff
 
-.PHONY: setup db-up db-down ingest item-report probe questions eval-retrieval experiments eval-answers record-answers ci-fixture test lint run demo web clean
+.PHONY: setup db-up db-down ingest item-report probe questions eval-retrieval experiments eval-answers record-answers ci-fixture test lint run demo web db-dump clean
 
 setup: ## Create the virtualenv and install the package
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else "Python 3.11+ is required; run: make setup PYTHON=python3.11")'
@@ -56,6 +56,12 @@ lint: ## Ruff lint and format check
 
 run: ## Start the FastAPI backend on :8000
 	$(VENV)/bin/uvicorn secqa.api:app --host 0.0.0.0 --port 8000
+
+db-dump: ## Dump the filings and chunks for the server (data/secqa.dump; restore: deploy/README.md)
+	docker compose exec -T db pg_dump -U secqa -d secqa -Fc \
+		--exclude-table-data=api_requests --exclude-table-data=answers --exclude-table-data=feedback \
+		> data/secqa.dump
+	@ls -lh data/secqa.dump
 
 demo: ## API on :8000 replaying the recorded eval answers (no model, no key); try the tune questions
 	LLM_MODE=replay LLM_CACHE_DIR=eval/llm_cache ALLOWED_ORIGINS=http://localhost:3000 \

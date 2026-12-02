@@ -6,12 +6,15 @@ back by id (for the evidence event and the source panel).
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import psycopg
 from pgvector.psycopg import register_vector
 
 from secqa.config import Settings
+
+logger = logging.getLogger("secqa.store")
 
 
 def connect(database_url: str | None = None) -> psycopg.Connection:
@@ -21,7 +24,10 @@ def connect(database_url: str | None = None) -> psycopg.Connection:
     register_vector(conn)
     # A filtered search through the HNSW index would otherwise stop after ef_search candidates
     # and could return fewer rows than asked for; strict_order keeps scanning, in exact order.
-    conn.execute("SET hnsw.iterative_scan = strict_order")
+    try:
+        conn.execute("SET hnsw.iterative_scan = strict_order")
+    except psycopg.errors.UndefinedObject:  # pgvector older than 0.8: no iterative scans
+        logger.warning("pgvector is older than 0.8; filtered vector search may return too few rows")
     return conn
 
 
@@ -322,3 +328,29 @@ def save_feedback(
         (answer_id, helpful, comment),
     ).fetchone()
     return row[0]
+
+
+def section_chunks(
+    conn: psycopg.Connection, ticker: str, fiscal_year: int, item: str
+) -> list[dict[str, Any]]:
+    """One filing's item, chunk by chunk in order (for the MCP server's get_section)."""
+    rows = conn.execute(
+        """SELECT c.id, c.position, c.heading, c.text, c.token_count, f.url, f.period_end,
+                  c.item_title
+           FROM chunks c JOIN filings f ON f.id = c.filing_id
+           WHERE c.ticker = %s AND c.fiscal_year = %s AND c.item = %s ORDER BY c.position""",
+        (ticker, fiscal_year, item),
+    ).fetchall()
+    return [
+        {
+            "chunk_id": r[0],
+            "position": r[1],
+            "heading": r[2],
+            "label": r[3].split("\n", 1)[0],
+            "text": r[3].split("\n", 1)[1] if "\n" in r[3] else "",
+            "url": r[5],
+            "period_end": r[6].isoformat(),
+            "item_title": r[7],
+        }
+        for r in rows
+    ]

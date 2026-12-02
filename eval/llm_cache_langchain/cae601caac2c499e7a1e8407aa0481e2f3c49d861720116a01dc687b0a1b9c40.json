@@ -1,0 +1,12 @@
+{
+  "text": "I can't provide a comparison between Ford and GM on electric vehicles, because the filings provided to me contain only Ford Motor Company 10-K excerpts — there is no General Motors content in the context I have access to [1][2][3][4][5][6].\n\nWhat I *can* share is Ford-specific information on EVs from these filings:\n\n- **Segment structure**: Ford's EV business is organized under the **Ford Model e** segment, which covers \"the sale of our electric vehicles, service parts, accessories, and digital services for retail customers,\" along with associated development, manufacturing, and distribution costs, plus software and connected vehicle technology. It operates in North America, Europe, and China [1].\n\n- **EV adoption trends and strategic pressure**: In the 2024 10-K, Ford noted it had \"observed lower-than-anticipated industrywide electric vehicle adoption rates and near-term pricing pressures,\" which led it to adjust spending, production, and/or product launches. Ford also cited high battery costs as \"detrimental to electric vehicles reaching pricing parity with ICE vehicles\" [4].\n\n- **2025 impairment**: In Q4 2025, Ford determined a triggering event required testing Model e's long-lived assets and goodwill for impairment, due to factors including lower-than-anticipated EV adoption, termination of U.S. EV tax credits, potential relaxation of federal emissions/fuel economy standards, and Ford's decision to **cancel three planned EV programs** (a full-size pickup, a U.S. commercial van, and a European commercial van) and end production of the current-generation F-150 Lightning. This resulted in an **$8.4 billion impairment charge**, including goodwill [3].\n\n- **Current strategy language**: The 2025 10-K describes Ford Model e as \"inventing breakthrough electric vehicles ('EVs'), including extended range electric vehicles ('EREVs'), along with embedded software that defines always-on digital experiences\" [5].\n\nIf you'd like, I can look specifically at Ford's EV trajectory across these two fiscal years in more detail, but I don't have GM filings to draw on for a direct comparison. If you can provide GM 10-K excerpts, I'd be glad to compare them using only that documented content.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4638,
+    "output_tokens": 739
+  },
+  "latency_ms": 9483,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

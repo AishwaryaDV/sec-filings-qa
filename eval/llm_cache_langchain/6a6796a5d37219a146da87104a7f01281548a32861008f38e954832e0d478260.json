@@ -1,0 +1,12 @@
+{
+  "text": "Based on Walmart's 10-K filings, the company offers several training and education programs for its associates:\n\n**Walmart Academy** – Provides training in \"retail skills, leadership and well-being,\" delivered \"through a combination of digital and in-person offerings\" [4][2].\n\n**Live Better U (LBU)** – Offers eligible part-time and full-time U.S. and Puerto Rico associates \"access to educational opportunities,\" enabling them \"to learn critical skills in order to promote into in-demand jobs within the company through high school diplomas, short-form certificates and credentials or college degrees\" [4]. In the more recent filing, this is described as providing \"eligible associates access to high school diplomas, certificates, skills credentials and college degrees that are aligned to business needs and in-demand roles\" [2].\n\n**AI Learning Pathways** – The company's development approach now includes \"company-wide AI learning pathways and certifications designed to meet associates where they are,\" as part of building \"leadership, technical and professional capabilities\" [2].\n\n**Digital training tools** – Walmart invests in \"consumer-grade digital tools designed to improve associate productivity, efficiency, engagement, and performance,\" which allow associates \"to share real-time feedback and spend more time generating new ideas, developing strategy, and building relationships\" [4].\n\n**Career mobility as development** – Walmart notes that \"Approximately 75% of U.S. salaried store, club and supply chain management associates began their careers in hourly positions, reflecting long-term advancement opportunities within the Company\" [2][4], suggesting these training programs are tied to internal promotion pathways.\n\nThe filings also mention that additional details on associate well-being and pay are available in Walmart's \"Our People\" ESG brief, though that document itself is not part of the 10-K and isn't incorporated by reference [6].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4121,
+    "output_tokens": 588
+  },
+  "latency_ms": 8893,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

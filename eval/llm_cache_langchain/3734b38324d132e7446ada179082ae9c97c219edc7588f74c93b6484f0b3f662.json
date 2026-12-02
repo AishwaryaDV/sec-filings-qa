@@ -1,0 +1,12 @@
+{
+  "text": "PepsiCo employed approximately 306,000 people worldwide as of December 27, 2025, including approximately 125,000 people within the United States [1]. This was down from approximately 319,000 people worldwide as of December 28, 2024, including approximately 134,000 within the United States [2].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4743,
+    "output_tokens": 94
+  },
+  "latency_ms": 4068,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

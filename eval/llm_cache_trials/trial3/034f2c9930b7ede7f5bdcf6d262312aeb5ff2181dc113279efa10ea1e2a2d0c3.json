@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Hetsler v. Ford is a product liability lawsuit filed by plaintiff Robert Hetsler against Ford on April 24, 2020, in the Circuit Court of the Fourth Judicial Circuit in and for Duval County, Florida, alleging that a 2016 Roush Mustang had a manufacturing defect in an unidentified component of the engine compartment that resulted in a fire [1][2]. After a trial in February 2024, a jury found Ford liable and awarded the plaintiff $103 million in damages [1][2]. Ford appealed the judgment on August 22, 2024 to the Fifth District Court of Appeal, arguing a new trial is warranted due to improper jury instructions and improper admission of undisclosed expert opinions [1][2]. On November 18, 2025, the Fifth District Court of Appeal issued a per curiam affirmance with no written opinion, and on December 3, 2025, Ford filed a Motion for Issuance of a Written Opinion, Including a Certification to the Florida Supreme Court, or in the Alternative, for Rehearing En Banc, which the court had not yet ruled on [1][2].\", \"citations\": [1, 2], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 16346,
+    "output_tokens": 998
+  },
+  "latency_ms": 11656,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

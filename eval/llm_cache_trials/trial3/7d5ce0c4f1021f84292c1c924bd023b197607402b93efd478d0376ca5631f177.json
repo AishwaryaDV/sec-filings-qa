@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Ford describes itself as having \\\"about 169,000 employees worldwide.\\\" The 10-K's employment data table also shows a \\\"Total Company\\\" headcount of 171 (in thousands) for one year and 169 (in thousands) for the other, with 165 thousand in the Company excluding Ford Credit and 6 thousand at Ford Credit in the more recent column shown.\", \"citations\": [1, 5], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6159,
+    "output_tokens": 458
+  },
+  "latency_ms": 6902,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

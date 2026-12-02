@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"The dispute centers on transfer pricing for tax years 2007 through 2009: in September 2015 the IRS retroactively rejected a previously agreed-upon Closing Agreement methodology (which had covered 1996-2006) and instead reallocated over $9 billion of income from Coca-Cola's foreign licensees to the U.S. parent, applying U.S. 'blocked-income regulations' tied to Brazilian legal restrictions on royalty payments by the company's Brazilian licensee [5]. The Tax Court sided predominantly with the IRS (opinion Nov. 18, 2020, supplemental opinion Nov. 8, 2023, relying on the 3M Co. v. Commissioner precedent), and on August 2, 2024 entered a decision for additional federal income tax of $2.7 billion for 2007-2009, totaling $6.0 billion with interest; Coca-Cola paid this amount as a deposit on September 10, 2024 and appealed to the Eleventh Circuit on October 22, 2024 [1][2]. Coca-Cola 'strongly disagrees' with the IRS's positions and is contesting the ruling, while also disclosing that if the IRS's transfer-pricing methodology were ultimately upheld and extended to 2010-2024, the potential aggregate incremental tax and interest liability could be approximately $12 billion, and would raise its effective tax rate by about 3.5% going forward [1][3][4]. The risk factors section also notes the IRS had originally sought roughly $3.3 billion in additional tax plus interest for the period before the 2024 Tax Court decision [6].\", \"citations\": [1, 2, 3, 4, 5, 6], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6324,
+    "output_tokens": 696
+  },
+  "latency_ms": 8741,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

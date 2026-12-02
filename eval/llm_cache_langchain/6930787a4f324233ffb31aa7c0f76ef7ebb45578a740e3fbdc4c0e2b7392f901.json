@@ -1,0 +1,12 @@
+{
+  "text": "According to NIKE, Inc.'s 10-K for the year ending May 31, 2026:\n\n- **NIKE, Inc. Revenues were $46.4 billion in fiscal 2026** compared to $46.3 billion in fiscal 2025, representing a decrease of 2% on a currency-neutral basis [2].\n- Within this total, **NIKE Brand revenues were $45.2 billion in fiscal 2026** compared to $44.7 billion in fiscal 2025, an increase of 1% on a reported basis and a decrease of 1% on a currency-neutral basis [2].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5074,
+    "output_tokens": 196
+  },
+  "latency_ms": 4660,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

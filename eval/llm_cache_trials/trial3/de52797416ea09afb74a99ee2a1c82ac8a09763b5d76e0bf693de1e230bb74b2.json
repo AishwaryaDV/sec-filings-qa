@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"GM recorded total charges in GMNA of $7.9 billion for the year ended December 31, 2025 to realign its EV capacity and manufacturing footprint to expected consumer demand [1][2][3]. These charges were recognized as $1.6 billion in the three months ended September 30, 2025 and $6.0 billion in the three months ended December 31, 2025 [1][2][3]. GM states the reassessment of its EV capacity and manufacturing footprint is complete, and that the charges include supplier commercial settlements, contract cancellation fees, battery cell JV settlements, and other charges of approximately $4.7 billion that will have a cash impact when paid [3]. In its non-GAAP adjustments table, GM lists an 'EV strategic realignment' adjustment of $7,914 million for 2025, which includes $0.3 billion recorded in the three months ended June 30, 2025 associated with Ultium's strategic realignment [5].\", \"citations\": [1, 2, 3, 5], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6247,
+    "output_tokens": 632
+  },
+  "latency_ms": 8284,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

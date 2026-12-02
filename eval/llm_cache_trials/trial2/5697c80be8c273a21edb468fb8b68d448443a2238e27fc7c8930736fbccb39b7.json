@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"In fiscal 2025 (the year ended January 31, 2026), Target's comparable sales decreased 2.6 percent compared with the prior year [1][6]. This decline was driven by a 2.2 percent decrease in traffic (number of transactions) and a 0.4 percent decrease in average transaction amount [1][6]. By channel, stores-originated comparable sales fell 4.0 percent while digitally originated comparable sales rose 3.1 percent [2].\", \"citations\": [1, 2, 6], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6276,
+    "output_tokens": 350
+  },
+  "latency_ms": 5688,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

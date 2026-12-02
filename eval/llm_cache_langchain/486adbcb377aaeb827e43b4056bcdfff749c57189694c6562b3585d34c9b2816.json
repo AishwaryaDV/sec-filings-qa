@@ -1,0 +1,12 @@
+{
+  "text": "According to PepsiCo's 10-K filings, tariffs have impacted the company primarily through its supply chain and input costs:\n\n- **Increased input costs**: \"The imposition of tariffs (including U.S. tariffs imposed or threatened to be imposed on China, the European Union, Canada and Mexico and other countries and any tariffs imposed by such countries) have impacted and could continue to impact our supply chain resulting in increased input costs, including the cost of certain raw materials and packaging\" [1][4].\n\n- **Variable impact**: \"The impact of tariffs will continue to vary, including based on where inputs are sourced from and shipped to\" [1][4].\n\n- **Broader effects**: PepsiCo notes that \"any supply chain constraints, inflationary impacts or reduced consumer demand for our products as a result of such tariffs or ongoing macroeconomic uncertainty have impacted and could continue to impact our results\" [1].\n\n- **Commodity/packaging/transportation volatility**: PepsiCo states it \"continued to experience volatility in our commodity, packaging and transportation costs during 2025, which may continue\" [4], a trend also noted in the prior year's filing regarding 2024 [6].\n\n- **Mitigation efforts**: The company says it \"will continue to evaluate the nature and extent of the impact of these tariffs on our business and to identify actions to potentially mitigate, where possible, any unfavorable impacts on our future results\" [1].\n\n- **Context among broader risks**: Tariffs are listed alongside other supply-chain risk factors such as \"sanctions, quotas or trade barriers,\" \"port congestions or delays,\" and \"transport capacity constraints\" [4].\n\nIn short, the filings describe tariffs as a contributor to higher raw material and packaging costs and overall supply chain uncertainty, rather than quantifying a specific dollar impact. I can't offer any forward-looking predictions or investment guidance beyond what's stated in these filings.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5283,
+    "output_tokens": 640
+  },
+  "latency_ms": 8060,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

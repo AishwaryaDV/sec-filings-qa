@@ -1,0 +1,41 @@
+# Everyday words -> the words 10-K filings use for the same thing. The keyword half of the search
+# adds the filing terms when a question uses the everyday word ("shoplifting" also searches
+# "theft" and "shrink"). The meaning half (embeddings) is unchanged.
+#
+# Kept general on purpose: plain-English terms an investor or student would type, mapped to
+# standard filing vocabulary. Added after the tune split showed questions missing their passage
+# because the filing used different words (DECISIONS.md, docs/failures.md #2); never tuned on the
+# holdout questions.
+terms:
+  shoplifting: [theft, shrink, organized retail crime]
+  stealing: [theft, shrink]
+  bought: [acquisition, acquired]
+  buy: [acquisition, acquired]
+  bust: [bankruptcy, insolvency, financial difficulty]
+  broke: [bankruptcy, insolvency]
+  bankrupt: [bankruptcy, insolvency]
+  sued: [litigation, lawsuit, complaint, plaintiff]
+  fined: [penalties, civil penalties, settlement]
+  hacked: [cybersecurity, security incident, breach]
+  hackers: [cybersecurity, threat actors, breach]
+  workers: [associates, employees, team members, teammates]
+  staff: [employees, associates, workforce]
+  layoffs: [restructuring, workforce reduction, severance]
+  rivals: [competitors, competition]
+  profit: [net income, operating income, earnings]
+  profits: [net income, operating income, earnings]
+  loss: [net loss, operating loss, impairment]
+  debt: [borrowings, notes, credit facility]
+  cash: [liquidity, cash flows]
+  dividends: [dividend, shareholder returns, repurchases]
+  buybacks: [share repurchases, repurchase program]
+  china: [greater china]
+  ai: [artificial intelligence]
+  ev: [electric vehicles, battery electric]
+  evs: [electric vehicles, battery electric]
+  robotaxi: [autonomous, self-driving]
+  tariffs: [trade policy, duties, import]
+  inflation: [inflationary pressures, cost increases]
+  recall: [recalls, recall campaigns, warranty]
+  climate: [climate change, emissions, greenhouse gas]
+  stores: [locations, retail stores, clubs]

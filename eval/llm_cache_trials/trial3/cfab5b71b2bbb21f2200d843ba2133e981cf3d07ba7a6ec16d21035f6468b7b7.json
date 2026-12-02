@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"The FTC, together with state attorneys general, brought a lawsuit captioned \\\"Federal Trade Commission, et al. v. Walmart Inc.,\\\" filed in the USDC, N.D. Cal., on 2/26/26, described as the \\\"Federal Trade Commission and State Attorneys General Driver Platform Litigation.\\\"\", \"citations\": [3], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4907,
+    "output_tokens": 240
+  },
+  "latency_ms": 4817,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

@@ -1,0 +1,12 @@
+{
+  "text": "Based on the filings provided:\n\n**Walmart** states that it competes with \"brick and mortar, eCommerce and omnichannel retailers operating discount, department, retail and wholesale grocery, drug, dollar, variety and specialty stores, supermarkets, supercenter-type stores, membership-only warehouse clubs, gasoline stations and social commerce platforms, as well as companies that offer services in digital advertising, fulfillment and delivery services, health and wellness and financial services\" [2]. This language is consistent with the prior year's filing, which similarly lists \"brick and mortar, eCommerce and omni-channel retailers operating discount, department, retail and wholesale grocery, drug, dollar, variety and specialty stores, supermarkets, and supercenter-type stores, membership-only warehouse clubs, gasoline stations, social commerce platforms, as well as companies that offer services in digital advertising, fulfillment and delivery services, health and wellness and financial services\" [4].\n\n**Target** states that it competes with \"traditional and internet retailers, including department stores, off-price general merchandise retailers, wholesale clubs, category-specific retailers, drug stores, supermarkets, direct-to-consumer brands, and other forms of retail commerce\" [6].\n\nIn summary, both companies describe broad, multi-format competitive landscapes spanning physical and digital retail, though Target's description is somewhat more general, while Walmart's list is more detailed and includes additional service categories like digital advertising, financial services, and health and wellness.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4224,
+    "output_tokens": 500
+  },
+  "latency_ms": 6685,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

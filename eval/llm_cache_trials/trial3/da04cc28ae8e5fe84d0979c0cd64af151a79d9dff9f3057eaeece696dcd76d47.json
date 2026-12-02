@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"PepsiCo states that U.S. tariffs imposed or threatened on China, the European Union, Canada, Mexico and other countries (plus any retaliatory tariffs from those countries) \\\"have impacted and could continue to impact our supply chain resulting in increased input costs, including the cost of certain raw materials and packaging,\\\" with the impact varying depending on where inputs are sourced from and shipped to [1][2]. The company also notes that any resulting supply chain constraints, inflationary impacts, or reduced consumer demand from these tariffs or broader macroeconomic uncertainty \\\"have impacted and could continue to impact our results,\\\" and it says it will keep evaluating the tariffs' nature and extent and identify mitigation actions where possible [1]. Tariffs are also cited as one of several import/export-related risks (alongside sanctions, quotas, trade barriers, and other trade actions) contributing to volatility in commodity, packaging and transportation costs that PepsiCo experienced during 2025 [2]. Separately, PepsiCo flags that the effective impact of tariffs on pricing of certain products (due to ingredients used) could affect consumer demand and purchasing behavior [5][6], and that tariffs are among the geopolitical/trade-related factors that could affect operations in developing and emerging markets [3][4]. PepsiCo does not quantify a specific dollar or percentage financial impact from tariffs in this evidence.\", \"citations\": [1, 2, 3, 4, 5, 6], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6587,
+    "output_tokens": 649
+  },
+  "latency_ms": 8290,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

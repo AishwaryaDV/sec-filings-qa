@@ -11,19 +11,23 @@
     "relax_below": 3,
     "max_evidence_tokens": 3000,
     "use_filters": true,
-    "per_company": true
+    "per_company": true,
+    "use_glossary": true,
+    "rerank": false,
+    "rerank_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "rerank_candidates": 20
   },
   "embedding_model": "BAAI/bge-small-en-v1.5 via fastembed 0.9.1",
-  "git_sha": "aaa2b05c52e2bb2ee6a3c9cb3ab9f5469a6f40bb",
-  "source_run": "retrieval-tune-pipeline-20261201T203026",
+  "git_sha": "01f94b02a11b1676cb6a3fa9527e459f5a782120",
+  "source_run": "retrieval-tune-pipeline-20261202T174825",
   "metrics": {
     "questions": 34,
     "hit5": 1.0,
-    "mrr": 0.9265,
+    "mrr": 0.9412,
     "right_filing_rate": 1.0,
     "comparison_balance": 1.0,
-    "comparison_evenness": 0.775,
-    "passage_hit": 0.9118,
+    "comparison_evenness": 0.75,
+    "passage_hit": 0.9412,
     "by_type": {
       "compare": {
         "n": 10,

@@ -1,0 +1,12 @@
+{
+  "text": "The filings provided do not contain information about Walmart acquiring a company in fiscal 2025. The only related transaction mentioned is a divestiture, not an acquisition: \"Sold our equity investment in JD.com in August 2024\" [3]. No purchase of a company or its price is disclosed in this context.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5056,
+    "output_tokens": 99
+  },
+  "latency_ms": 4048,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

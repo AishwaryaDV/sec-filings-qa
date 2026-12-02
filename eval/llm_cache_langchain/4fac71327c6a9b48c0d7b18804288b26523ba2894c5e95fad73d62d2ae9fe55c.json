@@ -1,0 +1,12 @@
+{
+  "text": "According to Ford's 10-K for the year ending Dec 31, 2025, the total company employed approximately **171,000 individuals** as of December 31, 2025 (with 169,000 reported for the prior year). This breaks down as:\n\n- United States: 87,000\n- Rest of World: 78,000 (previous year: 76,000)\n- Company excluding Ford Credit: 165,000 (previous year: 163,000)\n- Ford Credit: 6,000\n- **Total Company: 171,000** (previous year: 169,000) [6]\n\nNote: A separate Ford 10-K excerpt in the context [4] mentions \"about 169,000 employees worldwide,\" which appears to reference the prior year's figure. The 171,000 figure is the total listed as of the most recent period end (Dec 31, 2025) in the employment data table [6].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4536,
+    "output_tokens": 272
+  },
+  "latency_ms": 6015,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}
