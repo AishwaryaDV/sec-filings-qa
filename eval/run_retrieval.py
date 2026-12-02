@@ -185,9 +185,10 @@ def load_retrieval_settings(config_path: str | None):
 def run(
     split: str, searcher_name: str, draft: bool, config_path: str | None = None
 ) -> dict[str, Any]:
+    from eval.query_vectors import SavedQueryEmbedder
     from secqa import store
     from secqa.config import Settings
-    from secqa.embed import Embedder, model_version
+    from secqa.embed import model_version
 
     cfg = load_retrieval_settings(config_path)
     pool = [q for q in load_questions() if q.split == split and (draft or q.verified)]
@@ -199,7 +200,7 @@ def run(
         )
     records, understood = [], []
     with store.connect(Settings().database_url) as conn:
-        search = SEARCHERS[searcher_name](conn, Embedder(), cfg)
+        search = SEARCHERS[searcher_name](conn, SavedQueryEmbedder(), cfg)
         for q in pool:
             hits, info = search(q)
             texts = info.pop("texts", None)

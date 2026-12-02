@@ -62,6 +62,7 @@ these.
 | 2026-12-01 | Answer gate | CI replays the tune answers from `eval/llm_cache/` (36 replies, unused ones pruned) and fails on a cache miss or a 3-point drop in answer correctness or refusal accuracy below `eval/baseline.json` | Brief: CI |
 | 2026-12-01 | Passage hit | New retrieval metric: the evidence contains the start of a gold quote | Hit@5 counts the right section even when the answering paragraph is missing, which is what all four tune answer misses were |
 | 2026-12-01 | Judge | Not built yet: every answerable question has must_contain phrases or gold numbers, so none needs the judge. The brief's 15 hand-scored answers would test it | Open: hand-scoring is the owner's |
+| 2026-12-02 | Saved query vectors | Eval runs and the CI fixture use query embeddings saved in `eval/query_vectors.json` (60 questions, 127 KB) instead of embedding live | CI's x86 runner embedded one question slightly differently from the ARM development machine; two near-tied passages swapped, the prompt changed, and the replayed answer missed its cache |
 
 ## Open questions for the owner
 

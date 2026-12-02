@@ -43,9 +43,10 @@ def _git_sha() -> str:
 
 
 def run(split: str, mode: str, backend: str | None, force: bool, run_id: str) -> dict[str, Any]:
+    from eval.query_vectors import SavedQueryEmbedder
     from secqa import answer, store
     from secqa.config import Settings
-    from secqa.embed import Embedder, model_version
+    from secqa.embed import model_version
     from secqa.llm_client import LLMClient
     from secqa.understand import load_catalog
 
@@ -65,7 +66,7 @@ def run(split: str, mode: str, backend: str | None, force: bool, run_id: str) ->
 
     records = []
     with store.connect(settings.database_url) as conn:
-        catalog, embedder = load_catalog(conn), Embedder()
+        catalog, embedder = load_catalog(conn), SavedQueryEmbedder()
         for q in questions:
             result = answer.answer_question(q.question, conn, embedder, llm, catalog, cfg)
             record = {
