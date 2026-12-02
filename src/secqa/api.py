@@ -24,6 +24,7 @@ import hashlib
 import json
 import logging
 import re
+import threading
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, Literal
@@ -174,21 +175,26 @@ class Services:
         self.settings = settings
         self._embedder = None
         self._llm = None
+        # Requests run in a thread pool: without the lock, the first few concurrent questions
+        # would each load their own copy of the embedding model (found by the load test).
+        self._lock = threading.Lock()
 
     @property
     def embedder(self):
-        if self._embedder is None:
-            from secqa.embed import Embedder
+        with self._lock:
+            if self._embedder is None:
+                from secqa.embed import Embedder
 
-            self._embedder = Embedder()
+                self._embedder = Embedder()
         return self._embedder
 
     @property
     def llm(self):
-        if self._llm is None:
-            from secqa.llm_client import LLMClient
+        with self._lock:
+            if self._llm is None:
+                from secqa.llm_client import LLMClient
 
-            self._llm = LLMClient(self.settings, cache_dir=self.settings.llm_cache_dir)
+                self._llm = LLMClient(self.settings, cache_dir=self.settings.llm_cache_dir)
         return self._llm
 
     def connect(self):
