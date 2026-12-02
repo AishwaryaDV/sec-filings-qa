@@ -4,7 +4,7 @@ PY := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 RUFF := $(VENV)/bin/ruff
 
-.PHONY: setup db-up db-down ingest item-report probe questions eval-retrieval experiments eval-answers record-answers ci-fixture test lint run clean
+.PHONY: setup db-up db-down ingest item-report probe questions eval-retrieval experiments eval-answers record-answers ci-fixture test lint run demo web clean
 
 setup: ## Create the virtualenv and install the package
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else "Python 3.11+ is required; run: make setup PYTHON=python3.11")'
@@ -56,6 +56,13 @@ lint: ## Ruff lint and format check
 
 run: ## Start the FastAPI backend on :8000
 	$(VENV)/bin/uvicorn secqa.api:app --host 0.0.0.0 --port 8000
+
+demo: ## API on :8000 replaying the recorded eval answers (no model, no key); try the tune questions
+	LLM_MODE=replay LLM_CACHE_DIR=eval/llm_cache ALLOWED_ORIGINS=http://localhost:3000 \
+		$(VENV)/bin/uvicorn secqa.api:app --port 8000
+
+web: ## The site on :3000 against the API on :8000
+	cd web && npm install && NEXT_PUBLIC_API_URL=http://localhost:8000 npm run dev
 
 clean: ## Remove caches and build artifacts
 	rm -rf .pytest_cache .ruff_cache build dist *.egg-info src/*.egg-info

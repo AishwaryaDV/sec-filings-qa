@@ -20,6 +20,9 @@ make item-report  # items found per filing, with word counts (docs/item-report.m
 make probe     # top 5 search results for ten test questions (docs/retrieval-probe.md)
 make questions # rebuild and check the 60 eval questions; refresh docs/eval-review.md
 make eval-retrieval  # retrieval metrics on the verified tune questions (no model needed)
+make eval-answers    # answer metrics, replayed from the recorded answers (no model needed)
+make demo      # the API, replaying recorded answers (no key needed); then in another shell:
+make web       # the site on http://localhost:3000
 make test      # test suite
 make lint      # ruff lint + format check
 ```
@@ -182,6 +185,24 @@ answers it, so the model correctly said the answer was not there (or, for one co
 the expected detail). The new *passage hit* metric measures this: 0.91 on tune, against 0.79 for
 the M4 plain search. The answers were recorded with the owner's Claude login (`claude_sdk`,
 testing only); production uses `anthropic_api` with Gemini as the fallback.
+
+## Website and API
+
+The site ([`web/`](web/), Next.js, light and dark themes, usable at 360 px) has company chips
+(choosing two switches to a comparison), a period filter (latest, previous, both, or one fiscal
+year, labelled with period end dates), example questions, and the answer: what was understood,
+then a cited answer or a comparison table, the calculator's working, or a refusal card that looks
+different from an error. Every citation chip opens a source panel with the passage, the company,
+period and section, and a link to the filing on sec.gov; it works with the keyboard and closes
+with Escape. A read-only `/eval` page shows the current eval numbers. Screenshots are in
+[`docs/screenshots/`](docs/screenshots/).
+
+The API ([`src/secqa/api.py`](src/secqa/api.py)) streams each answer as server-sent events:
+`understanding` as soon as the question is read, `evidence` once search is done, then `final`.
+Questions refused in code and repeats of a stored answer are free and do not count. Anything that
+needs the model counts against a daily cap per visitor (20, by hashed IP, no cookies) and a
+global cap below the model budget; over a cap is an HTTP 429 that points at the examples.
+Answers and thumbs-up/down feedback are stored for review.
 
 ## Licence
 

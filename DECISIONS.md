@@ -63,6 +63,12 @@ these.
 | 2026-12-01 | Passage hit | New retrieval metric: the evidence contains the start of a gold quote | Hit@5 counts the right section even when the answering paragraph is missing, which is what all four tune answer misses were |
 | 2026-12-01 | Judge | Not built yet: every answerable question has must_contain phrases or gold numbers, so none needs the judge. The brief's 15 hand-scored answers would test it | Open: hand-scoring is the owner's |
 | 2026-12-02 | Saved query vectors | Eval runs and the CI fixture use query embeddings saved in `eval/query_vectors.json` (60 questions, 127 KB) instead of embedding live | CI's x86 runner embedded one question slightly differently from the ARM development machine; two near-tied passages swapped, the prompt changed, and the replayed answer missed its cache |
+| 2026-12-02 | Cap check before streaming | The visitor and global caps are checked before the event stream starts, so over a cap is a plain HTTP 429; code refusals and stored answers are served without counting | Once a stream has started its status is 200; the brief asks for a 429 |
+| 2026-12-02 | Answer cache | Stored answers are reused by a key of the normalised question (case, spacing, trailing punctuation), the filters and the prompt hash | Brief: cache by normalised question plus filters; a new prompt never serves old answers |
+| 2026-12-02 | Period filter | The API takes a period (latest, previous, both) as well as fiscal years, applied to each company's own filings | Companies' fiscal years differ (Apple FY2026 ends Sep 2026, Ford's latest is FY2025), so one year list cannot express "previous" for a comparison |
+| 2026-12-02 | Example questions | Six examples; one asked before is served from the store instantly and free. They are not pre-answered at deploy yet | Pre-answering costs model calls; do it once on the server at deploy (M9) |
+| 2026-12-02 | Citations without markers | When an answer lists its sources but has no [n] in the text, the page shows the chips after the answer | Seen on a recorded answer (Apple employees); validation already allowed it |
+| 2026-12-02 | Local demo | `make demo` runs the API replaying the recorded eval answers, so the site works without a key for the tune questions | Lets anyone try the UI for free; other questions need a backend |
 
 ## Open questions for the owner
 
