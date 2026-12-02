@@ -193,10 +193,10 @@ def retrieve(
         named = [c for c in load_companies() if c.ticker in query.companies]
         drop_words = {n for c in named for n in [c.ticker, *c.aliases]}
     common = dict(settings=cfg, drop_words=drop_words)
-    fetch = lambda k: k  # noqa: E731
+    fetch = (lambda k: max(k, cfg.rerank_candidates)) if cfg.rerank else (lambda k: k)
 
     def top(hits: list[Evidence], k: int) -> list[Evidence]:
-        return hits[:k]
+        return rerank(question, hits, cfg.rerank_model)[:k] if cfg.rerank else hits[:k]
 
     if not cfg.use_filters or not targets:
         k = cfg.k_per_company * max(len(targets), 2) if len(targets) > 1 else cfg.k_single
@@ -222,6 +222,27 @@ def retrieve(
         found = filtered(targets, cfg.k_per_company * len(targets))
     found.sort(key=lambda e: (-e.score, e.chunk_id))
     return Retrieval(evidence=_fit(found, targets, cfg.max_evidence_tokens), notes=notes)
+
+
+@lru_cache(maxsize=2)
+def _cross_encoder(model: str):
+    from fastembed.rerank.cross_encoder import TextCrossEncoder  # lazy: slow import
+
+    from secqa.embed import CACHE_DIR
+
+    return TextCrossEncoder(model, cache_dir=str(CACHE_DIR))
+
+
+def rerank(question: str, hits: list[Evidence], model: str) -> list[Evidence]:
+    """Re-order search results with a cross-encoder, which reads the question and each passage
+    together (better at "shoplifting" vs "theft" than comparing two separate embeddings). Each
+    result's score becomes the cross-encoder's, so results from several searches stay comparable.
+    """
+    if not hits:
+        return hits
+    scores = list(_cross_encoder(model).rerank(question, [h.text for h in hits]))
+    rescored = [h.model_copy(update={"score": float(s)}) for h, s in zip(hits, scores, strict=True)]
+    return sorted(rescored, key=lambda e: (-e.score, e.chunk_id))
 
 
 def _fit(found: list[Evidence], targets: list[tuple[str, int]], budget: int) -> list[Evidence]:
