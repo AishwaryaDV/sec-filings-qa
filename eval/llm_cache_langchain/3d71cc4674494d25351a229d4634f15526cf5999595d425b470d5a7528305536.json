@@ -1,0 +1,12 @@
+{
+  "text": "## Coca-Cola's Competitors\n\nCoca-Cola states that the commercial beverage industry is \"highly competitive and consists of numerous companies, ranging from small or emerging to very large and well established,\" including global, regional, and local players [2][4].\n\nSpecifically, Coca-Cola names:\n- **PepsiCo, Inc.** as \"a primary competitor\" in many countries where it does business [2][4]\n- Other significant competitors: **Nestlé S.A., Keurig Dr Pepper Inc., Danone S.A., Suntory Beverage & Food Limited, Anheuser-Busch InBev, Kirin Holdings, Heineken N.V., Diageo plc and Red Bull GmbH** [2][4]\n- It also competes against \"numerous regional and local companies\" and increasingly against \"smaller companies that are developing microbrands and selling them directly to consumers through e-commerce retailers and other e-commerce platforms,\" as well as retailers with \"their own store or private-label beverage brands\" [2][4]\n\n## PepsiCo's Competitors\n\nPepsiCo identifies **The Coca-Cola Company** as its \"primary beverage competitor\" in many countries where its products are sold, including the United States [6].\n\nOther beverage and convenient food competitors named include: **The Campbell's Company, Conagra Brands, Inc., Hormel Foods Corporation, Keurig Dr Pepper Inc., The Kraft Heinz Company, Link Snacks, Inc., Mars, Incorporated, Mondelēz International, Inc., Monster Beverage Corporation, Nestlé S.A., Primo Brands Corporation, Red Bull GmbH and Utz Brands, Inc.** [6]\n\nPepsiCo also notes that in 2025, it and Coca-Cola represented \"approximately 16% and 20%, respectively, of the U.S. liquid refreshment beverage category by estimated retail sales in measured channels,\" while Coca-Cola holds a \"significant carbonated soft drink (CSD) share advantage in many markets outside the United States\" [6].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5120,
+    "output_tokens": 687
+  },
+  "latency_ms": 8811,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

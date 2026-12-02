@@ -1,0 +1,12 @@
+{
+  "text": "The provided context does not contain any excerpts from Tesla's 10-K annual report. The filings included above are from Walmart, General Motors, Ford, and PepsiCo only.\n\nIf you'd like, I can discuss the risks mentioned for the companies actually included in the context—for example:\n- **General Motors** notes risks tied to its AV strategy refocus, EV transition costs, climate change impacts on operations, and evolving GHG/sustainability regulations [2][6].\n- **Ford** cites supply chain disruption (e.g., Novelis aluminum plant fires) and uncertainty around EV adoption rates amid shifting policy and consumer sentiment [4].\n\nLet me know if you'd like a summary of those, or if you can provide/upload Tesla's 10-K text for me to analyze.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4639,
+    "output_tokens": 262
+  },
+  "latency_ms": 5816,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

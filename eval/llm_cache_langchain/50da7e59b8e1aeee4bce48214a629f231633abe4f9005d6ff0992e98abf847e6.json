@@ -1,0 +1,12 @@
+{
+  "text": "Yes. According to PepsiCo's 10-K filings, the company is party to several lawsuits alleging claims related to plastic pollution, including public nuisance and deceptive acts or practices [1][3]. Specifically:\n\n1. **New York (NYS Matter)** – Filed November 15, 2023, by the New York Attorney General against PepsiCo, Inc., Frito-Lay, Inc., and Frito-Lay North America, Inc. The Commercial Division of the New York State Supreme Court - Erie County granted PepsiCo's motion to dismiss the complaint in its entirety on November 8, 2024. The plaintiff appealed, and as of the most recent filing, filed its brief before the appellate court (New York State Supreme Court Appellate Division - Fourth Department) on January 6, 2026 [1].\n\n2. **Baltimore Matter** – Filed June 20, 2024, by the Mayor and City Council of Baltimore, Maryland against PepsiCo, Inc., Frito-Lay, Inc., Frito-Lay North America, Inc., and other unrelated parties. On July 21, 2025, the Circuit Court for Baltimore City, Maryland dismissed with prejudice all claims except for public nuisance, and stayed the case pending a decision in unrelated cases before the Maryland Supreme Court [1].\n\n3. **Los Angeles Matter** – Filed October 29, 2024, by County Counsel for the County of Los Angeles against PepsiCo, Inc., Pepsi Bottling Ventures LLC, and two other unrelated parties, in the Superior Court of the State of California for Los Angeles County. Pepsi Bottling Ventures LLC was dismissed from the suit on May 21, 2025 [1].\n\nPepsiCo's 2024 10-K noted that \"the lawsuits mentioned above do not specify the amount of damages sought and we believe we have strong defenses to each of the respective claims\" [3].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4178,
+    "output_tokens": 651
+  },
+  "latency_ms": 7819,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

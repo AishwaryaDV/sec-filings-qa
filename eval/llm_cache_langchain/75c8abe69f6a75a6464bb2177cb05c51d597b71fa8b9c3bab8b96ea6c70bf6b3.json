@@ -1,0 +1,12 @@
+{
+  "text": "The filings provided do not contain a specific figure for Apple's total number of employees. The excerpts I have access to from Apple's 10-K filings [1][2][4][6] discuss employee benefits, development programs, communication practices, and intellectual property, but do not state a headcount number.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4120,
+    "output_tokens": 91
+  },
+  "latency_ms": 4518,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

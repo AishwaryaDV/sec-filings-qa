@@ -1,0 +1,12 @@
+{
+  "text": "After halting Cruise's robotaxi development, GM has shifted its strategy to focus Cruise on personal vehicle autonomy. Specifically:\n\n- **Refocused strategy**: In December 2024, GM \"announced plans to refocus our autonomous driving strategy on personal vehicles and that we would no longer fund Cruise's robotaxi development work\" [6].\n\n- **Acquisition of noncontrolling interests**: As of December 31, 2024, GM owned approximately 97% of Cruise and was \"pursuing the acquisition of the noncontrolling interests in Cruise\" [6]. This was completed in February 2025: \"In February 2025, we completed the acquisition of the noncontrolling interests in Cruise, began to wind down the Cruise robotaxi operations, and combined the GM and Cruise ongoing personal autonomous technical efforts in our GMNA segment\" [4].\n\n- **Combined technical efforts**: Cruise Holdings (now described as GM's wholly-owned subsidiary) \"has refocused from robotaxi development to developing our automated driving systems for personal vehicles. We worked with the Cruise leadership team to restructure Cruise's operations and have combined the GM and Cruise technical efforts to build on the success of Super Cruise and prioritize the development of advanced driver-assistance systems (ADAS) on a path to fully autonomous personal vehicles\" [5].\n\n- **Restructuring charges**: In connection with this pivot, \"Cruise recorded net charges of $0.5 billion\" primarily related to \"anticipated headcount reductions and impairments of real estate lease assets and certain intangible assets\" [2]. This followed earlier charges of $0.6 billion in June 2024 when Cruise delayed development of the Cruise Origin vehicle [2].\n\nIn short, GM has absorbed Cruise fully into the company, wound down the robotaxi business, and redirected those technical resources toward advanced driver-assistance systems (ADAS) and personal-vehicle autonomy, building on its existing Super Cruise technology [4][5].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4729,
+    "output_tokens": 683
+  },
+  "latency_ms": 8724,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

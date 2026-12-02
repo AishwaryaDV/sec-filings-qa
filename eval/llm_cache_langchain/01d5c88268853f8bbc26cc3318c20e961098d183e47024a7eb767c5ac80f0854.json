@@ -1,0 +1,12 @@
+{
+  "text": "The filings provided do not contain any information about an FTC lawsuit against Walmart. The context I have includes excerpts from Walmart's fiscal 2026 10-K (MD&A sections on revenue, segment performance, and gross profit/operating expenses) and Walmart's fiscal 2025 10-K legal proceedings section (which discusses opioid-related litigation, but no FTC lawsuit is mentioned there either) [1][2][4][5][6].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5002,
+    "output_tokens": 152
+  },
+  "latency_ms": 4685,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

@@ -1,0 +1,12 @@
+{
+  "text": "Based on the filings provided:\n\n**Target:**\nTarget's stores play a central role in fulfilling digital/online orders. According to its 10-K: \"Merchandise sold through our digital channels is distributed to our guests through guest pick-up at our stores, via common carriers (from stores, supply chain facilities, vendors, and third-party distributors), and same-day delivery via our wholly owned subsidiary, Shipt, Inc. (Shipt). Our stores fulfill the majority of the digitally originated sales, which allows improved product availability, faster fulfillment times, reduced shipping costs, and allows us to offer guests a suite of same-day fulfillment options such as Order Pickup, Drive Up, and Shipt.\" [1]\n\nIn its most recent 10-K, Target also describes its stores as \"destination-worthy environments and fulfillment hubs, complemented by digital channels that support discovery, inspiration, and flexibility\" [6].\n\n**Walmart:**\nWalmart's filings describe a similar omni-channel approach: \"we offer various pickup, delivery and shipping programs including options where many products available for purchase online can be picked up by the customer or member at a local Walmart store or Sam's Club, which provides additional customer traffic at such stores and clubs.\" [3][5]\n\nWalmart's more recent filing adds that it \"continue[s] to make investments in supply chain automation and enhancements to support our omnichannel strategy\" [5].\n\n**Summary comparison:**\nBoth companies use their physical stores as fulfillment points for online orders—offering pickup and delivery options that leverage existing store inventory and locations. Target explicitly states that stores fulfill \"the majority\" of its digitally originated sales [1], while Walmart's filings describe store/club pickup as part of its broader omnichannel strategy without specifying a percentage [3][5]. The filings do not contain a direct quantitative comparison between the two companies' store-fulfillment rates.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4465,
+    "output_tokens": 634
+  },
+  "latency_ms": 8438,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

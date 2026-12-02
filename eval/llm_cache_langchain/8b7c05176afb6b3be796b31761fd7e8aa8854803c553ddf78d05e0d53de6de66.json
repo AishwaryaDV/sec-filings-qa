@@ -1,0 +1,12 @@
+{
+  "text": "In its Form 10-K for fiscal year ending September 27, 2025, Apple disclosed the following under Item 3, Legal Proceedings:\n\n> \"On March 21, 2024, the DOJ and a number of state and district attorneys general filed a civil antitrust lawsuit in the U.S. District Court for the District of New Jersey against the Company alleging monopolization or attempted monopolization in the markets for 'performance smartphones' and 'smartphones' in violation of U.S. antitrust laws. The DOJ is seeking equitable relief to redress the alleged anticompetitive behavior. In addition, various civil litigation matters have been filed in state and federal courts in the U.S. alleging similar violations of U.S. antitrust laws and seeking monetary damages and other nonmonetary relief. The Company believes it has substantial defenses and intends to vigorously defend itself.\" [1]\n\nApple also referenced this lawsuit in its Risk Factors (Item 1A), noting:\n\n> \"the Company is subject to civil antitrust lawsuits in the U.S. alleging monopolization or attempted monopolization in the markets for 'performance smartphones' and 'smartphones' generally in violation of U.S. antitrust laws.\" [5]\n\nThe same section warned that if such litigation is resolved against the Company, it \"can be exposed to significant fines and may be required to make further changes to its business practices, all of which could materially adversely affect the Company's business, reputation, results of operations, financial condition and stock price.\" [5]",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 3490,
+    "output_tokens": 496
+  },
+  "latency_ms": 6602,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

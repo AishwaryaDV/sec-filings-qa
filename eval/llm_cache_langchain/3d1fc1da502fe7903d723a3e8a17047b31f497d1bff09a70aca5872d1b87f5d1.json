@@ -1,0 +1,12 @@
+{
+  "text": "The provided filings only contain information about Ford's exposure to tariffs — there is no General Motors (GM) 10-K in the context, so I can't provide a comparison to GM. The filings do not contain it.\n\nHere's what the context says about **Ford** specifically:\n\n**Financial impact in 2025:**\n- \"In 2025, Ford's gross costs related to tariffs implemented or revised in 2025 was about $3 billion, including the impact of tariff relief, and the net EBIT impact was about $2 billion after offsets\" [1][2].\n- Ford recognized \"a receivable of $974 million reflecting tariffs paid but for which we had not yet received refunds\" as of December 31, 2025 [1][2].\n- Tariff relief \"is subject to periodic approval by the U.S. Department of Commerce and may be revised based on factors such as U.S. production and import content levels,\" and the timing of refunds is \"uncertain and is subject to changes in trade policy\" [1][2].\n\n**Broader/ongoing risks disclosed by Ford:**\n- Tariffs have \"caused significant disruption, increased costs (both directly and indirectly), and uncertainty in the automotive industry, including for Ford, other OEMs, suppliers, and dealers, as well as customers\" [1].\n- \"Tariffs, particularly on auto parts for U.S. assembly, if sustained for an extended period of time, will have a significant adverse effect on U.S. production and the overall automotive industry\" [1][2].\n- Instability from tariffs and related supply issues (e.g., \"China's restriction on the export of rare earth minerals and various components\") has resulted in \"production disruptions and increased costs\" and heightens risk of future disruptions [1].\n- Ford notes risk that if it does \"not ultimately receive a refund, it could have an adverse impact on our financial condition or results of operations\" [3].\n\n**Historical context (2024 filing):** Ford flagged that tariff increases on imports from Canada, Mexico, and China announced February 1, 2025, \"should they be implemented and sustained for an extended period of time, would have a significant adverse effect, including financial, on the overall automotive industry, Ford, and our supply chain\" [4][5].\n\nIf you'd like, I can note what information would be needed (e.g., a GM 10-K excerpt) to make a direct comparison.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4925,
+    "output_tokens": 760
+  },
+  "latency_ms": 10237,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

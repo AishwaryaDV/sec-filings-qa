@@ -1,0 +1,12 @@
+{
+  "text": "The provided filings do not contain any information about Costco Wholesale Corp's membership fees — all context excerpts are from Walmart Inc. 10-K filings (with one unrelated excerpt from Target Corporation). I can only summarize Walmart's membership fee structure, specifically for its Sam's Club U.S. segment.\n\n**Walmart (Sam's Club U.S.) Membership Fees**\n\nBased on the fiscal 2026 10-K [1][6]:\n- **Club membership**: $50 annual fee\n- **Plus membership**: $110 annual fee\n- All memberships include a spouse/household card at no additional cost\n- Add-on memberships are available for $45 each, \"subject to tier-based limits\" [1]\n- Plus members receive additional benefits including free delivery-from-club, free shipping on orders of $50 or greater, exclusive discounts, early shopping access, and the ability to earn \"Sam's Cash\" rewards redeemable for cash, purchases, or membership fee payment [1]\n- Membership income is described as \"a significant component of the segment's operating income\" [1][3]\n\nFor comparison, the prior year's filing (fiscal 2025) [3] shows the same fee amounts ($50 Club / $110 Plus / $45 add-on), but with specified add-on limits: \"Up to 16\" for Plus members and \"Up to 8\" for Club members [3].\n\n**On Costco:** I do not have any Costco 10-K content in the filings provided, so I cannot state Costco's membership tiers, fees, or related figures. If you provide Costco's 10-K excerpts (or ask me to source them), I can complete the comparison.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4597,
+    "output_tokens": 538
+  },
+  "latency_ms": 8084,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

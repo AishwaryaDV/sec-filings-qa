@@ -1,0 +1,12 @@
+{
+  "text": "Based on the filings provided, Coca-Cola's fiscal 2024 10-K (year ending Dec 31, 2024) addressed water primarily in the **Item 1 Business** section rather than as a distinct Risk Factor. It stated:\n\n> \"Water is a main ingredient in substantially all of our products. While historically we have not experienced significant water supply difficulties, water is a limited natural resource in many parts of the world, and our Company recognizes water availability, quality and sustainability, for both our operations and also the communities where we operate, as one of the key challenges facing our business.\" [1]\n\nSo in fiscal 2024, Coca-Cola acknowledged water scarcity as a \"key challenge\" and noted water is a \"limited natural resource,\" but explicitly stated it had **not** historically experienced significant water supply difficulties [1].\n\nNote: the filings I have access to show that in the following year's 10-K (fiscal 2025), Coca-Cola added a more explicit, standalone **Risk Factors** entry titled \"Water scarcity and poor quality could negatively impact the Coca-Cola system's costs and capacity\" [4]. That specific risk-factor language does not appear in the fiscal 2024 excerpts provided to me — only the Business-section discussion in [1] does.\n\nIf you need the full Item 1A Risk Factors section from the 2024 filing to confirm whether a similar water-specific risk factor existed there, that text isn't included in the context I have.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4062,
+    "output_tokens": 933
+  },
+  "latency_ms": 11220,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

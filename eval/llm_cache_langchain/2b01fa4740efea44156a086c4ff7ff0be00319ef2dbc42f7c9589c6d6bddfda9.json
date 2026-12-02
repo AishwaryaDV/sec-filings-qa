@@ -1,0 +1,12 @@
+{
+  "text": "I can't predict future stock or sales performance. I can only share what's documented in the filings provided.\n\nWhat the filings show:\n\n- **Fiscal 2025** (ended May 31, 2025): NIKE revenues were **$46.3 billion**, down from **$51.4 billion** in fiscal 2024. NIKE Direct revenues declined 13% to $18.8 billion, and wholesale revenues decreased 7% on a reported basis. Gross margin decreased 190 basis points to 42.7% [2].\n\n- **Fiscal 2026** (ended May 31, 2026): The filing excerpt provided doesn't include revenue figures — it only covers share repurchase activity (1.8 million shares for $122.4 million) and capital resources like a shelf registration and a new credit facility [6]. Notably, it mentions NIKE **paused repurchases** during the first quarter of fiscal 2026, which could suggest caution around capital allocation, but the filings don't explain why or address overall sales trends for that year [6].\n\nThere's no fiscal 2027 (or \"next year\" from today's date) data in the filings provided, and no forward-looking guidance on sales recovery is included in this context.\n\nSince I don't have information on NIKE's outlook or guidance for the upcoming year, and I'm not able to make predictions in any case, I'd suggest checking NIKE's latest earnings releases or investor guidance directly for forward-looking statements from the company itself.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 3839,
+    "output_tokens": 471
+  },
+  "latency_ms": 7982,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}
