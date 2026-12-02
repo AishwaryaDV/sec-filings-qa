@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Walmart's 10-K describes several training and education programs for associates. It invests in \\\"Associate Growth and Development,\\\" which supports skill-building, leadership development and business performance, offering \\\"multiple career pathways and learning opportunities across roles, levels and geographies,\\\" including \\\"company-wide AI learning pathways and certifications designed to meet associates where they are.\\\" A key talent model feature is internal career mobility, noting that \\\"Approximately 75% of U.S. salaried store, club and supply chain management associates began their careers in hourly positions.\\\" Development is further supported through two targeted programs: \\\"Walmart Academy, which provides training in retail skills, leadership and well-being,\\\" and \\\"Live Better U, which offers eligible associates access to high school diplomas, certificates, skills credentials and college degrees that are aligned to business needs and in-demand roles.\\\"\", \"citations\": [1], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5853,
+    "output_tokens": 419
+  },
+  "latency_ms": 7044,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

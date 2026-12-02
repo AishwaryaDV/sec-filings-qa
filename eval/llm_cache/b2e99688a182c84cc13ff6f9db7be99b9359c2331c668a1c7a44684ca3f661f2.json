@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"NIKE, Inc. total revenues were $46.4 billion in fiscal 2026 (precisely $46,398 million), compared to $46,309 million ($46.3 billion) in fiscal 2025, flat on a reported basis and down 2% on a currency-neutral basis.\", \"citations\": [3, 5], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6480,
+    "output_tokens": 276
+  },
+  "latency_ms": 4965,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

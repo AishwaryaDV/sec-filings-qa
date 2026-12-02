@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"In the United States, Coca-Cola's principal nutritive sweetener is HFCS (high fructose corn syrup), which the company describes as \\\"nutritionally equivalent to sugar.\\\" HFCS is purchased in the U.S. by Coca-Cola's bottlers, with assistance from Coca-Cola Bottlers' Sales & Services Company LLC (CCBSS), based on terms the Company negotiates. (Outside the U.S., the principal nutritive sweetener is sucrose/table sugar instead.)\", \"citations\": [1, 2], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6366,
+    "output_tokens": 304
+  },
+  "latency_ms": 5727,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

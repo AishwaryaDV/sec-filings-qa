@@ -1,0 +1,15 @@
+{
+  "split": "tune",
+  "models": [
+    "claude_sdk/claude-sonnet-5"
+  ],
+  "prompt_hash": "e6c4be051fb2",
+  "embedding_model": "BAAI/bge-small-en-v1.5 via fastembed 0.9.1",
+  "git_sha": "aaa2b05c52e2bb2ee6a3c9cb3ab9f5469a6f40bb",
+  "run_id": "answers-tune-replay-20261201T202953",
+  "metrics": {
+    "answer_correctness": 0.8824,
+    "refusal_accuracy": 0.925,
+    "numeric_exact_match": 1.0
+  }
+}

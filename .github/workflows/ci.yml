@@ -59,6 +59,11 @@ jobs:
           python -m eval.ci_fixture load --force  # CI's throwaway database
           python -m eval.run_retrieval --split tune --gate
 
+      # Answer metrics in replay mode from the committed cache (eval/llm_cache/): no model call.
+      # A cache miss fails and says to re-record; a 3-point drop below eval/baseline.json fails.
+      - name: Answer gate (replay)
+        run: python -m eval.run_answers --split tune --mode replay --gate
+
   web:
     runs-on: ubuntu-latest
     steps:

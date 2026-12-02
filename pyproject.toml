@@ -35,6 +35,8 @@ dev = [
     "httpx>=0.27",
     "ruff==0.17.6",
 ]
+# Recording eval answers with a local Claude login (LLM_BACKEND=claude_sdk); never in production.
+record = ["claude-agent-sdk>=0.2"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/secqa"]

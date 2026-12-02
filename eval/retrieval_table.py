@@ -40,14 +40,14 @@ def table(runs: dict[tuple[str, str, str], dict]) -> str:
         lines += [
             f"### {split.capitalize()} split",
             "",
-            "| Setup | Questions | Hit@5 | MRR | Right filing | Compare balance | Compare evenness "
-            "| Refusal accuracy | Run |",
-            "|---|---|---|---|---|---|---|---|---|",
+            "| Setup | Questions | Hit@5 | Passage hit | MRR | Right filing | Compare balance "
+            "| Compare evenness | Refusal accuracy | Run |",
+            "|---|---|---|---|---|---|---|---|---|---|",
         ]
         for searcher, config, name in SETUPS:
             run = runs.get((split, searcher, config))
             if not run:
-                lines.append(f"| {name} | not run | | | | | | | |")
+                lines.append(f"| {name} | not run | | | | | | | | |")
                 continue
             m, u = run["metrics"], run.get("understanding", {})
 
@@ -58,6 +58,7 @@ def table(runs: dict[tuple[str, str, str], dict]) -> str:
                 name,
                 str(m["questions"]),
                 num(m["hit5"]),
+                num(m.get("passage_hit")),
                 num(m["mrr"]),
                 num(m["right_filing_rate"]),
                 num(m["comparison_balance"]),

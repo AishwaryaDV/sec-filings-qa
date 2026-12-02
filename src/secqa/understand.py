@@ -107,6 +107,7 @@ COMPANY_SHAPE = re.compile(
 )
 # A capitalised possessive ("Tesla's"): a company only if no indexed company was found.
 POSSESSIVE_SHAPE = re.compile(r"\b([A-Z][a-zA-Z]+)'s\b")
+LISTED_WITH = re.compile(r"(?:\band|\bor|\bvs\.?|\bversus|\bwith|,)\s*$", re.IGNORECASE)
 NOT_COMPANY_WORDS = {
     "what", "that", "it", "who", "where", "there", "here", "today", "let", "he", "she",
     "this", "how", "which", "when", "why", "department", "court", "government", "america",
@@ -214,11 +215,14 @@ def _unindexed_company(question: str, companies: list[Company], found: list[str]
             continue
         if name.lower() not in NOT_COMPANY_WORDS and not is_known(name):
             return name
-    if not found:
-        for m in POSSESSIVE_SHAPE.finditer(question):
-            name = m.group(1)
-            if name.lower() not in NOT_COMPANY_WORDS and not is_known(name):
-                return name
+    for m in POSSESSIVE_SHAPE.finditer(question):
+        name = m.group(1)
+        if name.lower() in NOT_COMPANY_WORDS or is_known(name):
+            continue
+        # Beside an indexed company, only a name listed with it counts ("Apple and Tesla's"),
+        # not any capitalised possessive ("the Justice Department's lawsuit").
+        if not found or LISTED_WITH.search(question[: m.start()]):
+            return name
     return None
 
 

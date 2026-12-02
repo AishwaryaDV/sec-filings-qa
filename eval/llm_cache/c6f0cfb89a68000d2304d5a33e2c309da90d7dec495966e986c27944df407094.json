@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Coca-Cola's dispute with the IRS concerns a 2015 IRS notice that retroactively rejected a previously agreed-upon transfer-pricing methodology for tax years 2007\\u20132009 (a Closing Agreement that had been confirmed in five prior audit cycles for 1996\\u20132006) and instead reallocated over $9 billion of income from the company's foreign licensees to the U.S. parent [5]. The IRS designated the matter for litigation, forcing Coca-Cola into Tax Court rather than settlement [5]. The Tax Court sided predominantly with the IRS, including on the applicability of 'blocked-income regulations' to Brazilian royalty restrictions, and on August 2, 2024 entered a decision for additional federal income tax of $2.7 billion for 2007\\u20132009, totaling $6.0 billion with interest; Coca-Cola paid this as a deposit on September 10, 2024 and appealed to the Eleventh Circuit on October 22, 2024 [1][2]. The company maintains a tax reserve of $474 million as of December 31, 2024 and estimates that if the IRS's methodology were extended to 2010\\u20132024, the potential aggregate remaining incremental tax and interest liability could be approximately $12 billion, which could raise its 2025 effective tax rate by about 3.5% [3][4]. Coca-Cola 'strongly disagrees' with the IRS's positions and is vigorously defending its case on appeal [1][6].\", \"citations\": [1, 2, 3, 4, 5, 6], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 16632,
+    "output_tokens": 1260
+  },
+  "latency_ms": 15126,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

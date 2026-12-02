@@ -146,9 +146,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     with store.connect(Settings().database_url) as conn:
         if args.action == "build":
-            from secqa.embed import Embedder
+            from eval.query_vectors import SavedQueryEmbedder
 
-            n_filings, n_chunks = build(conn, Embedder())
+            n_filings, n_chunks = build(conn, SavedQueryEmbedder())
             size = FIXTURE_PATH.stat().st_size / 1e6
             print(
                 f"wrote {FIXTURE_PATH.name}: {n_filings} filings, {n_chunks} chunks, {size:.1f} MB"

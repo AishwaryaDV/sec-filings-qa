@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Ford employs approximately 169,000 employees worldwide, as stated in its 10-K: \\\"With about 169,000 employees worldwide...\\\" [5]. A more detailed breakdown shows the total company headcount was 171 (thousand) for one period and 169 (thousand) for the most recent year, split between the U.S. (87 thousand) and Rest of World (78/76 thousand), including about 6 thousand at Ford Credit [1].\", \"citations\": [1, 5], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6159,
+    "output_tokens": 275
+  },
+  "latency_ms": 5163,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

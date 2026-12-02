@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Yes. In its fiscal 2024 10-K, Coca-Cola explicitly identified water scarcity as a risk factor, stating that 'Water scarcity and poor quality could negatively impact the Coca-Cola system's costs and capacity' because water is a limited resource facing 'overexploitation, increasing demand... increasing pollution... poor management, lack of physical or financial access to water' and other pressures, which 'may incur higher costs or face capacity constraints and the possibility of reputational damage, which could adversely affect our profitability' [1]. The company further noted that climate change 'may also exacerbate extreme weather, resulting in water scarcity or flooding... which could limit water availability for the Coca-Cola system's bottling operations' [4].\", \"citations\": [1, 4], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5856,
+    "output_tokens": 377
+  },
+  "latency_ms": 6398,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

@@ -200,3 +200,68 @@ def insert_chunks(conn: psycopg.Connection, rows: list[tuple]) -> int:
             rows,
         )
     return len(rows)
+
+
+# --- answers and feedback (brief: Persistence) ----------------------------------------------
+
+ANSWERS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS answers (
+  id BIGSERIAL PRIMARY KEY,
+  asked_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  question TEXT NOT NULL,
+  query JSONB NOT NULL,              -- what understand() detected
+  evidence_ids INT[] NOT NULL,       -- the chunks sent to the model, in order
+  response JSONB NOT NULL,           -- the validated answer, comparison or refusal
+  backend TEXT,
+  model TEXT,
+  prompt_hash TEXT NOT NULL,
+  latency_ms INT NOT NULL,
+  input_tokens INT NOT NULL,
+  output_tokens INT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS feedback (
+  id BIGSERIAL PRIMARY KEY,
+  answer_id BIGINT NOT NULL REFERENCES answers(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  helpful BOOLEAN NOT NULL,
+  comment TEXT
+);
+"""
+
+
+def ensure_answers(conn: psycopg.Connection) -> None:
+    conn.execute(ANSWERS_SCHEMA)
+
+
+def save_answer(conn: psycopg.Connection, result) -> int:
+    """Store an answer.AnswerResult; returns its id (the API hands it out for feedback)."""
+    from psycopg.types.json import Jsonb
+
+    row = conn.execute(
+        """INSERT INTO answers (question, query, evidence_ids, response, backend, model,
+               prompt_hash, latency_ms, input_tokens, output_tokens)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id""",
+        (
+            result.question,
+            Jsonb(result.query.model_dump(mode="json")),
+            [e.chunk_id for e in result.evidence],
+            Jsonb(result.response),
+            result.backend,
+            result.model,
+            result.prompt_hash,
+            result.latency_ms,
+            result.input_tokens,
+            result.output_tokens,
+        ),
+    ).fetchone()
+    return row[0]
+
+
+def save_feedback(
+    conn: psycopg.Connection, answer_id: int, helpful: bool, comment: str | None = None
+) -> int:
+    row = conn.execute(
+        "INSERT INTO feedback (answer_id, helpful, comment) VALUES (%s, %s, %s) RETURNING id",
+        (answer_id, helpful, comment),
+    ).fetchone()
+    return row[0]

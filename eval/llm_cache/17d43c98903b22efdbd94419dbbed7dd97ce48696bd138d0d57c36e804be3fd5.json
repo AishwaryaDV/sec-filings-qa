@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"summary\": \"Both companies explicitly flag weight-loss drugs as a risk factor that could reduce demand for their products. PepsiCo names GLP-1 medications specifically, while Coca-Cola refers more generally to the effects of weight-loss drug usage on consumption patterns.\", \"rows\": [{\"topic\": \"Explicit mention of weight-loss drugs as a demand risk\", \"cells\": {\"KO\": {\"text\": \"Coca-Cola's risk factors state that \\\"the effects or perceived effects of the usage of weight-loss drugs on consumption patterns\\\" may reduce demand for its sweetened beverages.\", \"evidence\": [3]}, \"PEP\": {\"text\": \"PepsiCo's risk factors state that changing diet due to \\\"increasing use of weight-loss drugs, such as GLP-1 medications\\\" is among the factors that could reduce future demand for its products.\", \"evidence\": [1, 2]}}}, {\"topic\": \"Broader context of the risk\", \"cells\": {\"KO\": {\"text\": \"Coca-Cola frames this within a section on obesity and health-related concerns, alongside potential sweetened-beverage taxes, ingredient regulations, and negative publicity, all of which \\\"may reduce demand for, or increase the cost of, our sweetened beverages.\\\"\", \"evidence\": [3]}, \"PEP\": {\"text\": \"PepsiCo frames weight-loss drug usage within a broader \\\"Reduction in future demand\\\" risk factor covering shifting consumer trends, diet, channel preferences, pricing, and affordability pressures.\", \"evidence\": [1, 2, 5]}}}], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 7025,
+    "output_tokens": 645
+  },
+  "latency_ms": 7783,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}
