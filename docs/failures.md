@@ -44,3 +44,38 @@ Written up as they are found (brief: Failure write-up). Five go into the README 
 - **Fix:** days of the month are skipped, unmarked sentences are checked against the listed
   citations, and a bare table figure may be in thousands, millions or billions. Numeric exact
   match went from 0.43 to 1.00 and correctness from 0.76 to 0.88, with the same model replies.
+
+## 4. "What company did Walmart buy?" never finds the acquisition sentence (retrieval, tune; open)
+
+- **Question (ret-s4):** "What company did Walmart buy in fiscal 2025, and for how much?"
+- **What happened:** the answer, "the Walmart U.S. segment completed the acquisition of VIZIO
+  Holding Corp. for net cash consideration of $1.9 billion", is one sentence in Walmart's FY2025
+  Item 7. It is not in the top 40 of either half of the search, so no reranker can lift it, and
+  the model correctly says the filings it was given do not answer the question.
+- **Why it failed (retrieval):** "company", "buy", "much" are weak words; the glossary adds
+  "acquisition" and "acquired", but Item 7 uses them dozens of times (acquisitions of property,
+  of businesses in prior years), so the one sentence that matters still ranks low. The question
+  embedding is closer to passages about Walmart's businesses in general.
+- **Not fixed:** fixing it would need the model to rewrite the question first (one more call per
+  question) or a much larger reranking pool (seconds per question on this hardware). Recorded as a
+  known limit.
+
+## 5. Replayed answers missed their cache on GitHub's machines (CI; fixed)
+
+- **What happened:** the answer gate passed locally and failed in CI with a cache miss on
+  "Compare Ford and GM on electric vehicles".
+- **Why it failed (engineering):** the development machine is ARM, CI runners are x86. The
+  embedding model's floating-point output differs in the last digits between the two, so two
+  nearly tied passages swapped places in CI, the prompt changed, and so did its cache key.
+- **Fix:** the eval questions' query vectors are computed once and committed
+  (`eval/query_vectors.json`); eval runs and the CI fixture use them, so every machine sends the
+  model the same prompt. Found because CI replays every recorded answer on every push.
+
+## 6. The number check would have accepted a figure 1,000 times too large (validation; fixed)
+
+- **What happened:** nothing wrong reached an answer, but a review found the hole. To accept
+  "$4,235 million" for a table's bare "4,235", the check let a bare table figure stand for
+  thousands, millions or billions, so a wrong "$4,235 billion" would also have passed.
+- **Fix:** a bare table figure takes only the unit its passage declares ("in thousands"), or
+  millions when none is declared (the usual 10-K table unit; a table often loses its header to the
+  previous passage). A test feeds the 1,000x answer and expects it to be refused.
