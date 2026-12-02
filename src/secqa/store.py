@@ -1,11 +1,12 @@
-"""Postgres access. retrieve.py is the only module that queries chunks; everything else that
-needs the database goes through here.
+"""Postgres access: connection, filings, chunks, answers, feedback and the daily caps.
 
-Milestone 1 only connects, enables pgvector and checks health; the filings and chunks tables
-arrive with the milestones that fill them.
+retrieve.py is the only module that searches chunks; this one only stores them and reads them
+back by id (for the evidence event and the source panel).
 """
 
 from __future__ import annotations
+
+from typing import Any
 
 import psycopg
 from pgvector.psycopg import register_vector
@@ -217,8 +218,11 @@ CREATE TABLE IF NOT EXISTS answers (
   prompt_hash TEXT NOT NULL,
   latency_ms INT NOT NULL,
   input_tokens INT NOT NULL,
-  output_tokens INT NOT NULL
+  output_tokens INT NOT NULL,
+  cache_key TEXT                     -- normalised question + filters + prompt, for reuse
 );
+ALTER TABLE answers ADD COLUMN IF NOT EXISTS cache_key TEXT;
+CREATE INDEX IF NOT EXISTS answers_cache_key ON answers (cache_key, id DESC);
 CREATE TABLE IF NOT EXISTS feedback (
   id BIGSERIAL PRIMARY KEY,
   answer_id BIGINT NOT NULL REFERENCES answers(id) ON DELETE CASCADE,
@@ -233,14 +237,14 @@ def ensure_answers(conn: psycopg.Connection) -> None:
     conn.execute(ANSWERS_SCHEMA)
 
 
-def save_answer(conn: psycopg.Connection, result) -> int:
+def save_answer(conn: psycopg.Connection, result, cache_key: str | None = None) -> int:
     """Store an answer.AnswerResult; returns its id (the API hands it out for feedback)."""
     from psycopg.types.json import Jsonb
 
     row = conn.execute(
         """INSERT INTO answers (question, query, evidence_ids, response, backend, model,
-               prompt_hash, latency_ms, input_tokens, output_tokens)
-           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id""",
+               prompt_hash, latency_ms, input_tokens, output_tokens, cache_key)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id""",
         (
             result.question,
             Jsonb(result.query.model_dump(mode="json")),
@@ -252,9 +256,52 @@ def save_answer(conn: psycopg.Connection, result) -> int:
             result.latency_ms,
             result.input_tokens,
             result.output_tokens,
+            cache_key,
         ),
     ).fetchone()
     return row[0]
+
+
+def cached_answer(conn: psycopg.Connection, cache_key: str) -> dict[str, Any] | None:
+    """The newest stored answer for a cache key: id, query, evidence ids and response."""
+    row = conn.execute(
+        """SELECT id, query, evidence_ids, response FROM answers
+           WHERE cache_key = %s ORDER BY id DESC LIMIT 1""",
+        (cache_key,),
+    ).fetchone()
+    if not row:
+        return None
+    return {"id": row[0], "query": row[1], "evidence_ids": row[2], "response": row[3]}
+
+
+def answer_exists(conn: psycopg.Connection, answer_id: int) -> bool:
+    return conn.execute("SELECT 1 FROM answers WHERE id = %s", (answer_id,)).fetchone() is not None
+
+
+def get_chunks(conn: psycopg.Connection, ids: list[int]) -> dict[int, dict[str, Any]]:
+    """Chunks with their filing details, for the evidence event and the source panel."""
+    rows = conn.execute(
+        """SELECT c.id, c.ticker, c.company, c.fiscal_year, c.item, c.item_title, c.text,
+                  f.period_end, f.url
+           FROM chunks c JOIN filings f ON f.id = c.filing_id WHERE c.id = ANY(%s)""",
+        (ids,),
+    ).fetchall()
+    out = {}
+    for cid, ticker, company, year, item, title, text, period_end, url in rows:
+        label, _, body = text.partition("\n")
+        out[cid] = {
+            "chunk_id": cid,
+            "label": label,
+            "ticker": ticker,
+            "company": company,
+            "fiscal_year": year,
+            "item": item,
+            "item_title": title,
+            "period_end": period_end.isoformat(),
+            "url": url,
+            "text": body,
+        }
+    return out
 
 
 def save_feedback(
