@@ -24,3 +24,16 @@ def test_drops_multi_word_names_and_possessives():
         "How is General Motors' and Target's EV plan?", drop={"General Motors", "Target"}
     )
     assert q == "plan"
+
+
+def test_glossary_adds_filing_terms_and_quotes_phrases():
+    glossary = {"shoplifting": ["theft", "organized retail crime"]}
+    q = keyword_query("Is shoplifting a risk?", glossary=glossary)
+    assert q == 'shoplifting or risk or theft or "organized retail crime"'
+
+
+def test_the_shipped_glossary_loads():
+    from secqa.retrieve import load_glossary
+
+    terms = load_glossary()
+    assert "shrink" in terms["shoplifting"] and all(isinstance(v, list) for v in terms.values())

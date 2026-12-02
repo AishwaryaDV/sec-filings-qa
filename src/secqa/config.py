@@ -27,6 +27,7 @@ class RetrievalConfig(BaseModel):
     max_evidence_tokens: int = 3000
     use_filters: bool = True
     per_company: bool = True
+    use_glossary: bool = True  # add config/glossary.yaml's filing terms to the keyword search
 
 
 class AppConfig(BaseModel):
