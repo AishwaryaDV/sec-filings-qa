@@ -48,6 +48,15 @@ sudo -u postgres pg_restore --no-owner --role=secqa -d secqa /tmp/secqa.dump
 sudo -u postgres psql -d secqa -c "SELECT count(*) FROM chunks"   # 2,900
 ```
 
+Then check it matches the source exactly (counts, every chunk hash, embedding model, pgvector
+0.8+, the vector index), from the development machine through an SSH tunnel:
+
+```bash
+ssh -N -L 5433:127.0.0.1:5432 <server> &
+python scripts/verify_restore.py postgresql://secqa:secqa@localhost:5440/secqa \
+    postgresql://secqa:<password>@localhost:5433/secqa        # "OK: identical"; size ~31 MB
+```
+
 ## 3. The app
 
 ```bash
