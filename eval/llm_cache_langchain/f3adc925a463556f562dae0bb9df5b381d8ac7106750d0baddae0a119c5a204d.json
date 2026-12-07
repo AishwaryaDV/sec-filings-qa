@@ -1,0 +1,12 @@
+{
+  "text": "Microsoft's revenue growth in fiscal year 2025 (compared to fiscal 2024) was driven by several key segments:\n\n- **Microsoft Cloud revenue** increased 23% to $168.9 billion [1]\n- **Microsoft 365 Commercial** products and cloud services revenue increased 14%, driven by Microsoft 365 Commercial cloud revenue growth of 15% [1]\n- **Microsoft 365 Consumer** products and cloud services revenue increased 11%, driven by Microsoft 365 Consumer cloud revenue growth of 11% [1]\n- **LinkedIn** revenue increased 9% [1]\n- **Dynamics** products and cloud services revenue increased 15%, driven by Dynamics 365 revenue growth of 19% [1]\n- **Server products and cloud services** revenue increased 23%, driven by **Azure and other cloud services revenue growth of 34%** [1]\n- **Windows OEM and Devices** revenue increased 3% [1]\n- **Xbox content and services** revenue increased 16% [1]\n- **Search and news advertising** revenue (excluding traffic acquisition costs) increased 20% [1]\n\nThe filing notes that Microsoft generates revenue \"by offering a wide range of cloud-based solutions, content, and other services to people and businesses; licensing and supporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices\" [1]. Azure and cloud services growth stand out as the largest contributors, with Azure's 34% growth being the strongest individual driver cited [1].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5146,
+    "output_tokens": 530
+  },
+  "latency_ms": 6389,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

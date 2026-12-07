@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"In Microsoft's fiscal year 2026 (year ended June 30, 2026), Azure and other cloud services revenue grew 41% compared with fiscal year 2025, driven by demand for services across the platform with continued growth across all workloads.\", \"citations\": [2, 3], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6678,
+    "output_tokens": 210
+  },
+  "latency_ms": 4251,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

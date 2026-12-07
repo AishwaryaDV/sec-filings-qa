@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Under Armour distributes the majority of its products to North American wholesale customers, as well as to its own Brand and Factory House retail stores and e-commerce channels, from distribution facilities that it leases and operates in Maryland and Tennessee [2][3]. In Canada, it distributes products through a third-party logistics provider [2][3]. In some instances, the company arranges for products to be shipped directly to customer-designated facilities from the factories that manufacture its products [2][3].\", \"citations\": [2, 3], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6599,
+    "output_tokens": 283
+  },
+  "latency_ms": 5238,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

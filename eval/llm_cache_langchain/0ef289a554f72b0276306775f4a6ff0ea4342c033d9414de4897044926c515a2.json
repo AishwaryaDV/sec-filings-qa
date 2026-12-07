@@ -1,0 +1,12 @@
+{
+  "text": "Based on NIKE's most recent 10-K (fiscal year ending May 31, 2026), most NIKE Brand footwear is manufactured in Vietnam, Indonesia, and China, which together accounted for approximately 95% of total footwear production: Vietnam ~52%, Indonesia ~27%, and China ~16% [2].\n\nFootwear production is handled by contract manufacturers rather than NIKE-owned factories — as of May 31, 2026, these contract manufacturers operated 95 finished goods footwear factories across 11 countries, with 15 contract manufacturers producing NIKE Brand footwear. Four of these contract manufacturers each accounted for more than 10% of footwear production, and together made up approximately 60% of total NIKE Brand footwear production [2].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5098,
+    "output_tokens": 259
+  },
+  "latency_ms": 5463,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

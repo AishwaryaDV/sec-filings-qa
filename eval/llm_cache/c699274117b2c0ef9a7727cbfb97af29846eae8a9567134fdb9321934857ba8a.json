@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Apple's Products gross margin percentage rose to 39.3% in fiscal 2026 from 36.8% in fiscal 2025. According to Apple's 10-K, this increase was \\\"primarily due to product mix and tariff refunds, partially offset by higher costs, including memory.\\\" [1]\", \"citations\": [1], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5639,
+    "output_tokens": 225
+  },
+  "latency_ms": 4490,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

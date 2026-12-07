@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Apple states that the principal competitive factors important to the Company include price, product and service features (including security features), relative price and performance, product and service quality and reliability, design and technology innovation, a strong third-party software and accessories ecosystem, marketing and distribution capability, service and support, corporate reputation, and the ability to effectively protect and enforce the Company's intellectual property rights [1][2]. Apple notes its ability to compete successfully depends heavily on the continuing and timely introduction of innovative new products, services and technologies, and that it designs and develops nearly the entire solution for its products, including hardware, operating system, software applications and related services [1][2]. The markets are described as highly competitive, with aggressive price competition, downward pressure on gross margins, continual improvement in product performance, price sensitivity, frequent introduction of new products/technologies (including AI), short product life cycles, evolving industry standards, and rapid adoption of technological advancements [2][4].\", \"citations\": [1, 2, 4], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5602,
+    "output_tokens": 455
+  },
+  "latency_ms": 7445,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

@@ -1,0 +1,12 @@
+{
+  "text": "Apple identifies the following as the principal competitive factors important to the Company:\n\n- Price\n- Product and service features (including security features)\n- Relative price and performance\n- Product and service quality and reliability\n- Design and technology innovation\n- A strong third-party software and accessories ecosystem\n- Marketing and distribution capability\n- Service and support\n- Corporate reputation\n- The ability to effectively protect and enforce the Company's intellectual property rights [2][4][6]\n\nApple also notes that success in competing depends heavily on \"ensuring the continuing and timely introduction of innovative new products, services and technologies,\" since it \"designs and develops nearly the entire solution for its products, including the hardware, operating system, numerous software applications and related services\" [2][4][6].\n\nIn its most recent filing (year ending Sep 26, 2026), Apple adds that it \"also competes with a number of companies in the development and deployment of artificial intelligence and has made significant investments in building artificial intelligence features and related infrastructure across its products and services\" [6].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4164,
+    "output_tokens": 330
+  },
+  "latency_ms": 6399,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}
