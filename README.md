@@ -5,10 +5,50 @@ answers that cite the company, fiscal year and report section, with a link to th
 sec.gov. Compare two companies side by side, and get a clear refusal when the filings cannot
 support an answer.
 
-> Work in progress. The build follows the milestones in `docs/PROJECT_B_BRIEF.txt`; choices the
-> brief leaves open are in [`DECISIONS.md`](DECISIONS.md), and what is reused from
-> [safe-db-mcp](https://github.com/AishwaryaDV/safe-db-mcp) is in
-> [`docs/from-project-a.md`](docs/from-project-a.md).
+> **Live demo:** _link added at deploy_ · Deploying: [`deploy/HANDOVER.md`](deploy/HANDOVER.md)
+
+![A comparison of Ford and GM on tariffs: what the app understood, a table with a cited cell per
+company, the calculator's working, the source panel open on the cited passage, then a refused
+investment question](docs/demo.gif)
+
+## Results at a glance
+
+Measured on 60 questions written from the filings and each checked by hand against them: 40 for
+tuning and 20 held back and run once at the end. Scored by code, not by a model.
+
+| | Tune (40) | Held back (20, run once) |
+|---|---|---|
+| Answer correctness | **0.91** (0.91 in all three recordings) | **0.75** |
+| Exact figures in numeric answers | 1.00 | 1.00 |
+| Refused, or answered, as it should be | 0.95 | 0.95 |
+| Search: the answering passage retrieved | 0.94 | 0.94 |
+| Search: passages from the right company and year | 1.00 | 1.00 |
+
+The gap between tune and held back is in comparisons (2 of 5 held back), written up in
+[failure 7](docs/failures.md). The same questions through a standard LangChain chain score 0.79 on
+tune and 0.75 held back, with 0.51 and 0.50 of its passages from the right company and year
+([comparison](#hand-built-vs-langchain)).
+
+## How it works
+
+```mermaid
+flowchart LR
+    Q[Question] --> U["Understand (plain code)<br/>companies, years, sections,<br/>refusals"]
+    U -- refused in code --> R[Refusal card]
+    U --> S["Search Postgres + pgvector<br/>per company and year:<br/>meaning + keywords (RRF)"]
+    S --> M["One model call<br/>evidence E1..En, JSON schema,<br/>calculate tool"]
+    M --> V{"Validate in code<br/>schema, citations,<br/>every figure"}
+    V -- fails twice --> N["'Not in the filings'"]
+    V -- passes --> A["Cited answer or<br/>comparison table"]
+    subgraph offline ["Offline, on the owner's machine"]
+      E["SEC EDGAR<br/>20 10-K filings"] --> P[Parse items] --> C["Chunk + embed<br/>2,900 passages"]
+    end
+    C --> S
+```
+
+Choices the brief left open are in [`DECISIONS.md`](DECISIONS.md); what is reused from
+[safe-db-mcp](https://github.com/AishwaryaDV/safe-db-mcp) is in
+[`docs/from-project-a.md`](docs/from-project-a.md).
 
 ## Quick start
 
@@ -128,24 +168,31 @@ evidence within 3,000 tokens.
 Results on the verified questions ([`docs/retrieval-results.md`](docs/retrieval-results.md),
 generated from the saved runs):
 
-| Setup (tune split, 34 questions) | Hit@5 | MRR | Right filing | Compare balance | Compare evenness |
+| Setup (tune split, 34 questions) | Hit@5 | Passage hit | MRR | Right filing | Compare balance |
 |---|---|---|---|---|---|
-| M4 plain search, no understanding | 0.88 | 0.62 | 0.46 | 0.70 | 0.31 |
-| Experiment 1: filters off | 0.88 | 0.58 | 0.39 | 0.90 | 0.42 |
-| Experiment 2: one combined search | 1.00 | 0.92 | 1.00 | 1.00 | 0.61 |
-| **Shipped: filters on, per-company search** | **1.00** | **0.93** | **1.00** | **1.00** | **0.78** |
+| M4 plain search, no understanding | 0.88 | 0.79 | 0.62 | 0.46 | 0.70 |
+| Experiment 1: filters off | 0.94 | 0.79 | 0.63 | 0.42 | 0.90 |
+| Experiment 2: one combined search | 1.00 | 0.94 | 0.94 | 1.00 | 1.00 |
+| Glossary off | 1.00 | 0.91 | 0.93 | 1.00 | 1.00 |
+| **Shipped: filters, per-company search, glossary** | **1.00** | **0.94** | **0.94** | **1.00** | **1.00** |
 
-On the 16 held-back questions, run once: the shipped setup scores Hit@5 0.94, right filing 1.00,
-compare balance 1.00; the combined search loses a company in one comparison (balance 0.80,
-evenness 0.27). Understanding got every refusal, company and filing right on all 60 questions.
-The one held-back miss is written up in [`docs/failures.md`](docs/failures.md).
+*Passage hit* is the strictest measure: the passage that answers the question is in the evidence,
+not just its section. A small [glossary](config/glossary.yaml) adds the filing's words for
+everyday ones ("shoplifting" also searches "theft" and "shrink"). A cross-encoder reranker was
+tried too: it ranked the right passage higher (MRR 0.98) but found nothing more, at 8 seconds a
+question on this hardware, so it ships switched off.
+
+On the 16 held-back questions, run once with the shipped settings: Hit@5 0.94, passage hit 0.94,
+right filing 1.00, compare balance 1.00; in the M6 experiments the combined search lost a company
+in one held-back comparison (balance 0.80). Understanding got every refusal, company and filing
+right on all 60 questions.
 
 The filters are the big win: right filing goes from about half to all, and the right section
-ranks first far more often (MRR 0.62 to 0.93). Per-company search matters for comparisons: with
+ranks first far more often (MRR 0.62 to 0.94). Per-company search matters for comparisons: with
 one combined search the busier company crowds out the other.
 
 CI runs these metrics on every push against a small fixture index
-([`eval/ci_fixture.py`](eval/ci_fixture.py): the 1,223 chunks the tune searches actually consider,
+([`eval/ci_fixture.py`](eval/ci_fixture.py): the 1,224 chunks the tune searches actually consider,
 which reproduces the full-index numbers exactly) and fails if Hit@5 drops more than 3 points
 below [`eval/retrieval_baseline.json`](eval/retrieval_baseline.json).
 
@@ -170,21 +217,22 @@ Nothing the model writes is trusted until code has checked it:
 On a failure the model gets one retry with the errors; a second failure becomes a "not in the
 filings" refusal. Refusal sentences are written in code, never by the model.
 
-Answer results on the 40 verified tune questions ([`docs/answer-results.md`](docs/answer-results.md),
+Answer results ([`docs/answer-results.md`](docs/answer-results.md); the tune answers are
 replayed from the committed cache, so CI re-scores them on every push with no model call):
 
-| Metric | Tune |
-|---|---|
-| Answer correctness (34 answerable) | 0.88 |
-| Numeric exact match (7) | 1.00 |
-| Refusal accuracy (all 40) | 0.93 |
-| Unsupported-number rate | 0.06 (both fixed by the retry) |
+| Metric | Tune (40) | Held back (20, run once) |
+|---|---|---|
+| Answer correctness | 0.91 | 0.75 |
+| Numeric exact match | 1.00 | 1.00 |
+| Refusal accuracy | 0.95 | 0.95 |
+| Answers that needed the retry for a figure | 0.03 | 0.06 |
 
-All four misses are questions where search found the right section but not the paragraph that
-answers it, so the model correctly said the answer was not there (or, for one comparison, missed
-the expected detail). The new *passage hit* metric measures this: 0.91 on tune, against 0.79 for
-the M4 plain search. The answers were recorded with the owner's Claude login (`claude_sdk`,
-testing only); production uses `anthropic_api` with Gemini as the fallback.
+The tune answers were recorded three times as separate model calls: correctness was 0.91 each
+time and 38 of 40 questions scored the same in all three
+([`docs/answer-variance.md`](docs/answer-variance.md)). The misses are mostly retrieval: the right
+section without the paragraph that answers it, so the model says the answer is not there rather
+than guess. Eval answers were recorded with the owner's Claude login (`claude_sdk`, testing only);
+production uses `anthropic_api`, checked with one live question per project before handover.
 
 ## Website and API
 
@@ -203,6 +251,109 @@ Questions refused in code and repeats of a stored answer are free and do not cou
 needs the model counts against a daily cap per visitor (20, by hashed IP, no cookies) and a
 global cap below the model budget; over a cap is an HTTP 429 that points at the examples.
 Answers and thumbs-up/down feedback are stored for review.
+
+## Hand-built vs LangChain
+
+As an experiment, the same Q&A was also built the standard LangChain way
+([`experiments/lc_compare/`](experiments/lc_compare/)): a PGVector store holding the same
+passages and embeddings, LangChain's BM25 + vector ensemble retriever, a prompt chain, and the same
+model through the same client. It has none of the question understanding, filters, per-company
+search or checks. It never serves users.
+
+| | Hand-built, tune | LangChain, tune | Hand-built, held back | LangChain, held back |
+|---|---|---|---|---|
+| Answer correctness | **0.91** | 0.79 | 0.75 | 0.75 |
+| Exact figures | **1.00** | 0.86 | **1.00** | 0.67 |
+| Refused, or answered, as it should be | **0.95** | 0.88 | 0.95 | 0.95 |
+| Passages from the right company and year | **1.00** | 0.51 | **1.00** | 0.50 |
+| Answering passage retrieved | **0.94** | 0.82 | **0.94** | 0.81 |
+| Tokens per answer | 9,877 | **5,101** | 9,138 | **5,211** |
+
+The hand-built version's gains come from reading the question first: half of LangChain's passages
+are from the wrong company or year, which costs it the figures. LangChain is cheaper per answer
+because it sends less evidence and checks nothing. Its refusals often decline and then answer
+anyway; they are counted as refusals when the first sentence declines. Full tables:
+[`docs/langchain-comparison.md`](docs/langchain-comparison.md).
+
+## MCP server
+
+`secqa-mcp` exposes the same search to Claude Desktop, Cursor or any MCP client over stdio, with
+three read-only tools: `list_companies`, `search_filings` (query, optional company, year, item,
+k up to 10) and `get_section` (one item of one filing, in order). No model call happens inside it;
+every passage comes back with its sec.gov link, and an unknown company, year or item is an error
+listing the valid values.
+
+Claude Desktop (`claude_desktop_config.json`) or Cursor (`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "sec-filings-qa": {
+      "command": "/path/to/sec-filings-qa/.venv/bin/secqa-mcp",
+      "env": { "DATABASE_URL": "postgresql://secqa:secqa@localhost:5440/secqa" }
+    }
+  }
+}
+```
+
+It needs the database from `make db-up` and `make ingest`. Five questions asked through a real
+client (Claude Code) are in [`docs/CLIENT_TEST.md`](docs/CLIENT_TEST.md): all five correct, with
+links, including a refusal for a company that is not indexed.
+
+## Failures, written up
+
+Seven are in [`docs/failures.md`](docs/failures.md), each with what happened, why and what changed.
+Five that shaped the system:
+
+1. **Right section, wrong paragraph.** "Is shoplifting a risk for Target?" found Target's risk
+   factors but not the passage on "shrink" and "theft"; the model correctly said the answer was
+   not there. The glossary fixed this one; "what company did Walmart buy" is still open.
+2. **The number check refused correct answers.** It read "December 31" as the figure 31 and did
+   not know a table's bare "4,235" was in millions. Fixing that moved numeric accuracy from 0.43
+   to 1.00 on the same model replies.
+3. **It would have accepted a figure 1,000 times too large.** The fix for (2) let a bare figure
+   stand for thousands, millions or billions; a review caught it, and a bare figure now takes only
+   its table's unit.
+4. **Replays failed on GitHub's machines.** The embedding model's last digits differ between ARM
+   and x86, two near-tied passages swapped, and the replayed prompt no longer matched. The eval now
+   uses saved query vectors.
+5. **Held-back comparisons: 2 of 5.** One company of a pair got the wrong passage, or the answer
+   left out the key figure. Reported as measured, not tuned on the held-back questions.
+
+## Running it locally, free
+
+`make demo` starts the API replaying the recorded answers, and `make web` the site, so the tune
+questions and the examples work with no API key and no model call. To answer new questions, set
+`LLM_BACKEND=anthropic_api` and `ANTHROPIC_API_KEY` in `.env` (or a Gemini key with
+`LLM_BACKEND=gemini`).
+
+## Costs, limits and deployment
+
+- **Model cost:** one answer is one or two calls to Claude Sonnet 5 at about 9,000 input tokens
+  (the evidence) and a few hundred out, about $0.02 to $0.04. A live comparison measured before
+  handover cost $0.038.
+- **Limits:** 20 questions per visitor per day (by hashed IP) and 150 in total, below the daily
+  model budget of 200 calls. Code refusals and repeated questions are free and do not count.
+  Questions are limited to 500 characters. The load test is in
+  [`docs/load-test.md`](docs/load-test.md).
+- **Everything else is free:** embeddings run locally on the CPU, and the data is a 31 MB Postgres
+  database.
+- **Deployment:** self-hosted on Ubuntu behind nginx, with systemd services and Postgres with
+  pgvector on the same server ([`deploy/README.md`](deploy/README.md),
+  [`deploy/HANDOVER.md`](deploy/HANDOVER.md)).
+
+## Privacy
+
+No accounts and no cookies. The daily cap stores a short hash of the visitor's IP address, never
+the address, and keeps it for two days. Questions, answers and optional thumbs-up/down feedback
+are stored to review quality. Nothing is sent anywhere except the question and its evidence to the
+model provider.
+
+## Not financial advice
+
+The answers summarise what companies wrote in their public SEC filings. They are not investment
+advice, and the app refuses to give any, or to predict results. Always read the filing itself:
+every answer links to it.
 
 ## Licence
 
