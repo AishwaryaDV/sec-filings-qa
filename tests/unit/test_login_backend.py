@@ -65,3 +65,9 @@ def test_without_tools_the_schema_is_used_directly(monkeypatch):
     monkeypatch.setattr(ClaudeLoginBackend, "_query", fake_query({"answer": "x"}))
     text, calls, _ = ClaudeLoginBackend().generate("m", [], None, SCHEMA, 0)
     assert text == '{"answer": "x"}' and ClaudeLoginBackend._query.seen[1] == SCHEMA
+
+
+async def test_works_when_called_from_inside_a_running_event_loop(monkeypatch):
+    monkeypatch.setattr(ClaudeLoginBackend, "_query", fake_query({"answer": "x"}))
+    text, _, _ = ClaudeLoginBackend().generate("m", [], None, SCHEMA, 0)  # loop is running here
+    assert text == '{"answer": "x"}'
