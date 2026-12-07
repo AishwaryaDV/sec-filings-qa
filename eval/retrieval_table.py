@@ -19,7 +19,13 @@ SETUPS = [
     ("plain", "config.yaml", "M4 plain search (no understanding)"),
     ("pipeline", "eval/configs/filters_off.yaml", "Experiment 1: filters off"),
     ("pipeline", "eval/configs/combined.yaml", "Experiment 2: one combined search"),
-    ("pipeline", "config.yaml", "Shipped: filters on, per-company search"),
+    ("pipeline", "eval/configs/no_glossary.yaml", "Glossary off"),
+    (
+        "pipeline",
+        "eval/configs/rerank.yaml",
+        "Plus a cross-encoder reranker (not shipped: 8 s/question)",
+    ),
+    ("pipeline", "config.yaml", "Shipped: filters, per-company search, glossary"),
 ]
 
 

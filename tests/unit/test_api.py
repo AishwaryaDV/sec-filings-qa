@@ -73,3 +73,26 @@ def test_cors_allows_a_configured_origin(monkeypatch):
 def test_sse_format():
     assert api.sse("final", {"a": 1}) == 'event: final\ndata: {"a": 1}\n\n'
     assert json.loads(api.sse("x", {"b": [1]}).split("data: ")[1]) == {"b": [1]}
+
+
+def test_services_load_the_embedder_once_under_concurrency(monkeypatch):
+    import threading
+    import time
+
+    from secqa import embed
+
+    made = []
+
+    class Slow:
+        def __init__(self):
+            time.sleep(0.05)
+            made.append(self)
+
+    monkeypatch.setattr(embed, "Embedder", Slow)
+    services = api.Services(settings())
+    threads = [threading.Thread(target=lambda: services.embedder) for _ in range(8)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert len(made) == 1

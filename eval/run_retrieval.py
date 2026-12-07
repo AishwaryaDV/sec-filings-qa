@@ -107,9 +107,13 @@ def aggregate(records: list[dict[str, Any]]) -> dict[str, Any]:
 def plain_searcher(conn, embedder, cfg):
     """M4 baseline: one search over all companies, no filters."""
     from secqa import retrieve
+    from secqa.config import RetrievalConfig
 
     def search(q: Question) -> tuple[list[tuple[str, int, str]], dict[str, Any]]:
-        found = retrieve.search(conn, embedder.embed_query(q.question), q.question, k=TOP_K)
+        m4 = RetrievalConfig(use_glossary=False)  # as built in M4, before the glossary
+        found = retrieve.search(
+            conn, embedder.embed_query(q.question), q.question, k=TOP_K, settings=m4
+        )
         return [(e.ticker, e.fiscal_year, e.item) for e in found], {
             "texts": [e.text for e in found]
         }

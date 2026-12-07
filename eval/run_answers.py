@@ -30,6 +30,15 @@ from eval.score import aggregate, score_answer
 EVAL_DIR = Path(__file__).resolve().parent
 RESULTS_DIR = EVAL_DIR / "results"
 CACHE_DIR = EVAL_DIR / "llm_cache"
+TRIALS_DIR = EVAL_DIR / "llm_cache_trials"  # repeat recordings, to measure run-to-run variation
+
+
+def cache_dir(trial: int) -> Path:
+    """Trial 1 is the gated baseline cache; trials 2+ each get their own, so each is a fresh
+    model reply rather than a cache hit."""
+    return CACHE_DIR if trial == 1 else TRIALS_DIR / f"trial{trial}"
+
+
 BASELINE_PATH = EVAL_DIR / "baseline.json"
 REGRESSION_TOLERANCE = 0.03
 GATED = ("answer_correctness", "refusal_accuracy")
@@ -42,7 +51,9 @@ def _git_sha() -> str:
         return "unknown"
 
 
-def run(split: str, mode: str, backend: str | None, force: bool, run_id: str) -> dict[str, Any]:
+def run(
+    split: str, mode: str, backend: str | None, force: bool, run_id: str, trial: int = 1
+) -> dict[str, Any]:
     from eval.query_vectors import SavedQueryEmbedder
     from secqa import answer, store
     from secqa.config import Settings
@@ -54,7 +65,7 @@ def run(split: str, mode: str, backend: str | None, force: bool, run_id: str) ->
     if backend:
         overrides["llm_backend"] = backend
     settings = Settings(**overrides)
-    llm = LLMClient(settings, cache_dir=CACHE_DIR, run_id=run_id)
+    llm = LLMClient(settings, cache_dir=cache_dir(trial), run_id=run_id)
     cfg = load_retrieval_settings(None)
     questions = [q for q in load_questions() if q.split == split and q.verified]
     if mode != "replay":
@@ -100,6 +111,7 @@ def run(split: str, mode: str, backend: str | None, force: bool, run_id: str) ->
         "run_id": run_id,
         "split": split,
         "mode": mode,
+        "trial": trial,
         "models": models,
         "prompt_hash": answer.prompt_hash(),
         "retrieval_settings": cfg.model_dump(),
@@ -117,12 +129,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--mode", choices=["live", "record", "replay"], default="replay")
     parser.add_argument("--backend", choices=["claude_sdk", "anthropic_api", "gemini"])
     parser.add_argument("--force", action="store_true", help="run even if over today's budget")
+    parser.add_argument("--trial", type=int, default=1, help="repeat recording number (1 = gated)")
     parser.add_argument("--write-baseline", action="store_true")
     parser.add_argument("--gate", action="store_true")
     args = parser.parse_args(argv)
 
-    run_id = f"answers-{args.split}-{args.mode}-{datetime.now(UTC):%Y%m%dT%H%M%S}"
-    result = run(args.split, args.mode, args.backend, args.force, run_id)
+    if args.trial > 1 and (args.write_baseline or args.gate):
+        raise SystemExit("the baseline and gate use trial 1")
+    trial_tag = f"-t{args.trial}" if args.trial > 1 else ""
+    run_id = f"answers-{args.split}-{args.mode}{trial_tag}-{datetime.now(UTC):%Y%m%dT%H%M%S}"
+    result = run(args.split, args.mode, args.backend, args.force, run_id, args.trial)
     m = result["metrics"]
     print(f"answers {args.split} ({args.mode}), {m['questions']} verified questions:")
     print(

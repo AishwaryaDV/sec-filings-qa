@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Yes. According to PepsiCo's 10-K (year ending Dec 27, 2025), PepsiCo is party to several lawsuits asserting claims for public nuisance and deceptive acts or practices resulting in plastic pollution. These include: the NYS Matter, in which the New York Attorney General sued PepsiCo, Inc., Frito-Lay, Inc. and Frito-Lay North America, Inc.\\u2014the trial court granted PepsiCo's motion to dismiss the complaint in its entirety, and the plaintiff has appealed; the Baltimore Matter, in which the Mayor and City Council of Baltimore sued PepsiCo and related entities\\u2014the court dismissed with prejudice all claims except public nuisance, which is stayed pending unrelated Maryland Supreme Court cases; the Los Angeles Matter, in which Los Angeles County sued PepsiCo, Inc., Pepsi Bottling Ventures LLC and two other unrelated parties\\u2014Pepsi Bottling Ventures LLC was later dismissed from the suit; and the USVI Matter, in which the U.S. Virgin Islands sued PepsiCo, Inc., PepsiCo Caribbean, Inc. and two other unrelated parties, with a motion to remand the case to Superior Court currently pending. PepsiCo states these lawsuits do not specify the amount of damages sought and that it believes it has strong defenses to each claim, and management believes the final outcome will not have a material adverse effect on its financial condition, results of operations or cash flows.\", \"citations\": [1, 2], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6815,
+    "output_tokens": 778
+  },
+  "latency_ms": 9563,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

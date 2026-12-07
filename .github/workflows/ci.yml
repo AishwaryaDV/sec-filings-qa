@@ -42,22 +42,24 @@ jobs:
           ruff check .
           ruff format --check .
 
-      # CI=true is set by GitHub, so database tests fail instead of skipping if Postgres is down.
-      - name: Test (everything except live_llm)
-        run: pytest -m "not live_llm"
 
-      # Retrieval metrics on every push: the small fixture index (eval/ci_fixture.py) gives the
-      # same numbers as the full index, so the gate is the committed retrieval_baseline.json.
       - name: Cache the embedding model
         uses: actions/cache@v4
         with:
           path: data/models
           key: fastembed-bge-small-en-v1.5-${{ hashFiles('pyproject.toml') }}
 
+      # The small fixture index (eval/ci_fixture.py): the MCP tests search it, and it gives the
+      # same retrieval numbers as the full index, so the gate is retrieval_baseline.json.
+      - name: Load the fixture index
+        run: python -m eval.ci_fixture load --force  # CI's throwaway database
+
+      # CI=true is set by GitHub, so database tests fail instead of skipping if Postgres is down.
+      - name: Test (everything except live_llm)
+        run: pytest -m "not live_llm"
+
       - name: Retrieval gate (fails on a Hit@5 drop of more than 3 points)
-        run: |
-          python -m eval.ci_fixture load --force  # CI's throwaway database
-          python -m eval.run_retrieval --split tune --gate
+        run: python -m eval.run_retrieval --split tune --gate
 
       # Answer metrics in replay mode from the committed cache (eval/llm_cache/): no model call.
       # A cache miss fails and says to re-record; a 3-point drop below eval/baseline.json fails.

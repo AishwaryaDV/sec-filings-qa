@@ -1,0 +1,12 @@
+{
+  "text": "In Walmart's latest fiscal year (fiscal 2026, ending January 31, 2026), total revenues increased by $32.2 billion, or 4.7%, compared to the previous fiscal year [3]. This growth brought total revenues to $713.2 billion for fiscal 2026 [2].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4736,
+    "output_tokens": 100
+  },
+  "latency_ms": 4099,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

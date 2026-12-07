@@ -18,9 +18,12 @@ M4 baseline); ``per_company: false`` is one search over all targets together.
 from __future__ import annotations
 
 import re
+from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 import psycopg
+import yaml
 from pydantic import BaseModel
 
 from secqa.companies import load_companies
@@ -51,18 +54,36 @@ class Evidence(BaseModel):
     token_count: int
 
 
-def keyword_query(question: str, drop: set[str] | None = None) -> str:
+GLOSSARY_PATH = Path(__file__).resolve().parents[2] / "config" / "glossary.yaml"
+
+
+@lru_cache(maxsize=1)
+def load_glossary(path: Path = GLOSSARY_PATH) -> dict[str, list[str]]:
+    """Everyday word -> filing terms (config/glossary.yaml)."""
+    if not path.exists():
+        return {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return {k.lower(): list(v) for k, v in (data.get("terms") or {}).items()}
+
+
+def keyword_query(
+    question: str, drop: set[str] | None = None, glossary: dict[str, list[str]] | None = None
+) -> str:
     """Content words joined with "or", for websearch_to_tsquery.
 
     websearch_to_tsquery joins plain words with AND, so a whole question would match almost
     nothing; OR keeps any chunk that shares a content word, and ts_rank_cd ranks the rest.
     ``drop`` removes more words, such as the company names (every chunk of a filing names its
-    company, so they rank nothing).
+    company, so they rank nothing). ``glossary`` adds the filing's terms for everyday words
+    ("shoplifting" -> "theft", "shrink"); a multi-word term is searched as a phrase.
     """
     drop = {w.lower() for phrase in (drop or set()) for w in re.findall(r"[\w'-]+", phrase)}
     words = re.findall(r"[a-z0-9][a-z0-9'-]*", question.lower())
     words = [w.removesuffix("'s").rstrip("'") for w in words]  # "target's", "motors'"
     kept = [w for w in words if w not in STOP_WORDS and w not in drop and len(w) > 2]
+    for w in list(kept):
+        for term in (glossary or {}).get(w, []):
+            kept.append(f'"{term}"' if " " in term else term)
     return " or ".join(dict.fromkeys(kept))  # de-duplicated, order kept
 
 
@@ -122,7 +143,10 @@ def search(
         HYBRID_SQL,
         {
             "qvec": np.asarray(query_vector, dtype=np.float32),
-            "qtext": keyword_query(question, drop_words) or question,
+            "qtext": keyword_query(
+                question, drop_words, load_glossary() if cfg.use_glossary else None
+            )
+            or question,
             "tickers": [t for t, _ in targets] if targets else None,
             "years": [y for _, y in targets] if targets else None,
             "items": items or None,
@@ -169,21 +193,26 @@ def retrieve(
         named = [c for c in load_companies() if c.ticker in query.companies]
         drop_words = {n for c in named for n in [c.ticker, *c.aliases]}
     common = dict(settings=cfg, drop_words=drop_words)
+    fetch = (lambda k: max(k, cfg.rerank_candidates)) if cfg.rerank else (lambda k: k)
+
+    def top(hits: list[Evidence], k: int) -> list[Evidence]:
+        return rerank(question, hits, cfg.rerank_model)[:k] if cfg.rerank else hits[:k]
 
     if not cfg.use_filters or not targets:
         k = cfg.k_per_company * max(len(targets), 2) if len(targets) > 1 else cfg.k_single
-        found = search(conn, query_vector, question, k=k, **common)
+        found = top(search(conn, query_vector, question, k=fetch(k), **common), k)
         return Retrieval(evidence=_fit(found, [], cfg.max_evidence_tokens), notes=notes)
 
     def filtered(scope: list[tuple[str, int]], k: int) -> list[Evidence]:
         if query.items:
             hits = search(
-                conn, query_vector, question, targets=scope, items=query.items, k=k, **common
-            )
+                conn, query_vector, question, targets=scope, items=query.items, k=fetch(k),
+                **common,
+            )  # fmt: skip
             if len(hits) >= cfg.relax_below:
-                return hits
+                return top(hits, k)
             notes.append(f"Item filter relaxed for {', '.join(f'{t} FY{y}' for t, y in scope)}")
-        return search(conn, query_vector, question, targets=scope, k=k, **common)
+        return top(search(conn, query_vector, question, targets=scope, k=fetch(k), **common), k)
 
     if len(targets) == 1:
         found = filtered(targets, cfg.k_single)
@@ -193,6 +222,27 @@ def retrieve(
         found = filtered(targets, cfg.k_per_company * len(targets))
     found.sort(key=lambda e: (-e.score, e.chunk_id))
     return Retrieval(evidence=_fit(found, targets, cfg.max_evidence_tokens), notes=notes)
+
+
+@lru_cache(maxsize=2)
+def _cross_encoder(model: str):
+    from fastembed.rerank.cross_encoder import TextCrossEncoder  # lazy: slow import
+
+    from secqa.embed import CACHE_DIR
+
+    return TextCrossEncoder(model, cache_dir=str(CACHE_DIR))
+
+
+def rerank(question: str, hits: list[Evidence], model: str) -> list[Evidence]:
+    """Re-order search results with a cross-encoder, which reads the question and each passage
+    together (better at "shoplifting" vs "theft" than comparing two separate embeddings). Each
+    result's score becomes the cross-encoder's, so results from several searches stay comparable.
+    """
+    if not hits:
+        return hits
+    scores = list(_cross_encoder(model).rerank(question, [h.text for h in hits]))
+    rescored = [h.model_copy(update={"score": float(s)}) for h, s in zip(hits, scores, strict=True)]
+    return sorted(rescored, key=lambda e: (-e.score, e.chunk_id))
 
 
 def _fit(found: list[Evidence], targets: list[tuple[str, int]], budget: int) -> list[Evidence]:

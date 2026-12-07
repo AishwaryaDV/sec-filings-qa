@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Target discloses two purported federal securities law class actions filed on January 31, 2025, and February 20, 2025, in the U.S. District Court for the Middle District of Florida, naming Target Corporation and members of its Board of Directors as defendants. The complaints allege violations of Sections 10(b), 14(a), and 20(a) of the Securities Exchange Act of 1934 and Rules 10b-5 and 14a-9, relating to prior disclosures about risks tied to Target's environmental, social, and governance initiatives (including diversity, equity, and inclusion) and the 2023 Pride Month merchandise collection, and oversight of those risks. One plaintiff seeks to represent shareholders who bought Target stock between August 26, 2022, and November 19, 2024, and the other seeks to represent shareholders who bought stock between March 9, 2022, and August 16, 2023; both cases are marked as related to a prior individual federal securities action in which a motion to dismiss was denied. The two actions were consolidated on July 24, 2025, and on November 14, 2025 the Middle District of Florida transferred the consolidated proceedings to the U.S. District Court for the District of Minnesota. Plaintiffs seek damages and other relief, including attorneys' fees, alleging the defendants misled investors and that the conduct affected Target's stock value; Target states it intends to vigorously defend these lawsuits.\", \"citations\": [2], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5104,
+    "output_tokens": 590
+  },
+  "latency_ms": 7027,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

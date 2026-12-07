@@ -11,10 +11,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
+TRIAL = re.compile(r"-t\d+-")  # repeat recordings are compared by eval/variance.py instead
 OUT = Path(__file__).resolve().parents[1] / "docs" / "answer-results.md"
 ROWS = [
     ("Questions", lambda m: str(m["questions"])),
@@ -62,7 +64,9 @@ def table(runs: list[dict]) -> str:
 def latest() -> list[Path]:
     picked = []
     for split in ("tune", "holdout"):
-        runs = sorted(RESULTS_DIR.glob(f"answers-{split}-*"))
+        runs = [
+            r for r in sorted(RESULTS_DIR.glob(f"answers-{split}-*")) if not TRIAL.search(r.name)
+        ]
         if runs:
             picked.append(runs[-1])
     return picked

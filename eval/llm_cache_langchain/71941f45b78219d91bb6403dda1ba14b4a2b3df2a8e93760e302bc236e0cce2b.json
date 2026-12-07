@@ -1,0 +1,12 @@
+{
+  "text": "Yes, both companies identify weight-loss drugs as a potential risk factor that could reduce demand for their products.\n\n**Coca-Cola:** In its 10-K risk factors, Coca-Cola cites \"the effects or perceived effects of the usage of weight-loss drugs on consumption patterns\" as one of several health-related concerns that \"may reduce demand for, or increase the cost of, our sweetened beverages, which could adversely affect our profitability\" [1][2]. This language appears consistently in both the year ending Dec 31, 2024 and Dec 31, 2025 filings [1][2].\n\n**PepsiCo:** PepsiCo similarly lists \"increasing use of weight-loss drugs\" as a factor affecting \"diet\" and consumer behavior/eating habits, which in turn influences demand for its products [3][4][5][6]. This appears in its 10-K filings for fiscal years ending Dec 28, 2024 and Dec 27, 2025 [3][4][5][6].\n\nNotably, PepsiCo's 2025 filing [4][5] is more specific than its 2024 filing [3][6], explicitly naming \"**GLP-1 medications**\" as the type of weight-loss drug of concern, whereas the 2024 filing only referenced \"weight-loss drugs\" generically.\n\nBoth companies frame this within broader risk-factor disclosures about shifting consumer preferences rather than as a definitive statement of current financial impact—it's presented as a potential risk, not a certainty.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4684,
+    "output_tokens": 490
+  },
+  "latency_ms": 6794,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

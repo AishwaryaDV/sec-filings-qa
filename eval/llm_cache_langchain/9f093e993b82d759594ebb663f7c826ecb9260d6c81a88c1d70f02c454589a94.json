@@ -1,0 +1,12 @@
+{
+  "text": "Based on Target Corporation's 10-K filings, Target is facing securities class action lawsuits related to its ESG/DEI disclosures:\n\n**Two purported federal securities law class actions** were filed against Target Corporation and members of its Board of Directors on **January 31, 2025, and February 20, 2025**, in the United States District Court for the Middle District of Florida [2][4].\n\n**Key details:**\n- The complaints allege violations of **Sections 10(b), 14(a), and 20(a)** of the Securities Exchange Act of 1934, as well as **Rules 10b-5 and 14a-9** [2][4].\n- The allegations relate to \"certain prior disclosures of Target about risks related to its environmental, social, and governance initiatives (including with respect to diversity, equity, and inclusion) and oversight of those risks,\" including Target's **2023 Pride Month merchandise collection** [2][4].\n- One plaintiff seeks to represent a class of shareholders who purchased Target common stock between **August 26, 2022, and November 19, 2024**, while the other seeks to represent a class for the period **March 9, 2022, to August 16, 2023** [2][4].\n- Plaintiffs allege that Target's conduct \"misled investors\" and \"affected the value of Target common stock,\" and they are seeking damages and other relief, including attorneys' fees [2][4].\n- Both cases were marked as related to a previously filed individual federal securities action in which the court had denied a motion to dismiss [2][4].\n\n**Procedural updates** (per the more recent filing [2]):\n- The two actions were **consolidated on July 24, 2025**.\n- On **November 14, 2025**, the case was **transferred from the Middle District of Florida to the U.S. District Court for the District of Minnesota**.\n\nTarget has stated that it **\"intends to vigorously defend these lawsuits\"** [2][4].\n\n**Note on a separate, now-resolved matter:** A different federal securities class action (unrelated to ESG/DEI, concerning prior disclosures about Target's \"business model, strategy, and inventory\") was **dismissed on November 15, 2024** by the U.S. District Court for the District of Minnesota [4].\n\nThe filings provided do not contain further details on the current status or outcome of the consolidated case following its transfer to Minnesota.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4323,
+    "output_tokens": 758
+  },
+  "latency_ms": 9589,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

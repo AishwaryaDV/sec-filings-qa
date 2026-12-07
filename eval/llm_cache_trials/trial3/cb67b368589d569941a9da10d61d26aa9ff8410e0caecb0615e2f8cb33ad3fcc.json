@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"In fiscal 2026 (year ended January 31, 2026), Walmart's total revenues increased $32.2 billion, or 4.7%, compared to the previous fiscal year. This growth was primarily driven by a $31.9 billion, or 4.7%, increase in net sales, reflecting strong comparable sales across U.S. segments and international markets, with growth driven by increases in average ticket and transactions as well as unit volumes.\", \"citations\": [1, 5], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6375,
+    "output_tokens": 272
+  },
+  "latency_ms": 4825,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

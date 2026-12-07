@@ -1,0 +1,12 @@
+{
+  "text": "In the United States, the principal nutritive sweetener Coca-Cola uses is HFCS (high fructose corn syrup), which is \"nutritionally equivalent to sugar\" [1][2]. HFCS is \"available from numerous domestic sources and has historically been subject to fluctuations in its market price\" [1][2].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4826,
+    "output_tokens": 105
+  },
+  "latency_ms": 3947,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

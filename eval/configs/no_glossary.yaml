@@ -1,0 +1,3 @@
+# Experiment: the glossary off (keyword search uses only the question's own words).
+retrieval:
+  use_glossary: false

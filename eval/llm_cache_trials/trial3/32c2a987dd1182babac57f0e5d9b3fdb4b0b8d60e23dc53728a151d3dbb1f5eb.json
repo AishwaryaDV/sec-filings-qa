@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": false, \"answer\": \"The provided evidence from Walmart's fiscal 2025 10-K (Item 7, MD&A) does not mention any specific company acquisition or its purchase price during fiscal 2025.\", \"citations\": [], \"refusal_reason\": \"not_in_filings\"}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 16820,
+    "output_tokens": 339
+  },
+  "latency_ms": 7401,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

@@ -1,0 +1,12 @@
+{
+  "text": "Yes. Target's filings identify inventory \"shrink\" — which it explicitly defines as including theft, among other causes — as a risk factor:\n\n- In the 10-K for the year ending Jan 31 2026: \"We have historically experienced loss of inventory (also called shrink) due to damage, theft (including from organized retail crime), and other causes. To protect against rising inventory shrink, we have taken, and may continue to take, certain operational and strategic actions that could adversely affect our reputation, guest experience, and results of operations. In addition, sustained high rates of inventory shrink at certain stores have contributed, and may continue to contribute, to the closure of certain stores and the impairment of long-term assets.\" [4]\n\n- The prior year's 10-K (year ending Feb 1 2025) contains nearly identical language and adds that shrink levels have been elevated: \"In recent years, we have experienced elevated levels of inventory shrink relative to historical levels, which have adversely affected, and could continue to adversely affect, our results of operations and financial condition.\" [6]\n\nSo while the filings don't use the word \"shoplifting\" specifically, they do call out \"theft (including from organized retail crime)\" as a component of the shrink risk they manage [4][6].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 3753,
+    "output_tokens": 399
+  },
+  "latency_ms": 6481,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

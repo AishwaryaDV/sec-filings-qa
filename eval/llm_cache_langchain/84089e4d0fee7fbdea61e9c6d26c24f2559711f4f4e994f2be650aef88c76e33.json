@@ -1,0 +1,12 @@
+{
+  "text": "Target's comparable sales change was (2.6) percent for fiscal year 2025 (the year ended January 2026), compared to 0.1 percent in fiscal 2024 and (3.7) percent in fiscal 2023 [6].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4544,
+    "output_tokens": 78
+  },
+  "latency_ms": 3731,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

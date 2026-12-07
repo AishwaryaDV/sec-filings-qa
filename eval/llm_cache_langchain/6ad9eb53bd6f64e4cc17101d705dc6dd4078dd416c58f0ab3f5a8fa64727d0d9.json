@@ -1,0 +1,12 @@
+{
+  "text": "The filings provided do not contain it. The context I have consists of excerpts from Microsoft Corporation and Ford Motor Company 10-K filings only — there is no Amazon 10-K data available to me.\n\nIf you'd like, I can share what the Microsoft filings say about its own revenue growth instead, for example [2] or [6].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4881,
+    "output_tokens": 107
+  },
+  "latency_ms": 4195,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

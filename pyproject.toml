@@ -25,7 +25,11 @@ dependencies = [
     "beautifulsoup4>=4.12",
     "lxml>=5.0",
     "fastembed>=0.9",
+    "mcp>=2.3.0",
 ]
+
+[project.scripts]
+secqa-mcp = "secqa.mcp_server:main"
 
 [project.optional-dependencies]
 dev = [
@@ -37,6 +41,13 @@ dev = [
 ]
 # Recording eval answers with a local Claude login (LLM_BACKEND=claude_sdk); never in production.
 record = ["claude-agent-sdk>=0.2"]
+# The LangChain comparison (experiments/lc_compare/); never part of the product.
+langchain = [
+    "langchain-core>=1.0",
+    "langchain-community>=0.4",
+    "langchain-postgres>=0.0.19",
+    "rank-bm25>=0.2",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/secqa"]

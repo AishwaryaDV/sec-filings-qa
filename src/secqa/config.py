@@ -27,6 +27,10 @@ class RetrievalConfig(BaseModel):
     max_evidence_tokens: int = 3000
     use_filters: bool = True
     per_company: bool = True
+    use_glossary: bool = True  # add config/glossary.yaml's filing terms to the keyword search
+    rerank: bool = False  # re-order each search's candidates with a cross-encoder
+    rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
+    rerank_candidates: int = 20  # how many hybrid results per search the reranker reads
 
 
 class AppConfig(BaseModel):

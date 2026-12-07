@@ -1,0 +1,20 @@
+# Next.js site (/). Build once with `npm run build`, then this serves it. Copy to
+# /etc/systemd/system/, then: systemctl daemon-reload && systemctl enable --now sec-filings-qa-web
+[Unit]
+Description=sec-filings-qa website (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=secqa
+WorkingDirectory=/opt/sec-filings-qa/web
+Environment=NODE_ENV=production
+Environment=PORT=3100
+# NEXT_PUBLIC_API_URL is baked in at build time; it is empty because nginx serves the site and
+# the API on one domain (the browser calls /api/... on the same origin).
+ExecStart=/usr/bin/npm run start -- -p 3100
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
