@@ -1,0 +1,12 @@
+{
+  "text": "According to Apple's 10-K for the fiscal year ending Sep 26 2026, Products gross margin and gross margin percentage increased during 2026 compared to 2025 \"primarily due to product mix and tariff refunds, partially offset by higher costs, including memory.\" [2]\n\nFor reference, the Products gross margin percentage rose to 39.3% in 2026 from 36.8% in 2025 [2].\n\n(Note: If you were instead asking about the prior year — fiscal 2025 vs. 2024 — the filings state that \"Products gross margin increased during 2025 compared to 2024 primarily due to favorable costs and a different mix of products, partially offset by tariff costs,\" though the gross margin *percentage* actually decreased that year due to product mix and tariff costs [1]. Let me know if you meant that period instead.)",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4897,
+    "output_tokens": 431
+  },
+  "latency_ms": 6584,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

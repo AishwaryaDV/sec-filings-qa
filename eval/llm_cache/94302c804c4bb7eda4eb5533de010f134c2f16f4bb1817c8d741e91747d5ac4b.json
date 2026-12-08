@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Microsoft's fiscal 2025 revenue increased $36.6 billion, or 15%, with growth across each of its segments [6]. The largest driver was Intelligent Cloud, where revenue rose $18.8 billion (21%), fueled by Server products and cloud services growth of 23%, driven in turn by Azure and other cloud services revenue growth of 34% on strong demand [3][6]. Productivity and Business Processes revenue grew $14.0 billion (13%), led by Microsoft 365 Commercial cloud revenue growth of 15% (seat growth of 6% plus higher revenue per user), along with Dynamics 365 growth of 19% and LinkedIn growth of 9% [2]. More Personal Computing revenue increased $3.8 billion (7%), driven by Gaming \\u2014 particularly Xbox content and services growth of 16%, helped by the Activision Blizzard acquisition and Xbox Game Pass \\u2014 and by Search and news advertising revenue (ex TAC) growth of 20% [3][1]. Overall, Microsoft Cloud revenue increased 23% to $168.9 billion, underscoring cloud and AI demand as the central growth engine [1].\", \"citations\": [1, 2, 3, 6], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6846,
+    "output_tokens": 544
+  },
+  "latency_ms": 7512,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

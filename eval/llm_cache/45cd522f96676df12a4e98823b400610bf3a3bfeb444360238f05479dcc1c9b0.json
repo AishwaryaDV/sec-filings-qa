@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Nike's footwear is made almost entirely outside the United States by independent contract manufacturers, which as of May 31, 2026 operated 95 finished goods footwear factories across 11 countries [2][4]. For fiscal 2026, Vietnam was by far the largest source, manufacturing approximately 52% of total NIKE Brand footwear, followed by Indonesia at approximately 27% and China at approximately 16% [2][4]. Four footwear contract manufacturers each accounted for more than 10% of footwear production, together making up about 60% of NIKE Brand footwear production [2].\", \"citations\": [2, 4], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 16406,
+    "output_tokens": 644
+  },
+  "latency_ms": 11848,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

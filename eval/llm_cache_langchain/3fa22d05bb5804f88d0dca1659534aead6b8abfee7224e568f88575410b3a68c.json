@@ -1,0 +1,12 @@
+{
+  "text": "Based on Ford's SEC filings, the Model e segment (Ford's electric vehicle business) performed poorly in 2024, with notable differences depending on which filing is referenced:\n\n**Wholesales and Revenue:**\n- Wholesales decreased 9% from the prior year, \"reflecting lower Mustang Mach-E and F-150 Lightning wholesales due to competitive market conditions, offset partially by the introduction of the Explorer BEV and Capri in Europe\" [3]\n- Full year 2024 revenue decreased 35%, \"driven primarily by lower net pricing and lower wholesales\" [3]\n\n**EBIT (Earnings Before Interest and Taxes):**\nThere are two slightly different figures reported across filings:\n- The 2024 10-K (for fiscal year 2024) states: \"Ford Model e's 2024 full year EBIT loss was $5,076 million, a $375 million higher loss than a year ago, with an EBIT margin of negative 131.8%\" [3]\n- The 2025 10-K (which also reports on 2024 figures for comparison) states: \"Ford Model e's 2024 full year EBIT loss was $5,105 million, a $327 million higher loss than in 2023, with an EBIT margin of negative 132.3%\" [5]\n\n**Drivers of the loss:**\nBoth filings attribute the lower EBIT primarily to \"lower net pricing due to industrywide competitive pressures, offset partially by lower costs (including battery-related raw material costs as well as other material costs and lower engineering and warranty expense)\" [3][5]\n\nIn summary, Model e posted a significant operating loss in 2024 (roughly $5.1 billion), with declining wholesale volumes and revenue, driven by competitive pricing pressure in the EV market, though partially offset by lower material and other costs.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4840,
+    "output_tokens": 600
+  },
+  "latency_ms": 7805,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

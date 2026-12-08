@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"Yes. Ford explicitly flags this as a risk, stating that the vast majority of its U.S. and Canadian manufacturing hourly employees are represented by unions (e.g., the UAW and Unifor) and covered by collective bargaining agreements that guarantee wage and benefit levels and have 'resulted in significant cost increases.' Ford notes that 'some of our competitors do not have such collective bargaining agreements and are not subject to the same constraints,' and warns that if it cannot offset these costs, it could have a significant adverse effect on the business. It also notes union/government-council agreements in the U.S., Canada, Europe, and other regions may restrict its ability to close plants or divest businesses, or increase the cost of doing so.\", \"citations\": [1, 2], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 15539,
+    "output_tokens": 718
+  },
+  "latency_ms": 10015,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

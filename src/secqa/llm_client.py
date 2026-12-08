@@ -162,6 +162,21 @@ class ClaudeBackend:
         return ("\n".join(text_parts) if text_parts else None, tool_calls, usage)
 
 
+def _run_coroutine(coro):
+    """Run a coroutine to completion from synchronous code, even when the caller is itself
+    inside a running event loop (an async agent calling the synchronous client): then it runs on
+    a short-lived thread with its own loop, because asyncio.run() refuses a nested loop."""
+    import asyncio
+    from concurrent.futures import ThreadPoolExecutor
+
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(coro)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        return pool.submit(asyncio.run, coro).result()
+
+
 class ClaudeLoginBackend:
     """The owner's local Claude login, through the Claude Agent SDK (``pip install .[record]``).
 
@@ -176,8 +191,6 @@ class ClaudeLoginBackend:
     default_model = "claude-sonnet-5"
 
     def generate(self, model, messages, tools, response_schema, temperature):
-        import asyncio
-
         system, transcript = self._render(messages)
         schema = response_schema
         if tools:
@@ -211,7 +224,7 @@ class ClaudeLoginBackend:
                 f"the result comes back in the next message):\n{listing}\n"
                 "When you are done, set action to answer and fill answer."
             )
-        reply, usage, model_id = asyncio.run(self._query(model, system, transcript, schema))
+        reply, usage, model_id = _run_coroutine(self._query(model, system, transcript, schema))
         if tools and isinstance(reply, dict):
             if reply.get("action") == "call_tool" and reply.get("tool_call"):
                 call = reply["tool_call"]

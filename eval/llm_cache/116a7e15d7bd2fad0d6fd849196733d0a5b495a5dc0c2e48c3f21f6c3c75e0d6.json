@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"summary\": \"In their most recent fiscal years, both Nike and Under Armour reported declines in direct-to-consumer (DTC) sales, though neither company disclosed as sharp a decline for UA in dollar terms as Nike's, and UA's DTC trend varied by region.\", \"rows\": [{\"topic\": \"Overall DTC revenue trend (most recent fiscal year)\", \"cells\": {\"NKE\": {\"text\": \"NIKE Direct revenues were $17.7 billion in fiscal 2026 compared to $18.8 billion in fiscal 2025, down 6% on a reported basis (down 8% currency-neutral), driven by declines in NIKE Brand Digital sales of 12% and NIKE store sales of 4%.\", \"evidence\": [1, 2, 5]}, \"UAA\": {\"text\": \"From a channel perspective, the decrease in Under Armour's net sales (down $182.6 million, or 3.6%, to $4.9 billion) 'was due to a decrease in both wholesale and direct-to-consumer' during Fiscal 2026.\", \"evidence\": [4]}}}, {\"topic\": \"Digital/e-commerce vs. owned retail stores within DTC\", \"cells\": {\"NKE\": {\"text\": \"Within NIKE Direct, NIKE Brand Digital sales fell to $8.6 billion in fiscal 2026 from $9.6 billion in fiscal 2025 (reduced traffic), while NIKE store sales were $9.1 billion versus $9.2 billion, with comparable store sales down 4%.\", \"evidence\": [1, 2]}, \"UAA\": {\"text\": \"Regional detail shows mixed trends within Under Armour's DTC channel: in EMEA and Latin America, 'net revenues increased in owned and operated retail stores' (with e-commerce down in EMEA, up in Latin America), while in Asia-Pacific DTC was 'relatively flat,' with stores up and e-commerce down.\", \"evidence\": [3]}}}, {\"topic\": \"Regional/segment DTC performance\", \"cells\": {\"NKE\": {\"text\": \"In Asia Pacific & Latin America, sales through NIKE Direct fell to $2,464 million in fiscal 2026 from $2,573 million in fiscal 2025, a 4% decline (6% excluding currency changes).\", \"evidence\": [7]}, \"UAA\": {\"text\": \"Under Armour's North America operating income fell $187.0 million (29.7%) in Fiscal 2026 'due to a decrease in gross profit, driven by lower net revenues,' while EMEA net revenues rose 8.6% partly on higher DTC sales and Latin America net revenues rose 8.7% with increases in both wholesale and DTC channels.\", \"evidence\": [3]}}}], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 7546,
+    "output_tokens": 1284
+  },
+  "latency_ms": 13402,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

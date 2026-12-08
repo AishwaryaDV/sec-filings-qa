@@ -1,0 +1,12 @@
+{
+  "text": "Under Armour's 2025 restructuring plan was approved by its Board of Directors (originally on May 15, 2024) and was \"designed to strengthen and support our financial and operational efficiencies\" [2].\n\n**Evolution of expected costs:**\n- Initially approved, then increased by $70 million on September 5, 2024, bringing the plan to \"an updated restructuring plan of approximately $140 million to $160 million of pre-tax restructuring and related charges\" [2].\n- More recently, on May 11, 2026, the Board approved a further increase of \"up to $50 million of additional charges, resulting in a total restructuring plan of approximately $305 million\" [1].\n\n**Current breakdown (as of the Fiscal 2026 10-K) [1]:**\n- Up to $139 million in cash charges, including:\n  - ~$46 million in employee severance and benefits costs\n  - $93 million related to various transformational initiatives\n- Up to $166 million in non-cash charges, including:\n  - ~$7 million in employee severance and benefits costs\n  - $159 million in contract terminations, facility, software, and other asset-related charges and impairments\n\nAs of March 31, 2026, the company had recorded \"a total of $260.7 million of restructuring and related charges under the 2025 restructuring plan,\" and the plan \"is now expected to be substantially complete by December 31, 2026\" [1].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4642,
+    "output_tokens": 447
+  },
+  "latency_ms": 6530,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

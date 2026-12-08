@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": false, \"answer\": \"The evidence provided consists only of Item 1 (Business) descriptions of what the Ford Model e segment does \\u2014 it \\\"primarily includes the sale of our electric vehicles, service parts, accessories, and digital services for retail customers,\\\" focuses on \\\"developing EV and digital vehicle technologies, as well as software development,\\\" provides software/connected vehicle technology for the enterprise, manufactures certain EVs (including for Ford Pro), and \\\"operates in North America, Europe, and China\\\" [1][2]. However, none of the supplied evidence includes financial performance figures (e.g., revenue, EBIT, losses, or unit sales) for the Model e segment for 2024, so I cannot state how it performed financially based on this evidence.\", \"citations\": [1, 2], \"refusal_reason\": \"not_in_filings\"}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6483,
+    "output_tokens": 771
+  },
+  "latency_ms": 9851,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

@@ -1,0 +1,12 @@
+{
+  "text": "The filings provided do not contain a revenue figure or forecast for fiscal year 2028. The context only includes historical and current results for fiscal years 2025 and 2026, including:\n\n- Fiscal year 2026 (ending Jun 30, 2026): Microsoft Cloud revenue increased 27% to $214.4 billion [2], and Commercial remaining performance obligation increased 84% to $678 billion [2].\n- Fiscal year 2025 (ending Jun 30, 2025): Microsoft Cloud revenue increased 23% to $168.9 billion [4].\n\nI can't provide a projection or estimate for 2028 based on these filings, and I'm not able to offer investment predictions in any case. If you're looking for forward-looking guidance, that information would typically come from Microsoft's investor relations materials or analyst reports, not the 10-K filings themselves.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4888,
+    "output_tokens": 286
+  },
+  "latency_ms": 5454,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

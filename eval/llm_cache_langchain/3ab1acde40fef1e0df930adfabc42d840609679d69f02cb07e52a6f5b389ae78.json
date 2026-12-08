@@ -1,0 +1,12 @@
+{
+  "text": "The filings provided do not contain Walmart's revenue figures for fiscal 2019. The context I have only covers fiscal 2023 through fiscal 2026 (e.g., fiscal 2026 total revenues of $713.2 billion [4] and fiscal 2025 total revenues of $681.0 billion [3]).",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5089,
+    "output_tokens": 107
+  },
+  "latency_ms": 4225,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

@@ -1,0 +1,12 @@
+{
+  "text": "I'm set up to answer questions based solely on the SEC 10-K filing excerpts provided in my context (covering companies like General Motors, Coca-Cola, and Walmart). That context doesn't contain any recipes, so I can't help with banana bread here.\n\nIf you have questions about the business operations, risk factors, or financial discussions of these companies based on their 10-K filings, I'd be happy to help with that instead.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 3641,
+    "output_tokens": 135
+  },
+  "latency_ms": 4588,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

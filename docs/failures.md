@@ -79,3 +79,24 @@ Written up as they are found (brief: Failure write-up). Five go into the README 
 - **Fix:** a bare table figure takes only the unit its passage declares ("in thousands"), or
   millions when none is declared (the usual 10-K table unit; a table often loses its header to the
   previous passage). A test feeds the 1,000x answer and expects it to be refused.
+
+## 7. Comparisons on the held-back questions: 2 of 5 (answers, holdout; not tuned)
+
+- **What happened:** on the 20 held-back questions, run once, answer correctness was 0.75
+  against 0.91 on tune, and comparisons were the gap: 2 of 5. Single-company answers were 7 of 8,
+  figures 3 of 3, refusals 19 of 20.
+- **Why, per question:**
+  - *Microsoft and AI competition (tech-c1):* Apple's column is right, but Microsoft's describes
+    its AI investment and liability risks rather than the competition passage (hyperscalers,
+    open-source and frontier-model providers), which the evidence did not include. A retrieval
+    miss for one company of the pair.
+  - *Under Armour's direct-to-consumer sales (app-c3):* Nike's column has the figures; Under
+    Armour's explains the drop in total net sales and regional trends but never gives the 1.7%
+    direct-to-consumer decline. A real omission.
+  - *Ford and GM on recalls (auto-c2):* both columns quote the right risk factors; the answer did
+    not use the expected phrases (Ford's "warranty costs" or "new model launches"). Closer to
+    strict marking than a wrong answer.
+- **Not changed:** the held-back questions are for measuring, not tuning. The comparison prompt
+  and per-company evidence budget are the levers to try next, on tune first. The LangChain
+  version scored the same 0.75 overall here, but with 0.67 on figures (against 1.00) and half its
+  passages from the wrong company or year (0.50 against 1.00).

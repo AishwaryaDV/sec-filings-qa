@@ -1,0 +1,12 @@
+{
+  "text": "{\"answerable\": true, \"answer\": \"As of March 31, 2026, Under Armour had approximately 14,100 teammates worldwide, including approximately 10,100 in its Brand and Factory House stores and approximately 900 at its distribution facilities. Approximately 6,200 of its teammates were full-time, and of its approximately 7,900 part-time teammates, approximately 3% were seasonal.\", \"citations\": [3, 6], \"refusal_reason\": null}",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 6546,
+    "output_tokens": 249
+  },
+  "latency_ms": 5014,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

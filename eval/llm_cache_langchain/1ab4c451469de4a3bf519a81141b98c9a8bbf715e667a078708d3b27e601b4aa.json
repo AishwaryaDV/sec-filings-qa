@@ -1,0 +1,12 @@
+{
+  "text": "Based on the filings provided:\n\n**NIKE (fiscal year ended May 31, 2025):**\nNIKE Direct revenues declined year-over-year — \"NIKE Direct revenues were $18.8 billion in fiscal 2025 compared to $21.5 billion in fiscal 2024. On a currency-neutral basis, NIKE Direct revenues decreased 12% due to declines in NIKE Brand Digital sales of 20% from $12.1 billion in fiscal 2024 to $9.6 billion in fiscal 2025, while NIKE store sales were flat. Comparable store sales decreased 1%.\" [6]\n\nThis decline was broad-based across regions. For example, in EMEA, \"NIKE Direct revenues decreased 16% due to a decline in digital sales of 30%, partially offset by an increase in store sales of 5%\" [2], and in Greater China, \"NIKE Direct revenues decreased 12% due to declines in digital sales of 22% and store sales of 6%\" [4].\n\n**Under Armour (fiscal year ended March 31, 2026):**\nThe filing provided states that \"In Fiscal 2026, sales through our wholesale and direct-to-consumer channels represented 57% and 41% of net revenues, respectively\" [5]. However, the excerpts provided do not contain a prior-year comparison or percentage change figure for Under Armour's direct-to-consumer revenue, so I cannot state how it changed year-over-year based on the context given.\n\nIf you'd like, I can look for additional context on Under Armour's year-over-year DTC revenue trend if more of the filing is available.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 5067,
+    "output_tokens": 969
+  },
+  "latency_ms": 10944,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}

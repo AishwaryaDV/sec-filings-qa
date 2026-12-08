@@ -1,0 +1,12 @@
+{
+  "text": "The Coca-Cola system sold 33.8 billion unit cases of its products in 2025 (compared to 33.7 billion in 2024) [2].",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 4953,
+    "output_tokens": 51
+  },
+  "latency_ms": 3604,
+  "backend": "claude_sdk",
+  "model": "claude-sonnet-5",
+  "cached": false
+}
