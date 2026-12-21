@@ -5,7 +5,7 @@ these.
 
 | Date | Decision | Choice | Rationale |
 | --- | --- | --- | --- |
-| 2026-11-29 | Shared code | Copied from Project A at `1041f52` (A's main after PR #9), not imported | Brief rule 7; see `docs/from-project-a.md` |
+| 2026-11-29 | Shared code | Copied from Project A at `1041f52` (A's main after PR #9), not imported. `llm_client.py` names `adba122`, the last commit before `1041f52` that changed that file | Brief rule 7; see `docs/from-project-a.md` |
 | 2026-11-29 | Hosting | The owner's own server (Ubuntu + nginx + systemd), frontend and backend, like Project A | Owner self-hosts all full-stack projects; replaces the brief's Vercel + Render |
 | 2026-11-29 | Database | Postgres with pgvector, in Docker locally and on the owner's server in production | Replaces the brief's Supabase; the same image runs in CI as a service |
 | 2026-11-29 | LLM backend | `anthropic_api` with the owner's key in production, Gemini as fallback; `claude_sdk` (the owner's Claude login) only for local testing and recording | Same as Project A; a hosted product pays for calls with a key |
@@ -50,7 +50,7 @@ these.
 | 2026-12-01 | Token budget | Evidence cut to 3,000 tokens keeping each target's best chunk first, then by score | A comparison never loses a company to the budget |
 | 2026-12-01 | Retrieval experiments | Both run on tune, then once on holdout (table in the README). Shipped: filters on, per-company search | Filters lift right filing from 0.46 to 1.00; per-company search keeps comparisons balanced (combined lost a company on holdout) |
 | 2026-12-01 | Holdout runs | The plain, shipped and both experiment holdout runs were made once each and are not rerun. They predate the id tie-break fix, which moved some tune MRRs by about 0.01 | Brief: never tune on holdout; run it once |
-| 2026-12-01 | Retrieval baseline | Now the shipped pipeline on tune (Hit@5 1.00, MRR 0.93); the M4 plain baseline stays in the results table | The CI gate compares like with like and refuses a baseline from another searcher |
+| 2026-12-01 | Retrieval baseline | Now the shipped pipeline on tune (Hit@5 1.00, MRR 0.93; 0.94 since the glossary, `eval/retrieval_baseline.json`); the M4 plain baseline stays in the results table | The CI gate compares like with like and refuses a baseline from another searcher |
 | 2026-12-01 | CI fixture index | 1,223 chunks (2.7 MB gzipped) that the tune searches consider, with their embeddings and ids; the embedding model is downloaded in CI and cached | Reproduces the full-index metrics exactly; the full index is too big to commit and too slow to rebuild in CI |
 | 2026-12-01 | Citations | The model cites evidence numbers ([1] = E1); code maps them to chunk ids for the response, so a cited id is always a retrieved one | Fewer ways for the model to get an id wrong; the response still carries chunk ids as the brief's contract shows |
 | 2026-12-01 | Number check scope | A sentence's figures must be in the chunks it cites; a sentence without markers is checked against the answer's citations list; a comparison cell against its own cited chunks, the summary against all cells' chunks | The first tune recording refused 4 correct numeric answers whose sentences had no markers |
@@ -59,7 +59,7 @@ these.
 | 2026-12-01 | One answer, no token streaming | The model returns one complete JSON object; code validates it before anything is sent | Brief default |
 | 2026-12-01 | claude_sdk backend | Rebuilt on the Claude Agent SDK: the zero-arg `anthropic` client copied from A cannot use a Claude login ("Could not resolve authentication method"). Each turn is one SDK query; tool calls come back as a structured choice | Needed to record with the owner's login. A's `llm_client.py` has the same broken `claude_sdk` path (A's eval used its own Agent SDK runner, so A's results are unaffected); to report to A |
 | 2026-12-01 | Recording backend | Tune answers recorded with `claude_sdk` (claude-sonnet-5 on the owner's login), 36 model calls; replay reproduces every record exactly | Testing uses the owner's login; production is `anthropic_api` |
-| 2026-12-01 | Answer gate | CI replays the tune answers from `eval/llm_cache/` (36 replies, unused ones pruned) and fails on a cache miss or a 3-point drop in answer correctness or refusal accuracy below `eval/baseline.json` | Brief: CI |
+| 2026-12-01 | Answer gate | CI replays the tune answers from `eval/llm_cache/` (36 tune replies when written, unused ones pruned; 53 files since the holdout run added 17) and fails on a cache miss or a 3-point drop in answer correctness or refusal accuracy below `eval/baseline.json` | Brief: CI |
 | 2026-12-01 | Passage hit | New retrieval metric: the evidence contains the start of a gold quote | Hit@5 counts the right section even when the answering paragraph is missing, which is what all four tune answer misses were |
 | 2026-12-01 | Judge | Not built yet: every answerable question has must_contain phrases or gold numbers, so none needs the judge. The brief's 15 hand-scored answers would test it | Open: hand-scoring is the owner's |
 | 2026-12-02 | Saved query vectors | Eval runs and the CI fixture use query embeddings saved in `eval/query_vectors.json` (60 questions, 127 KB) instead of embedding live | CI's x86 runner embedded one question slightly differently from the ARM development machine; two near-tied passages swapped, the prompt changed, and the replayed answer missed its cache |
@@ -78,6 +78,8 @@ these.
 | 2026-12-02 | Example questions | Six examples; one asked before is served from the store instantly and free. They are not pre-answered at deploy yet | Pre-answering costs model calls; do it once on the server at deploy (M9) |
 | 2026-12-02 | Citations without markers | When an answer lists its sources but has no [n] in the text, the page shows the chips after the answer | Seen on a recorded answer (Apple employees); validation already allowed it |
 | 2026-12-02 | Local demo | `make demo` runs the API replaying the recorded eval answers, so the site works without a key for the tune questions | Lets anyone try the UI for free; other questions need a backend |
+| 2026-12-21 | Lockfiles | `requirements.lock` (production) and `requirements-dev.lock` (CI, `make setup`) pin every package with `==`; the server and CI install them, then the package with `--no-deps`. `pyproject.toml` keeps its ranges. Regenerate by installing `.` (and `.[dev]`) into a fresh venv with `pip install -c <tested freeze>` and `pip freeze --exclude-editable` | The server installed whatever was newest that day, so it could run versions CI and the evals never saw; plain pip, no new tool |
+| 2026-12-21 | CI on ARM | Both CI jobs run on GitHub's `ubuntu-24.04-arm` runner (free for public repositories, generally available since Aug 2025, checked 2026-12-21), the same CPU family as the server; the saved query vectors stay as a backup | Tests now run on the server's CPU family; the x86 runner was where the near-tied passages swapped |
 
 ## Open questions for the owner
 

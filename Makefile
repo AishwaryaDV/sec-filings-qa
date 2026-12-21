@@ -10,7 +10,8 @@ setup: ## Create the virtualenv and install the package
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else "Python 3.11+ is required; run: make setup PYTHON=python3.11")'
 	$(PYTHON) -m venv $(VENV)
 	$(PIP) install --upgrade pip
-	$(PIP) install -e ".[dev]"
+	$(PIP) install -r requirements-dev.lock
+	$(PIP) install --no-deps -e .
 
 db-up: ## Start Postgres with pgvector in Docker and wait until it accepts connections
 	docker compose up -d --wait db

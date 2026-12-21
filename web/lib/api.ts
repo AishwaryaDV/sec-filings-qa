@@ -1,6 +1,9 @@
-// Thin client for the FastAPI backend. The base URL comes from the environment so one build can
-// point at localhost in dev and the real host in production.
-export const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+// Thin client for the FastAPI backend. The base URL comes from the environment at build time.
+// Unset, a production build calls its own origin (nginx serves site and API on one domain) and
+// development calls the API on localhost:8000.
+export const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL ??
+  (process.env.NODE_ENV === "production" ? "" : "http://localhost:8000");
 
 export type Health = {
   status: "ok" | "degraded";

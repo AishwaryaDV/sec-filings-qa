@@ -16,8 +16,9 @@ final answer is validated against it; a mismatch raises ``SchemaViolation`` so t
 retry. Every call is written to the ``llm_calls`` table (a small SQLite file, ``llm_calls_db``)
 and counted against ``DAILY_LLM_BUDGET``.
 
-Modes (``LLM_MODE``): ``live`` (call + cache), ``record`` (call + cache), ``replay`` (cache
-only; a miss raises and says to re-record). CI always runs ``replay``.
+Modes (``LLM_MODE``): ``live`` (call the model, no reply cache: the deployed API, whose own
+answers table handles repeats), ``record`` (call + cache), ``replay`` (cache only; a miss raises
+and says to re-record). CI always runs ``replay``.
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ import base64
 import hashlib
 import json
 import logging
+import os
 import sqlite3
 import time
 from datetime import UTC, datetime
@@ -480,13 +482,13 @@ class LLMClient:
         settings: Settings | None = None,
         *,
         db_path: str | Path | None = None,
-        cache_dir: str | Path = "llm_cache",
+        cache_dir: str | Path | None = None,
         run_id: str | None = None,
         backend: Backend | None = None,
     ) -> None:
         self.settings = settings or Settings()
         self.db_path = Path(db_path or self.settings.llm_calls_db)
-        self.cache_dir = Path(cache_dir)
+        self.cache_dir = Path(cache_dir or self.settings.llm_cache_dir)
         self.run_id = run_id
         self._backend_override = backend  # used by tests
         self._init_db()
@@ -529,7 +531,10 @@ class LLMClient:
 
     def _write_cache(self, key: str, result: LLMResult) -> None:
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        self._cache_path(key).write_text(result.model_dump_json(indent=2))
+        # Write then rename, so an interrupted write never leaves a half file to replay.
+        tmp = self._cache_path(key).with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(result.model_dump_json(indent=2))
+        os.replace(tmp, self._cache_path(key))
 
     # --- quota + call log (llm_calls lives in its own SQLite file) ---
     def _connect(self) -> sqlite3.Connection:
@@ -556,7 +561,9 @@ class LLMClient:
         conn = self._connect()
         try:
             (count,) = conn.execute(
-                "SELECT COUNT(*) FROM llm_calls WHERE cached = 0 AND substr(ts, 1, 10) = ?",
+                # Failed calls are logged but not counted: the budget is for billed replies.
+                "SELECT COUNT(*) FROM llm_calls"
+                " WHERE cached = 0 AND error IS NULL AND substr(ts, 1, 10) = ?",
                 (today,),
             ).fetchone()
         finally:
@@ -613,8 +620,9 @@ class LLMClient:
             self._log_call(cached, error=None)
             return _check_schema(cached, response_schema)
 
-        # a warm cache short-circuits live/record too
-        cached = self._read_cache(key)
+        # A warm cache short-circuits record (a recording can resume). Live never uses it: a
+        # retry after a failed answer must reach the model, not replay the same failed reply.
+        cached = self._read_cache(key) if self.settings.llm_mode == "record" else None
         if cached is not None:
             cached.cached = True
             self._log_call(cached, error=None)
@@ -627,10 +635,29 @@ class LLMClient:
                 "raise DAILY_LLM_BUDGET or wait until tomorrow (UTC)"
             )
 
-        result = self._call_with_fallback(
-            backend_name, resolved_model, messages, tools, response_schema, temperature
-        )
-        self._write_cache(key, result)
+        started = time.monotonic()
+        try:
+            result = self._call_with_fallback(
+                backend_name, resolved_model, messages, tools, response_schema, temperature
+            )
+        except Exception as exc:
+            failed = LLMResult(
+                text=None,
+                tool_calls=[],
+                usage=Usage(input_tokens=0, output_tokens=0),
+                latency_ms=int((time.monotonic() - started) * 1000),
+                backend=backend_name,
+                model=resolved_model,
+                cached=False,
+            )
+            self._log_call(failed, error=f"{type(exc).__name__}: {exc}"[:500])
+            raise
+        if result.model != resolved_model:
+            # A fallback reply is filed under the model that wrote it, so a later replay of the
+            # Claude request never serves Gemini's answer as Claude's.
+            key = self._cache_key(result.model, messages, tools, response_schema, temperature)
+        if self.settings.llm_mode == "record":
+            self._write_cache(key, result)
         self._log_call(result, error=None)
         return _check_schema(result, response_schema)
 

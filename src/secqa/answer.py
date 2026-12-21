@@ -63,8 +63,8 @@ REFUSAL_TEXT = {
     "not_in_filings": "The sections I searched don't contain an answer to that.",
     "off_topic": "I answer questions about the indexed companies' annual reports.",
 }
-MARKER = re.compile(r"\[E?(\d+)\]")
-MARKER_GROUP = re.compile(r"(?:\s*\[E?\d+\])+")
+MARKER = re.compile(r"\[E?(\d{1,2})\]")  # [1] or [E1]; "[2023]" is a year, not a citation
+MARKER_GROUP = re.compile(r"(?:\s*\[E?\d{1,2}\])+")
 
 
 def prompt_text() -> str:
@@ -152,6 +152,12 @@ class AnswerResult(BaseModel):
     backend: str | None = None
     model: str | None = None
     prompt_hash: str = Field(default_factory=prompt_hash)
+
+    @property
+    def failed_validation(self) -> bool:
+        """Refused because both attempts failed the checks: possibly a one-off, so it is
+        stored for review but never served again for the same question."""
+        return self.kind == "refusal" and len(self.errors) == 2 and all(self.errors)
 
     def answer_text(self) -> str:
         """All answer text, for scoring: the answer, or the summary plus every cell."""
@@ -425,16 +431,16 @@ def generate_answer(
                 stats,
             )
         if attempt == 1:  # one retry, with what went wrong
-            messages = [
-                *messages,
-                {"role": "assistant", "content": call.raw or ""},
-                {
-                    "role": "user",
-                    "content": "Your answer failed these checks:\n- "
-                    + "\n- ".join(problems)
-                    + "\nFix them and return the JSON again.",
-                },
-            ]
+            feedback = {
+                "role": "user",
+                "content": "Your answer failed these checks:\n- "
+                + "\n- ".join(problems)
+                + "\nFix them and return the JSON again.",
+            }
+            # A reply rejected before it reached us (schema violation, too many calculator
+            # rounds) has no text; an empty assistant turn is rejected by the Anthropic API.
+            replied = [{"role": "assistant", "content": call.raw}] if call.raw else []
+            messages = [*messages, *replied, feedback]
     logger.warning(
         "answer failed validation twice; evidence ids %s; errors %s",
         [e.chunk_id for e in evidence],

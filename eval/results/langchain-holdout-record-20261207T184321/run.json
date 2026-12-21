@@ -1,0 +1,45 @@
+{
+  "run_id": "langchain-holdout-record-20261207T184321",
+  "split": "holdout",
+  "mode": "record",
+  "metrics": {
+    "questions": 20,
+    "answer_correctness": 0.75,
+    "numeric_exact_match": 0.6667,
+    "refusal_accuracy": 0.95,
+    "unsupported_number_rate": 0.05,
+    "retried": 0,
+    "model_calls": 20,
+    "latency_ms": {
+      "mean": 7756.65,
+      "p95": 13608
+    },
+    "tokens": {
+      "mean": 5210.8,
+      "p95": 6036
+    },
+    "by_type": {
+      "single": {
+        "n": 8,
+        "refusal_accuracy": 1.0,
+        "correctness": 1.0
+      },
+      "compare": {
+        "n": 5,
+        "refusal_accuracy": 1.0,
+        "correctness": 0.4
+      },
+      "numeric": {
+        "n": 3,
+        "refusal_accuracy": 1.0,
+        "correctness": 0.6667
+      },
+      "refuse": {
+        "n": 4,
+        "refusal_accuracy": 0.75
+      }
+    },
+    "passage_hit": 0.8125,
+    "right_filing_rate": 0.5
+  }
+}

@@ -38,7 +38,7 @@ export default function CompareTable({
                 <th scope="row" className="td text-left font-medium">{row.topic}</th>
                 {tickers.map((t) => {
                   const cell = row.cells[t];
-                  const inline = /\[E?\d+\]/.test(cell.text);
+                  const inline = /\[E?\d{1,2}\]/.test(cell.text);
                   return (
                     <td key={t} className="td">
                       <CitedText text={cell.text} chunkFor={chunkFor} onOpen={onOpen} />

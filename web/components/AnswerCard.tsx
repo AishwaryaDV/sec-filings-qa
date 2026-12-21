@@ -15,7 +15,7 @@ export default function AnswerCard({
   chunkFor: (n: number) => number | undefined;
   onOpen: (chunkId: number, n: number, opener: HTMLElement) => void;
 }) {
-  const inline = /\[E?\d+\]/.test(response.answer);
+  const inline = /\[E?\d{1,2}\]/.test(response.answer);
   return (
     <div className="fade-in space-y-2 leading-relaxed">
       <p>

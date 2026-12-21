@@ -65,7 +65,9 @@ sudo git clone https://github.com/AishwaryaDV/sec-filings-qa /opt/sec-filings-qa
 cd /opt/sec-filings-qa && sudo chown -R secqa:secqa .
 
 # Backend (Python 3.11+); the first start downloads the embedding model (~65 MB) into data/
-sudo -u secqa python3 -m venv .venv && sudo -u secqa .venv/bin/pip install .
+# requirements.lock pins every package to the version the tests passed with
+sudo -u secqa python3 -m venv .venv
+sudo -u secqa .venv/bin/pip install -r requirements.lock && sudo -u secqa .venv/bin/pip install --no-deps .
 
 # Site: one domain for the site and the API, so the API URL is empty (same origin)
 cd web && sudo -u secqa npm ci && sudo -u secqa env NEXT_PUBLIC_API_URL= npm run build && cd ..
@@ -84,6 +86,7 @@ VISITOR_DAILY_CAP=20
 GLOBAL_DAILY_CAP=150                # keep below DAILY_LLM_BUDGET
 ALLOWED_ORIGINS=                    # same origin behind nginx: no cross-origin access
 TRUSTED_PROXIES=127.0.0.1,::1       # nginx; its X-Forwarded-For gives the visitor IP for the caps
+IP_HASH_SECRET=...                  # openssl rand -hex 32; keys the visitor IP hash
 ```
 
 `chmod 600 .env` and owner `secqa`.
@@ -117,7 +120,7 @@ eval page still work; new questions do not).
 
 ```bash
 cd /opt/sec-filings-qa && sudo -u secqa git pull
-sudo -u secqa .venv/bin/pip install .
+sudo -u secqa .venv/bin/pip install -r requirements.lock && sudo -u secqa .venv/bin/pip install --no-deps .
 cd web && sudo -u secqa npm ci && sudo -u secqa env NEXT_PUBLIC_API_URL= npm run build && cd ..
 sudo systemctl restart sec-filings-qa-api sec-filings-qa-web
 ```

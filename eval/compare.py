@@ -61,14 +61,18 @@ def table(runs: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def latest() -> list[Path]:
+def started_at(run: Path) -> str:
+    """A run's timestamp, the last part of its name (answers-tune-record-20261202T174914).
+    Sorting by the whole name put every replay run after every record run."""
+    return run.name.rsplit("-", 1)[-1]
+
+
+def latest(results_dir: Path = RESULTS_DIR) -> list[Path]:
     picked = []
     for split in ("tune", "holdout"):
-        runs = [
-            r for r in sorted(RESULTS_DIR.glob(f"answers-{split}-*")) if not TRIAL.search(r.name)
-        ]
+        runs = [r for r in results_dir.glob(f"answers-{split}-*") if not TRIAL.search(r.name)]
         if runs:
-            picked.append(runs[-1])
+            picked.append(max(runs, key=started_at))
     return picked
 
 

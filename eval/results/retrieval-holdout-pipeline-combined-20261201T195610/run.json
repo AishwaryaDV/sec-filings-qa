@@ -1,0 +1,1117 @@
+{
+  "kind": "retrieval",
+  "split": "holdout",
+  "searcher": "pipeline",
+  "config": "eval/configs/combined.yaml",
+  "retrieval_settings": {
+    "k_vector": 20,
+    "k_fulltext": 20,
+    "rrf_constant": 60,
+    "k_single": 6,
+    "k_per_company": 4,
+    "relax_below": 3,
+    "max_evidence_tokens": 3000,
+    "use_filters": true,
+    "per_company": false
+  },
+  "draft": false,
+  "verified_only": true,
+  "embedding_model": "BAAI/bge-small-en-v1.5 via fastembed 0.9.1",
+  "git_sha": "30213a365437c8af8b92eae1668ccf1bec6c014a",
+  "date": "2026-12-01T19:56:10.092684+00:00",
+  "metrics": {
+    "questions": 16,
+    "hit5": 0.9375,
+    "mrr": 0.9375,
+    "right_filing_rate": 1.0,
+    "comparison_balance": 0.8,
+    "comparison_evenness": 0.2667,
+    "by_type": {
+      "compare": {
+        "n": 5,
+        "hit5": 1.0
+      },
+      "numeric": {
+        "n": 3,
+        "hit5": 1.0
+      },
+      "single": {
+        "n": 8,
+        "hit5": 0.875
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "tech-s1",
+      "type": "single",
+      "hits": [
+        [
+          "AAPL",
+          2026,
+          "1"
+        ],
+        [
+          "AAPL",
+          2026,
+          "1"
+        ],
+        [
+          "AAPL",
+          2026,
+          "1"
+        ],
+        [
+          "AAPL",
+          2026,
+          "1"
+        ],
+        [
+          "AAPL",
+          2026,
+          "1"
+        ],
+        [
+          "AAPL",
+          2026,
+          "1"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0
+    },
+    {
+      "id": "tech-s4",
+      "type": "single",
+      "hits": [
+        [
+          "MSFT",
+          2025,
+          "7"
+        ],
+        [
+          "MSFT",
+          2025,
+          "7"
+        ],
+        [
+          "MSFT",
+          2025,
+          "7"
+        ],
+        [
+          "MSFT",
+          2025,
+          "7"
+        ],
+        [
+          "MSFT",
+          2025,
+          "7"
+        ],
+        [
+          "MSFT",
+          2025,
+          "7"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0
+    },
+    {
+      "id": "tech-s5",
+      "type": "single",
+      "hits": [
+        [
+          "AAPL",
+          2026,
+          "7"
+        ],
+        [
+          "AAPL",
+          2026,
+          "7"
+        ],
+        [
+          "AAPL",
+          2026,
+          "7"
+        ],
+        [
+          "AAPL",
+          2026,
+          "7"
+        ],
+        [
+          "AAPL",
+          2026,
+          "7"
+        ],
+        [
+          "AAPL",
+          2026,
+          "7"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0
+    },
+    {
+      "id": "tech-c1",
+      "type": "compare",
+      "hits": [
+        [
+          "AAPL",
+          2026,
+          "1A"
+        ],
+        [
+          "AAPL",
+          2026,
+          "1A"
+        ],
+        [
+          "AAPL",
+          2026,
+          "1A"
+        ],
+        [
+          "AAPL",
+          2026,
+          "1"
+        ],
+        [
+          "AAPL",
+          2026,
+          "1A"
+        ],
+        [
+          "AAPL",
+          2026,
+          "1A"
+        ],
+        [
+          "AAPL",
+          2026,
+          "1A"
+        ],
+        [
+          "AAPL",
+          2026,
+          "1A"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0,
+      "balanced": false,
+      "evenness": 0.0
+    },
+    {
+      "id": "tech-n1",
+      "type": "numeric",
+      "hits": [
+        [
+          "MSFT",
+          2026,
+          "7"
+        ],
+        [
+          "MSFT",
+          2026,
+          "7"
+        ],
+        [
+          "MSFT",
+          2026,
+          "7"
+        ],
+        [
+          "MSFT",
+          2026,
+          "7"
+        ],
+        [
+          "MSFT",
+          2026,
+          "7"
+        ],
+        [
+          "MSFT",
+          2026,
+          "7"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0
+    },
+    {
+      "id": "bev-n2",
+      "type": "numeric",
+      "hits": [
+        [
+          "KO",
+          2025,
+          "1"
+        ],
+        [
+          "KO",
+          2025,
+          "1"
+        ],
+        [
+          "KO",
+          2025,
+          "7"
+        ],
+        [
+          "KO",
+          2025,
+          "7"
+        ],
+        [
+          "KO",
+          2025,
+          "7"
+        ],
+        [
+          "KO",
+          2025,
+          "7"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0
+    },
+    {
+      "id": "ret-c1",
+      "type": "compare",
+      "hits": [
+        [
+          "TGT",
+          2026,
+          "1A"
+        ],
+        [
+          "WMT",
+          2026,
+          "1A"
+        ],
+        [
+          "WMT",
+          2026,
+          "1A"
+        ],
+        [
+          "WMT",
+          2026,
+          "1A"
+        ],
+        [
+          "WMT",
+          2026,
+          "1A"
+        ],
+        [
+          "TGT",
+          2026,
+          "1A"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0,
+      "balanced": true,
+      "evenness": 0.5
+    },
+    {
+      "id": "auto-s3",
+      "type": "single",
+      "hits": [
+        [
+          "F",
+          2025,
+          "1A"
+        ],
+        [
+          "F",
+          2025,
+          "1A"
+        ],
+        [
+          "F",
+          2025,
+          "7"
+        ],
+        [
+          "F",
+          2025,
+          "1A"
+        ],
+        [
+          "F",
+          2025,
+          "7"
+        ],
+        [
+          "F",
+          2025,
+          "1A"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0
+    },
+    {
+      "id": "auto-s4",
+      "type": "single",
+      "hits": [
+        [
+          "F",
+          2024,
+          "1"
+        ],
+        [
+          "F",
+          2024,
+          "1"
+        ],
+        [
+          "F",
+          2024,
+          "1"
+        ],
+        [
+          "F",
+          2024,
+          "1"
+        ],
+        [
+          "F",
+          2024,
+          "1"
+        ],
+        [
+          "F",
+          2024,
+          "1"
+        ]
+      ],
+      "hit5": false,
+      "rr": 0.0,
+      "right_filing": 1.0
+    },
+    {
+      "id": "auto-c2",
+      "type": "compare",
+      "hits": [
+        [
+          "F",
+          2025,
+          "1A"
+        ],
+        [
+          "F",
+          2025,
+          "1A"
+        ],
+        [
+          "GM",
+          2025,
+          "1A"
+        ],
+        [
+          "F",
+          2025,
+          "1A"
+        ],
+        [
+          "F",
+          2025,
+          "1A"
+        ],
+        [
+          "F",
+          2025,
+          "1A"
+        ],
+        [
+          "GM",
+          2025,
+          "1A"
+        ],
+        [
+          "F",
+          2025,
+          "1A"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0,
+      "balanced": true,
+      "evenness": 0.3333
+    },
+    {
+      "id": "app-s1",
+      "type": "single",
+      "hits": [
+        [
+          "NKE",
+          2026,
+          "1"
+        ],
+        [
+          "NKE",
+          2026,
+          "1"
+        ],
+        [
+          "NKE",
+          2026,
+          "1"
+        ],
+        [
+          "NKE",
+          2026,
+          "1"
+        ],
+        [
+          "NKE",
+          2026,
+          "1A"
+        ],
+        [
+          "NKE",
+          2026,
+          "7"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0
+    },
+    {
+      "id": "app-s4",
+      "type": "single",
+      "hits": [
+        [
+          "UAA",
+          2026,
+          "7"
+        ],
+        [
+          "UAA",
+          2026,
+          "7"
+        ],
+        [
+          "UAA",
+          2026,
+          "7"
+        ],
+        [
+          "UAA",
+          2026,
+          "7"
+        ],
+        [
+          "UAA",
+          2026,
+          "7"
+        ],
+        [
+          "UAA",
+          2026,
+          "7"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0
+    },
+    {
+      "id": "app-s5",
+      "type": "single",
+      "hits": [
+        [
+          "UAA",
+          2026,
+          "1"
+        ],
+        [
+          "UAA",
+          2026,
+          "1"
+        ],
+        [
+          "UAA",
+          2026,
+          "1"
+        ],
+        [
+          "UAA",
+          2026,
+          "1"
+        ],
+        [
+          "UAA",
+          2026,
+          "1A"
+        ],
+        [
+          "UAA",
+          2026,
+          "1"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0
+    },
+    {
+      "id": "app-c1",
+      "type": "compare",
+      "hits": [
+        [
+          "NKE",
+          2026,
+          "1A"
+        ],
+        [
+          "UAA",
+          2026,
+          "1A"
+        ],
+        [
+          "NKE",
+          2026,
+          "1A"
+        ],
+        [
+          "NKE",
+          2026,
+          "1A"
+        ],
+        [
+          "NKE",
+          2026,
+          "1A"
+        ],
+        [
+          "NKE",
+          2026,
+          "1A"
+        ],
+        [
+          "UAA",
+          2026,
+          "1A"
+        ],
+        [
+          "NKE",
+          2026,
+          "1A"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0,
+      "balanced": true,
+      "evenness": 0.3333
+    },
+    {
+      "id": "app-c3",
+      "type": "compare",
+      "hits": [
+        [
+          "NKE",
+          2026,
+          "7"
+        ],
+        [
+          "NKE",
+          2026,
+          "7"
+        ],
+        [
+          "NKE",
+          2026,
+          "7"
+        ],
+        [
+          "NKE",
+          2026,
+          "7"
+        ],
+        [
+          "NKE",
+          2026,
+          "7"
+        ],
+        [
+          "NKE",
+          2026,
+          "7"
+        ],
+        [
+          "UAA",
+          2026,
+          "7"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0,
+      "balanced": true,
+      "evenness": 0.1667
+    },
+    {
+      "id": "app-n2",
+      "type": "numeric",
+      "hits": [
+        [
+          "UAA",
+          2026,
+          "1"
+        ],
+        [
+          "UAA",
+          2026,
+          "1"
+        ],
+        [
+          "UAA",
+          2026,
+          "1"
+        ],
+        [
+          "UAA",
+          2026,
+          "1A"
+        ],
+        [
+          "UAA",
+          2026,
+          "1"
+        ],
+        [
+          "UAA",
+          2026,
+          "1"
+        ]
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "right_filing": 1.0
+    }
+  ],
+  "understanding": {
+    "questions": 20,
+    "refusal_accuracy": 1.0,
+    "companies_correct": 1.0,
+    "filings_correct": 1.0
+  },
+  "understanding_records": [
+    {
+      "id": "tech-s1",
+      "refuse": null,
+      "companies": [
+        "AAPL"
+      ],
+      "targets": [
+        [
+          "AAPL",
+          2026
+        ]
+      ],
+      "items": [
+        "1"
+      ],
+      "intent": "single",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "tech-s4",
+      "refuse": null,
+      "companies": [
+        "MSFT"
+      ],
+      "targets": [
+        [
+          "MSFT",
+          2025
+        ]
+      ],
+      "items": [
+        "7"
+      ],
+      "intent": "single",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "tech-s5",
+      "refuse": null,
+      "companies": [
+        "AAPL"
+      ],
+      "targets": [
+        [
+          "AAPL",
+          2026
+        ]
+      ],
+      "items": [
+        "7"
+      ],
+      "intent": "single",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "tech-c1",
+      "refuse": null,
+      "companies": [
+        "AAPL",
+        "MSFT"
+      ],
+      "targets": [
+        [
+          "AAPL",
+          2026
+        ],
+        [
+          "MSFT",
+          2026
+        ]
+      ],
+      "items": [
+        "1A",
+        "1"
+      ],
+      "intent": "compare",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "tech-n1",
+      "refuse": null,
+      "companies": [
+        "MSFT"
+      ],
+      "targets": [
+        [
+          "MSFT",
+          2026
+        ]
+      ],
+      "items": [
+        "7"
+      ],
+      "intent": "numeric",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "bev-n2",
+      "refuse": null,
+      "companies": [
+        "KO"
+      ],
+      "targets": [
+        [
+          "KO",
+          2025
+        ]
+      ],
+      "items": [],
+      "intent": "numeric",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "ret-c1",
+      "refuse": null,
+      "companies": [
+        "WMT",
+        "TGT"
+      ],
+      "targets": [
+        [
+          "WMT",
+          2026
+        ],
+        [
+          "TGT",
+          2026
+        ]
+      ],
+      "items": [
+        "1A"
+      ],
+      "intent": "compare",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "auto-s3",
+      "refuse": null,
+      "companies": [
+        "F"
+      ],
+      "targets": [
+        [
+          "F",
+          2025
+        ]
+      ],
+      "items": [],
+      "intent": "single",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "auto-s4",
+      "refuse": null,
+      "companies": [
+        "F"
+      ],
+      "targets": [
+        [
+          "F",
+          2024
+        ]
+      ],
+      "items": [
+        "1"
+      ],
+      "intent": "single",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "auto-c2",
+      "refuse": null,
+      "companies": [
+        "F",
+        "GM"
+      ],
+      "targets": [
+        [
+          "F",
+          2025
+        ],
+        [
+          "GM",
+          2025
+        ]
+      ],
+      "items": [
+        "1A"
+      ],
+      "intent": "compare",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "app-s1",
+      "refuse": null,
+      "companies": [
+        "NKE"
+      ],
+      "targets": [
+        [
+          "NKE",
+          2026
+        ]
+      ],
+      "items": [],
+      "intent": "single",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "app-s4",
+      "refuse": null,
+      "companies": [
+        "UAA"
+      ],
+      "targets": [
+        [
+          "UAA",
+          2026
+        ]
+      ],
+      "items": [
+        "7"
+      ],
+      "intent": "numeric",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "app-s5",
+      "refuse": null,
+      "companies": [
+        "UAA"
+      ],
+      "targets": [
+        [
+          "UAA",
+          2026
+        ]
+      ],
+      "items": [],
+      "intent": "single",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "app-c1",
+      "refuse": null,
+      "companies": [
+        "NKE",
+        "UAA"
+      ],
+      "targets": [
+        [
+          "NKE",
+          2026
+        ],
+        [
+          "UAA",
+          2026
+        ]
+      ],
+      "items": [
+        "1A"
+      ],
+      "intent": "compare",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "app-c3",
+      "refuse": null,
+      "companies": [
+        "NKE",
+        "UAA"
+      ],
+      "targets": [
+        [
+          "NKE",
+          2026
+        ],
+        [
+          "UAA",
+          2026
+        ]
+      ],
+      "items": [
+        "7"
+      ],
+      "intent": "compare",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "app-n2",
+      "refuse": null,
+      "companies": [
+        "UAA"
+      ],
+      "targets": [
+        [
+          "UAA",
+          2026
+        ]
+      ],
+      "items": [],
+      "intent": "numeric",
+      "notes": [],
+      "refusal_ok": true,
+      "companies_ok": true,
+      "filings_ok": true
+    },
+    {
+      "id": "ref-4",
+      "refuse": "year_not_indexed",
+      "companies": [
+        "WMT"
+      ],
+      "targets": [],
+      "items": [
+        "7"
+      ],
+      "intent": "single",
+      "refusal_ok": true
+    },
+    {
+      "id": "ref-6",
+      "refuse": "forward_looking",
+      "companies": [
+        "MSFT"
+      ],
+      "targets": [],
+      "items": [],
+      "intent": "single",
+      "refusal_ok": true
+    },
+    {
+      "id": "ref-9",
+      "refuse": "investment_advice",
+      "companies": [],
+      "targets": [],
+      "items": [],
+      "intent": "single",
+      "refusal_ok": true
+    },
+    {
+      "id": "ref-10",
+      "refuse": "off_topic",
+      "companies": [],
+      "targets": [],
+      "items": [],
+      "intent": "other",
+      "refusal_ok": true
+    }
+  ]
+}

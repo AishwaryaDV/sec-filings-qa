@@ -51,9 +51,19 @@ def test_client_ip_trusts_forwarded_for_only_from_the_proxy():
 
 def test_ip_hash_separates_visitors_and_hides_the_ip():
     trusted = {"127.0.0.1"}
-    a = api.ip_hash(fake_request("127.0.0.1", {"x-forwarded-for": "1.2.3.4"}), trusted)
-    b = api.ip_hash(fake_request("127.0.0.1", {"x-forwarded-for": "5.6.7.8"}), trusted)
+    a = api.ip_hash(fake_request("127.0.0.1", {"x-forwarded-for": "1.2.3.4"}), trusted, b"k")
+    b = api.ip_hash(fake_request("127.0.0.1", {"x-forwarded-for": "5.6.7.8"}), trusted, b"k")
     assert a != b and len(a) == 16 and "1.2.3.4" not in a
+
+
+def test_ip_hash_is_keyed_so_it_cannot_be_reversed_by_hashing_every_address():
+    import hashlib
+
+    request = fake_request("127.0.0.1", {"x-forwarded-for": "1.2.3.4"})
+    stored = api.ip_hash(request, {"127.0.0.1"}, b"server-secret")
+    assert stored != hashlib.sha256(b"1.2.3.4").hexdigest()[:16]  # what an attacker can compute
+    assert stored == api.ip_hash(request, {"127.0.0.1"}, b"server-secret")  # stable for the cap
+    assert stored != api.ip_hash(request, {"127.0.0.1"}, b"another-secret")
 
 
 def test_cors_is_denied_by_default(monkeypatch):

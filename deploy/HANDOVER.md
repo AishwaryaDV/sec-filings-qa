@@ -42,6 +42,7 @@ it; it is not in git. Restore it as in README step 2, then check it with
 | `VISITOR_DAILY_CAP` / `GLOBAL_DAILY_CAP` | `20` / `150` (keep the global cap below the budget) |
 | `ALLOWED_ORIGINS` | empty: site and API share one domain |
 | `TRUSTED_PROXIES` | `127.0.0.1,::1` (nginx on the same host) |
+| `IP_HASH_SECRET` | a new random value: `openssl rand -hex 32` (keys the visitor IP hash) |
 
 Never set `LLM_BACKEND=claude_sdk` on a server. Build the site with `NEXT_PUBLIC_API_URL=` (empty,
 same origin).

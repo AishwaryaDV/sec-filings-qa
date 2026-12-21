@@ -199,6 +199,12 @@ def test_validation_failure_falls_back_to_not_in_filings(setup):
     response = events[-1][1]["response"]
     assert response["refusal_reason"] == "not_in_filings" and backend.calls == 2
 
+    # The failure may be a one-off: asking again calls the model again instead of serving
+    # the stored refusal.
+    backend.replies = [single("Revenues increased $32.2 billion [1].", [1])]
+    _, again = ask(client, headers, "TEST-API Did Walmart's revenue rise?")
+    assert backend.calls == 3 and again[-1][1]["response"]["citations"]
+
 
 def test_the_21st_question_gets_429(setup):
     client, backend, headers = setup
