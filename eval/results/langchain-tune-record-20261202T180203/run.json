@@ -1,0 +1,45 @@
+{
+  "run_id": "langchain-tune-record-20261202T180203",
+  "split": "tune",
+  "mode": "record",
+  "metrics": {
+    "questions": 40,
+    "answer_correctness": 0.7941,
+    "numeric_exact_match": 0.8571,
+    "refusal_accuracy": 0.825,
+    "unsupported_number_rate": 0.0,
+    "retried": 0,
+    "model_calls": 40,
+    "latency_ms": {
+      "mean": 7720.55,
+      "p95": 11410
+    },
+    "tokens": {
+      "mean": 5100.475,
+      "p95": 5923
+    },
+    "by_type": {
+      "single": {
+        "n": 17,
+        "refusal_accuracy": 0.8824,
+        "correctness": 0.8824
+      },
+      "compare": {
+        "n": 10,
+        "refusal_accuracy": 1.0,
+        "correctness": 0.6
+      },
+      "numeric": {
+        "n": 7,
+        "refusal_accuracy": 0.8571,
+        "correctness": 0.8571
+      },
+      "refuse": {
+        "n": 6,
+        "refusal_accuracy": 0.3333
+      }
+    },
+    "passage_hit": 0.8235,
+    "right_filing_rate": 0.5059
+  }
+}

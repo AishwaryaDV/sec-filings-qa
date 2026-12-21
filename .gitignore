@@ -33,4 +33,5 @@ web/out/
 .DS_Store
 
 # Eval run outputs (generated; committed runs are force-added)
+# New runs stay local; the runs the docs cite are committed with git add -f.
 eval/results/

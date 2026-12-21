@@ -1,0 +1,67 @@
+{
+  "kind": "answers",
+  "run_id": "answers-tune-record-t2-20261202T175048",
+  "split": "tune",
+  "mode": "record",
+  "trial": 2,
+  "models": [
+    "claude_sdk/claude-sonnet-5"
+  ],
+  "prompt_hash": "e6c4be051fb2",
+  "retrieval_settings": {
+    "k_vector": 20,
+    "k_fulltext": 20,
+    "rrf_constant": 60,
+    "k_single": 6,
+    "k_per_company": 4,
+    "relax_below": 3,
+    "max_evidence_tokens": 3000,
+    "use_filters": true,
+    "per_company": true,
+    "use_glossary": true,
+    "rerank": false,
+    "rerank_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "rerank_candidates": 20
+  },
+  "embedding_model": "BAAI/bge-small-en-v1.5 via fastembed 0.9.1",
+  "git_sha": "017912e41fbca799ef957b31c47e063437e34ab8",
+  "date": "2026-12-02T17:56:01.779673+00:00",
+  "metrics": {
+    "questions": 40,
+    "answer_correctness": 0.9118,
+    "numeric_exact_match": 1.0,
+    "refusal_accuracy": 0.975,
+    "unsupported_number_rate": 0.0294,
+    "retried": 1,
+    "model_calls": 35,
+    "latency_ms": {
+      "mean": 9190.4706,
+      "p95": 24433
+    },
+    "tokens": {
+      "mean": 8641.7647,
+      "p95": 21883
+    },
+    "by_type": {
+      "single": {
+        "n": 17,
+        "refusal_accuracy": 0.9412,
+        "correctness": 0.9412
+      },
+      "compare": {
+        "n": 10,
+        "refusal_accuracy": 1.0,
+        "correctness": 0.8
+      },
+      "numeric": {
+        "n": 7,
+        "refusal_accuracy": 1.0,
+        "correctness": 1.0
+      },
+      "refuse": {
+        "n": 6,
+        "refusal_accuracy": 1.0
+      }
+    }
+  }
+}
