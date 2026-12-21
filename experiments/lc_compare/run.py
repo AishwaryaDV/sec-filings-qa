@@ -137,13 +137,15 @@ ROWS = [
 
 
 def compare(split: str) -> str:
-    lc = sorted(RESULTS.glob(f"langchain-{split}-*"))
+    from eval.compare import started_at  # runs are ordered by time, not by name
+
+    lc = sorted(RESULTS.glob(f"langchain-{split}-*"), key=started_at)
     product = [
         p
-        for p in sorted(RESULTS.glob(f"answers-{split}-record-*"))
+        for p in sorted(RESULTS.glob(f"answers-{split}-record-*"), key=started_at)
         if "-t" not in p.name.split("record")[1][:3]
     ]
-    retrieval = [p for p in sorted(RESULTS.glob(f"retrieval-{split}-pipeline-2*"))]
+    retrieval = sorted(RESULTS.glob(f"retrieval-{split}-pipeline-2*"), key=started_at)
     if not (lc and product and retrieval):
         raise SystemExit("need a LangChain run, a product record run and a pipeline retrieval run")
     a = json.loads((product[-1] / "run.json").read_text())["metrics"]
