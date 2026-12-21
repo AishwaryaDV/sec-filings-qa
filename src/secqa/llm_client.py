@@ -16,8 +16,9 @@ final answer is validated against it; a mismatch raises ``SchemaViolation`` so t
 retry. Every call is written to the ``llm_calls`` table (a small SQLite file, ``llm_calls_db``)
 and counted against ``DAILY_LLM_BUDGET``.
 
-Modes (``LLM_MODE``): ``live`` (call + cache), ``record`` (call + cache), ``replay`` (cache
-only; a miss raises and says to re-record). CI always runs ``replay``.
+Modes (``LLM_MODE``): ``live`` (call the model, no reply cache: the deployed API, whose own
+answers table handles repeats), ``record`` (call + cache), ``replay`` (cache only; a miss raises
+and says to re-record). CI always runs ``replay``.
 """
 
 from __future__ import annotations
@@ -613,8 +614,9 @@ class LLMClient:
             self._log_call(cached, error=None)
             return _check_schema(cached, response_schema)
 
-        # a warm cache short-circuits live/record too
-        cached = self._read_cache(key)
+        # A warm cache short-circuits record (a recording can resume). Live never uses it: a
+        # retry after a failed answer must reach the model, not replay the same failed reply.
+        cached = self._read_cache(key) if self.settings.llm_mode == "record" else None
         if cached is not None:
             cached.cached = True
             self._log_call(cached, error=None)
@@ -634,7 +636,8 @@ class LLMClient:
             # A fallback reply is filed under the model that wrote it, so a later replay of the
             # Claude request never serves Gemini's answer as Claude's.
             key = self._cache_key(result.model, messages, tools, response_schema, temperature)
-        self._write_cache(key, result)
+        if self.settings.llm_mode == "record":
+            self._write_cache(key, result)
         self._log_call(result, error=None)
         return _check_schema(result, response_schema)
 

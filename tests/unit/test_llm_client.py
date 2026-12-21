@@ -226,3 +226,14 @@ def test_call_log_defaults_to_the_configured_file(tmp_path):
     client.generate(MESSAGES)
     rows = sqlite3.connect(tmp_path / "calls.sqlite").execute("SELECT count(*) FROM llm_calls")
     assert rows.fetchone()[0] == 1
+
+
+@pytest.mark.unit
+def test_live_mode_calls_the_model_every_time_and_writes_no_cache(tmp_path):
+    # The deployed API runs live: a retry after a failed answer must reach the model again.
+    backend = FakeBackend()
+    client = make_client(tmp_path, backend, llm_mode="live")
+    client.generate(MESSAGES)
+    second = client.generate(MESSAGES)
+    assert backend.calls == 2 and second.cached is False
+    assert not (tmp_path / "llm_cache").exists()
