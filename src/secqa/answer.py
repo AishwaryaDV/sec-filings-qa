@@ -153,6 +153,12 @@ class AnswerResult(BaseModel):
     model: str | None = None
     prompt_hash: str = Field(default_factory=prompt_hash)
 
+    @property
+    def failed_validation(self) -> bool:
+        """Refused because both attempts failed the checks: possibly a one-off, so it is
+        stored for review but never served again for the same question."""
+        return self.kind == "refusal" and len(self.errors) == 2 and all(self.errors)
+
     def answer_text(self) -> str:
         """All answer text, for scoring: the answer, or the summary plus every cell."""
         r = self.response

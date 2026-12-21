@@ -411,7 +411,8 @@ def create_app(settings: Settings | None = None, services: Services | None = Non
                             result = answer.refusal(
                                 body.question, query, "not_in_filings", catalog, companies
                             )
-                    answer_id = store.save_answer(conn, result, key)
+                    reusable = not result.failed_validation
+                    answer_id = store.save_answer(conn, result, key if reusable else None)
                     yield sse("final", final_event(answer_id, result.response))
             except Exception:
                 logger.exception("ask failed for %r", body.question)
