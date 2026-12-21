@@ -237,3 +237,24 @@ def test_live_mode_calls_the_model_every_time_and_writes_no_cache(tmp_path):
     second = client.generate(MESSAGES)
     assert backend.calls == 2 and second.cached is False
     assert not (tmp_path / "llm_cache").exists()
+
+
+@pytest.mark.unit
+def test_a_failed_call_is_logged_with_its_error_and_not_counted_in_the_budget(tmp_path):
+    class Down:
+        def generate(self, *args):
+            raise RuntimeError("overloaded")
+
+    client = make_client(tmp_path, Down(), llm_mode="live", daily_llm_budget=1)
+    with pytest.raises(RuntimeError, match="overloaded"):
+        client.generate(MESSAGES)
+    rows = sqlite3.connect(tmp_path / "audit.sqlite").execute("SELECT cached, error FROM llm_calls")
+    assert rows.fetchall() == [(0, "RuntimeError: overloaded")]
+    assert client.calls_today() == 0
+
+
+@pytest.mark.unit
+def test_cache_dir_defaults_to_the_configured_folder(tmp_path):
+    settings = Settings(_env_file=None, llm_cache_dir=str(tmp_path / "replies"))
+    client = LLMClient(settings, db_path=tmp_path / "audit.sqlite")
+    assert client.cache_dir == tmp_path / "replies"
