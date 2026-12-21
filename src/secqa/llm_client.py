@@ -630,6 +630,10 @@ class LLMClient:
         result = self._call_with_fallback(
             backend_name, resolved_model, messages, tools, response_schema, temperature
         )
+        if result.model != resolved_model:
+            # A fallback reply is filed under the model that wrote it, so a later replay of the
+            # Claude request never serves Gemini's answer as Claude's.
+            key = self._cache_key(result.model, messages, tools, response_schema, temperature)
         self._write_cache(key, result)
         self._log_call(result, error=None)
         return _check_schema(result, response_schema)

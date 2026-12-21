@@ -144,6 +144,19 @@ def test_anthropic_api_falls_back_to_gemini(tmp_path, monkeypatch):
     # the fallback must ask Gemini for a Gemini model, not the Claude one (a live call 404'd)
     assert models_asked == ["gemini-3.5-flash"]
 
+    # Gemini's reply is cached under Gemini's model, never under the Claude request's key.
+    claude_key = client._cache_key("claude-sonnet-5", MESSAGES, None, None, 0.0)
+    gemini_key = client._cache_key("gemini-3.5-flash", MESSAGES, None, None, 0.0)
+    assert client._read_cache(claude_key) is None
+    assert client._read_cache(gemini_key).backend == "gemini"
+    replayer = LLMClient(
+        Settings(llm_backend="anthropic_api", llm_mode="replay"),
+        db_path=tmp_path / "audit.sqlite",
+        cache_dir=tmp_path / "llm_cache",
+    )
+    with pytest.raises(CacheMiss):
+        replayer.generate(MESSAGES)
+
 
 class _AnthropicDown:
     def generate(self, *args):
