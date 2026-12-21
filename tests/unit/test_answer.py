@@ -355,3 +355,8 @@ def test_a_table_figure_only_takes_the_unit_its_table_declares(tmp_path):
     in_thousands = [ev(106, "WMT", "(in thousands)\nTotal revenues | 713,163 | 680,985")]
     wrong, _ = run_single(tmp_path / "t", in_millions, in_millions, evidence=in_thousands)
     assert wrong.kind == "refusal"  # the table says thousands
+
+
+def test_a_bracketed_year_is_not_a_citation(tmp_path):
+    result, _ = run_single(tmp_path, single("Revenue grew 4.7% in fiscal [2026] [1].", [1]))
+    assert result.kind == "single" and result.errors == [[]]

@@ -63,8 +63,8 @@ REFUSAL_TEXT = {
     "not_in_filings": "The sections I searched don't contain an answer to that.",
     "off_topic": "I answer questions about the indexed companies' annual reports.",
 }
-MARKER = re.compile(r"\[E?(\d+)\]")
-MARKER_GROUP = re.compile(r"(?:\s*\[E?\d+\])+")
+MARKER = re.compile(r"\[E?(\d{1,2})\]")  # [1] or [E1]; "[2023]" is a year, not a citation
+MARKER_GROUP = re.compile(r"(?:\s*\[E?\d{1,2}\])+")
 
 
 def prompt_text() -> str:

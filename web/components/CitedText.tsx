@@ -13,11 +13,11 @@ export default function CitedText({
   chunkFor: (n: number) => number | undefined;
   onOpen: (chunkId: number, n: number, opener: HTMLElement) => void;
 }) {
-  const parts = text.split(/(\[E?\d+\])/g);
+  const parts = text.split(/(\[E?\d{1,2}\])/g);
   return (
     <>
       {parts.map((part, i) => {
-        const m = part.match(/^\[E?(\d+)\]$/);
+        const m = part.match(/^\[E?(\d{1,2})\]$/);
         if (!m) return <Fragment key={i}>{part}</Fragment>;
         const n = Number(m[1]);
         const chunkId = chunkFor(n);
