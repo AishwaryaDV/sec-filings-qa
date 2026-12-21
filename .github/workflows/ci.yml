@@ -6,7 +6,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm  # the server is ARM too; free for public repositories
     services:
       # Same image as docker-compose.yml, so tests run against real Postgres + pgvector.
       db:
@@ -68,7 +68,7 @@ jobs:
         run: python -m eval.run_answers --split tune --mode replay --gate
 
   web:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm  # the server is ARM too; free for public repositories
     steps:
       - uses: actions/checkout@v4
 

@@ -79,6 +79,7 @@ these.
 | 2026-12-02 | Citations without markers | When an answer lists its sources but has no [n] in the text, the page shows the chips after the answer | Seen on a recorded answer (Apple employees); validation already allowed it |
 | 2026-12-02 | Local demo | `make demo` runs the API replaying the recorded eval answers, so the site works without a key for the tune questions | Lets anyone try the UI for free; other questions need a backend |
 | 2026-12-21 | Lockfiles | `requirements.lock` (production) and `requirements-dev.lock` (CI, `make setup`) pin every package with `==`; the server and CI install them, then the package with `--no-deps`. `pyproject.toml` keeps its ranges. Regenerate by installing `.` (and `.[dev]`) into a fresh venv with `pip install -c <tested freeze>` and `pip freeze --exclude-editable` | The server installed whatever was newest that day, so it could run versions CI and the evals never saw; plain pip, no new tool |
+| 2026-12-21 | CI on ARM | Both CI jobs run on GitHub's `ubuntu-24.04-arm` runner (free for public repositories, generally available since Aug 2025, checked 2026-12-21), the same CPU family as the server; the saved query vectors stay as a backup | Tests now run on the server's CPU family; the x86 runner was where the near-tied passages swapped |
 
 ## Open questions for the owner
 
