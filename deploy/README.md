@@ -84,6 +84,7 @@ VISITOR_DAILY_CAP=20
 GLOBAL_DAILY_CAP=150                # keep below DAILY_LLM_BUDGET
 ALLOWED_ORIGINS=                    # same origin behind nginx: no cross-origin access
 TRUSTED_PROXIES=127.0.0.1,::1       # nginx; its X-Forwarded-For gives the visitor IP for the caps
+IP_HASH_SECRET=...                  # openssl rand -hex 32; keys the visitor IP hash
 ```
 
 `chmod 600 .env` and owner `secqa`.

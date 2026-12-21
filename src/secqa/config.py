@@ -57,6 +57,9 @@ class Settings(BaseSettings):
 
     allowed_origins: str = ""  # comma-separated CORS origins (empty = deny cross-origin)
     trusted_proxies: str = "127.0.0.1,::1"  # peers whose X-Forwarded-For we trust (nginx)
+    # Key for the visitor IP hash, so a stored hash cannot be turned back into an address. Empty:
+    # a random key per process (per-visitor counts then restart with the service).
+    ip_hash_secret: str = ""
     # Public /api/ask caps. Keep the global cap below daily_llm_budget.
     visitor_daily_cap: int = Field(default=20, ge=0)
     global_daily_cap: int = Field(default=150, ge=0)

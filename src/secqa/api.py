@@ -21,9 +21,11 @@ as plain text; the page escapes it.
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
 import logging
 import re
+import secrets
 import threading
 from collections.abc import Iterator
 from pathlib import Path
@@ -84,9 +86,11 @@ def client_ip(request: Request, trusted_proxies: set[str]) -> str:
     return peer
 
 
-def ip_hash(request: Request, trusted_proxies: set[str]) -> str:
-    """A short hash of the client IP: enough to count requests, never stored in the clear."""
-    return hashlib.sha256(client_ip(request, trusted_proxies).encode()).hexdigest()[:16]
+def ip_hash(request: Request, trusted_proxies: set[str], secret: bytes) -> str:
+    """A short keyed hash of the client IP: enough to count requests, never stored in the clear.
+    Keyed, because an unkeyed hash of an IPv4 address is reversed by hashing all 2^32 of them."""
+    ip = client_ip(request, trusted_proxies).encode()
+    return hmac.new(secret, ip, hashlib.sha256).hexdigest()[:16]
 
 
 def sse(event: str, data: dict[str, Any]) -> str:
@@ -206,6 +210,9 @@ def create_app(settings: Settings | None = None, services: Services | None = Non
     services = services or Services(settings)
     ready = llm_ready(settings)
     trusted = {p.strip() for p in settings.trusted_proxies.split(",") if p.strip()}
+    ip_secret = settings.ip_hash_secret.encode() or secrets.token_bytes(32)
+    if not settings.ip_hash_secret:
+        logger.warning("IP_HASH_SECRET is not set; per-visitor counts restart with the service.")
     retrieval_settings = load_config(ROOT / "config.yaml").retrieval
     companies = load_companies()
     by_ticker = {c.ticker: c for c in companies}
@@ -310,7 +317,7 @@ def create_app(settings: Settings | None = None, services: Services | None = Non
     def quota(request: Request) -> dict[str, Any]:
         with services.connect() as conn:
             store.ensure_api_requests(conn)
-            used = store.requests_today(conn, ip_hash(request, trusted))
+            used = store.requests_today(conn, ip_hash(request, trusted, ip_secret))
         return {
             "left": max(settings.visitor_daily_cap - used, 0),
             "cap": settings.visitor_daily_cap,
@@ -364,7 +371,7 @@ def create_app(settings: Settings | None = None, services: Services | None = Non
             store.ensure_api_requests(conn)
             if not store.try_record_request(
                 conn,
-                ip_hash(request, trusted),
+                ip_hash(request, trusted, ip_secret),
                 settings.visitor_daily_cap,
                 settings.global_daily_cap,
             ):

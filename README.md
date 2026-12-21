@@ -344,8 +344,9 @@ questions and the examples work with no API key and no model call. To answer new
 
 ## Privacy
 
-No accounts and no cookies. The daily cap stores a short hash of the visitor's IP address, never
-the address, and keeps it for two days. Questions, answers and optional thumbs-up/down feedback
+No accounts and no cookies. The daily cap stores a short keyed hash of the visitor's IP address
+(HMAC with a server secret, so it cannot be reversed by hashing every address), never the address,
+and keeps it for two days. Questions, answers and optional thumbs-up/down feedback
 are stored to review quality. Nothing is sent anywhere except the question and its evidence to the
 model provider.
 
