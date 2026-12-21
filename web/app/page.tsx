@@ -75,9 +75,11 @@ export default function Home() {
     setEvidence([]);
     setFinal(null);
     setMessage("");
+    let settled = false; // a final, limit, invalid or error event arrived
     try {
       const res = await ask(q, selected, yearChoice.years, yearChoice.period);
       for await (const { event, data } of readEvents(res)) {
+        if (event !== "understanding" && event !== "evidence") settled = true;
         if (event === "understanding") setUnderstanding(data);
         else if (event === "evidence") setEvidence(data.items);
         else if (event === "final") {
@@ -93,6 +95,11 @@ export default function Home() {
           setMessage(data.message);
           setStatus("error");
         }
+      }
+      if (!settled) {
+        // The connection closed before an answer or an error (a timeout or a restart).
+        setMessage("The answer was cut off. Try again.");
+        setStatus("error");
       }
     } catch {
       setMessage(navigator.onLine ? "The service could not be reached." : "You are offline.");
