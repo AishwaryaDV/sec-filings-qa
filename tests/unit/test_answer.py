@@ -152,6 +152,16 @@ def test_schema_violation_is_retried(tmp_path):
     assert result.kind == "single" and "schema" in result.errors[0][0]
 
 
+def test_a_retry_never_sends_an_empty_assistant_message(tmp_path):
+    # A schema violation is raised by the client, so there is no reply text to send back.
+    result, backend = run_single(tmp_path, {"answer": "no flags"}, single("Grew 4.7% [1].", [1]))
+    retry = backend.seen[1]
+    assert result.attempts == 2
+    assert all(m["content"] for m in retry if m["role"] == "assistant")
+    assert [m["role"] for m in retry] == ["system", "user", "user"]
+    assert "failed these checks" in retry[-1]["content"]
+
+
 def test_reply_that_is_not_json_is_retried(tmp_path):
     result, _ = run_single(tmp_path, "Sure! Revenue grew.", single("Grew 4.7% [1].", [1]))
     assert result.kind == "single" and "schema" in result.errors[0][0]  # the client checks it

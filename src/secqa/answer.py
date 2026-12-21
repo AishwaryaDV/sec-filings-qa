@@ -425,16 +425,16 @@ def generate_answer(
                 stats,
             )
         if attempt == 1:  # one retry, with what went wrong
-            messages = [
-                *messages,
-                {"role": "assistant", "content": call.raw or ""},
-                {
-                    "role": "user",
-                    "content": "Your answer failed these checks:\n- "
-                    + "\n- ".join(problems)
-                    + "\nFix them and return the JSON again.",
-                },
-            ]
+            feedback = {
+                "role": "user",
+                "content": "Your answer failed these checks:\n- "
+                + "\n- ".join(problems)
+                + "\nFix them and return the JSON again.",
+            }
+            # A reply rejected before it reached us (schema violation, too many calculator
+            # rounds) has no text; an empty assistant turn is rejected by the Anthropic API.
+            replied = [{"role": "assistant", "content": call.raw}] if call.raw else []
+            messages = [*messages, *replied, feedback]
     logger.warning(
         "answer failed validation twice; evidence ids %s; errors %s",
         [e.chunk_id for e in evidence],
