@@ -16,7 +16,11 @@ import psycopg
 
 def facts(url: str) -> dict:
     with psycopg.connect(url) as conn:
-        q = lambda sql: conn.execute(sql).fetchone()[0]  # noqa: E731
+
+        def q(sql):  # None when there is no row (no meta entry, no vector extension)
+            row = conn.execute(sql).fetchone()
+            return row[0] if row else None
+
         hashes = {r[0] for r in conn.execute("SELECT content_hash FROM chunks")}
         return {
             "filings": q("SELECT count(*) FROM filings"),
@@ -37,7 +41,9 @@ def main(source: str, restored: str) -> int:
             problems.append(f"{key}: source {a[key]!r}, restored {b[key]!r}")
     if a["hashes"] != b["hashes"]:
         problems.append(f"{len(a['hashes'] ^ b['hashes'])} chunk hashes differ")
-    if tuple(int(x) for x in b["pgvector"].split(".")[:2]) < (0, 8):
+    if b["pgvector"] is None:
+        problems.append("the vector extension is not installed (CREATE EXTENSION vector)")
+    elif tuple(int(x) for x in b["pgvector"].split(".")[:2]) < (0, 8):
         problems.append(f"pgvector {b['pgvector']} is older than 0.8")
     if not b["hnsw"]:
         problems.append("the HNSW vector index (chunks_vec) is missing")
